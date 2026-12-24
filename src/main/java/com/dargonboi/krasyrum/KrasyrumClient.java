@@ -1,0 +1,46 @@
+package com.dargonboi.krasyrum;
+
+import com.dargonboi.krasyrum.fluid.ModFluidTypes;
+import com.dargonboi.krasyrum.fluid.ModFluids;
+import com.dargonboi.krasyrum.util.fluid.BaseFluidType;
+import net.minecraft.client.renderer.block.FluidModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.fluid.FluidTintSources;
+import org.joml.Vector3f;
+
+@Mod(value = Krasyrum.MODID, dist = Dist.CLIENT)
+@EventBusSubscriber(modid = Krasyrum.MODID, value = Dist.CLIENT)
+public class KrasyrumClient {
+
+    @SubscribeEvent
+    public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerFluidType(
+                BaseFluidType.createClientExtensions(
+                        Identifier.fromNamespaceAndPath(Krasyrum.MODID, "textures/misc/in_boiling_water.png"),
+                        new Vector3f(29f / 255f, 121f / 255f, 219f / 255f)
+                ),
+                ModFluidTypes.BOILING_WATER_FLUID_TYPE.get()
+        );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterFluidModels(RegisterFluidModelsEvent event) {
+        event.register(
+                new FluidModel.Unbaked(
+                        new Material(Identifier.withDefaultNamespace("block/water_still")),
+                        new Material(Identifier.withDefaultNamespace("block/water_flow")),
+                        new Material(Identifier.fromNamespaceAndPath(Krasyrum.MODID, "misc/in_boiling_water")),
+                        FluidTintSources.constant(0xA11d79db)
+                ),
+                ModFluids.SOURCE_BOILING_WATER,
+                ModFluids.FLOWING_BOILING_WATER
+        );
+    }
+}

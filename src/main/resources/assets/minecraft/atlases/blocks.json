@@ -1,0 +1,14 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:directory",
+      "prefix": "blocks/",
+      "source": "blocks"
+    },
+    {
+      "type": "minecraft:directory",
+      "prefix": "misc/",
+      "source": "misc"
+    }
+  ]
+}

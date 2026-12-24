@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RR",
+    " sR",
+    " s "
+  ],
+  "key": {
+    "R": "krasyrum:kyranium_ingot",
+    "s": "krasyrum:kyranium_handle"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:kyranium_axe"
+  }
+}

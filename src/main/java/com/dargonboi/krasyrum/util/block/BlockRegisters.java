@@ -3,113 +3,108 @@ package com.dargonboi.krasyrum.util.block;
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.util.item.ModCreativeTab;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.material.MaterialColor;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
+import java.util.List;
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class BlockRegisters {
 
-
-    public static final RegistryObject<Block> registerOres(String name, float destroyTime, float explosionResistance) {
-        final RegistryObject<Block> ORE_BLOCK = registerBlock(name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.STONE)
+    public static DeferredBlock<Block> registerOres(String name, float destroyTime, float explosionResistance) {
+        DeferredBlock<Block> oreBlock = registerBlock(name,
+                props -> new Block(props.mapColor(MapColor.STONE)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.STONE)));
 
-        final RegistryObject<Block> DEEPSLATE_ORE_BLOCK = registerBlock("deepslate_" + name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.DEEPSLATE)
-                        .requiresCorrectToolForDrops().strength(destroyTime + 1.5f,
-                                explosionResistance + 1.5f).sound(SoundType.DEEPSLATE)));
+        DeferredBlock<Block> deepslateOreBlock = registerBlock("deepslate_" + name,
+                props -> new Block(props.mapColor(MapColor.DEEPSLATE)
+                        .requiresCorrectToolForDrops().strength(destroyTime + 1.5f, explosionResistance + 1.5f).sound(SoundType.DEEPSLATE)));
 
-        Krasyrum.OREBLOCKMAP.put(name, ORE_BLOCK);
-        Krasyrum.OREBLOCKMAP.put("deepslate_" + name, DEEPSLATE_ORE_BLOCK);
-        return Krasyrum.OREBLOCKMAP.get(name);
+        Krasyrum.OREBLOCKMAP.put(name, oreBlock);
+        Krasyrum.OREBLOCKMAP.put("deepslate_" + name, deepslateOreBlock);
+        return oreBlock;
     }
 
-    public static final RegistryObject<Block> registerOre(String name, float destroyTime, float explosionResistance) {
-        final RegistryObject<Block> ORE_BLOCK = registerBlock(name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.STONE)
+    public static DeferredBlock<Block> registerOre(String name, float destroyTime, float explosionResistance) {
+        DeferredBlock<Block> oreBlock = registerBlock(name,
+                props -> new Block(props.mapColor(MapColor.STONE)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.STONE)));
 
-        Krasyrum.OREBLOCKMAP.put(name, ORE_BLOCK);
-        return Krasyrum.OREBLOCKMAP.get(name);
+        Krasyrum.OREBLOCKMAP.put(name, oreBlock);
+        return oreBlock;
     }
 
-    public static final RegistryObject<Block> registerDeepslateOre(String name, float destroyTime, float explosionResistance) {
-        final RegistryObject<Block> DEEPSLATE_ORE_BLOCK = registerBlock("deepslate_" + name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.STONE, MaterialColor.DEEPSLATE)
-                        .requiresCorrectToolForDrops().strength(destroyTime + 1.5f,
-                                explosionResistance + 1.5f).sound(SoundType.DEEPSLATE)));
+    public static DeferredBlock<Block> registerDeepslateOre(String name, float destroyTime, float explosionResistance) {
+        DeferredBlock<Block> deepslateOreBlock = registerBlock("deepslate_" + name,
+                props -> new Block(props.mapColor(MapColor.DEEPSLATE)
+                        .requiresCorrectToolForDrops().strength(destroyTime + 1.5f, explosionResistance + 1.5f).sound(SoundType.DEEPSLATE)));
 
-        Krasyrum.OREBLOCKMAP.put("deepslate_" + name, DEEPSLATE_ORE_BLOCK);
-        return Krasyrum.OREBLOCKMAP.get(name);
+        Krasyrum.OREBLOCKMAP.put("deepslate_" + name, deepslateOreBlock);
+        return deepslateOreBlock;
     }
 
-    public static final RegistryObject<Block> registerOre(String name, MaterialColor color, float destroyTime, float explosionResistance, SoundType soundType) {
-        final RegistryObject<Block> ORE_BLOCK = registerBlock(name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.STONE, color)
+    public static DeferredBlock<Block> registerOre(String name, MapColor color, float destroyTime, float explosionResistance, SoundType soundType) {
+        DeferredBlock<Block> oreBlock = registerBlock(name,
+                props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType)));
-        Krasyrum.OREBLOCKMAP.put(name, ORE_BLOCK);
-        return Krasyrum.OREBLOCKMAP.get(name);
+        Krasyrum.OREBLOCKMAP.put(name, oreBlock);
+        return oreBlock;
     }
 
-    public static final RegistryObject<? extends Block> registerMaterialBlock(String name, MaterialColor color, float destroyTime, float explosionResistance, boolean rawOreBlock) {
-        final RegistryObject<Block> MATERIAL_BLOCK = registerBlock(name,
-                () -> new Block(BlockBehaviour.Properties.of(Material.METAL, color)
+    public static DeferredBlock<? extends Block> registerMaterialBlock(String name, MapColor color, float destroyTime, float explosionResistance, boolean rawOreBlock) {
+        DeferredBlock<Block> materialBlock = registerBlock(name,
+                props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.METAL)));
-        Krasyrum.BLOCKMAP.put(name, MATERIAL_BLOCK);
+        Krasyrum.BLOCKMAP.put(name, materialBlock);
 
         if (rawOreBlock) {
-            final RegistryObject<Block> RAW_MATERIAL_BLOCK = registerBlock("raw_" + name,
-                    () -> new Block(BlockBehaviour.Properties.of(Material.METAL, color)
+            DeferredBlock<Block> rawMaterialBlock = registerBlock("raw_" + name,
+                    props -> new Block(props.mapColor(color)
                             .requiresCorrectToolForDrops().strength(destroyTime - 2f, explosionResistance - 5f).sound(SoundType.METAL)));
-            Krasyrum.BLOCKMAP.put("raw_" + name, RAW_MATERIAL_BLOCK);
+            Krasyrum.BLOCKMAP.put("raw_" + name, rawMaterialBlock);
         }
-        return Krasyrum.BLOCKMAP.get(name);
+        return materialBlock;
     }
 
-    public static final RegistryObject<? extends Block> registerMaterialBlock(String name, Material material, MaterialColor color, float destroyTime, float explosionResistance, SoundType soundType, boolean rawOreBlock) {
-        final RegistryObject<Block> MATERIAL_BLOCK = registerBlock(name,
-                () -> new Block(BlockBehaviour.Properties.of(material, color)
+    public static DeferredBlock<? extends Block> registerMaterialBlock(String name, MapColor color, float destroyTime, float explosionResistance, SoundType soundType, boolean rawOreBlock) {
+        DeferredBlock<Block> materialBlock = registerBlock(name,
+                props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType)));
-        Krasyrum.BLOCKMAP.put(name, MATERIAL_BLOCK);
+        Krasyrum.BLOCKMAP.put(name, materialBlock);
+
         if (rawOreBlock) {
-            final RegistryObject<Block> RAW_MATERIAL_BLOCK = registerBlock("raw_" + name,
-                    () -> new Block(BlockBehaviour.Properties.of(material, color)
+            DeferredBlock<Block> rawMaterialBlock = registerBlock("raw_" + name,
+                    props -> new Block(props.mapColor(color)
                             .requiresCorrectToolForDrops().strength(destroyTime - 2f, explosionResistance - 5f).sound(soundType)));
-            Krasyrum.BLOCKMAP.put("raw_" + name, RAW_MATERIAL_BLOCK);
+            Krasyrum.BLOCKMAP.put("raw_" + name, rawMaterialBlock);
         }
-        return Krasyrum.BLOCKMAP.get(name);
+        return materialBlock;
     }
 
-    public static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block) {
-        RegistryObject<T> toReturn = Krasyrum.BLOCKS.register(name, block);
-        registerBlockItem(name, toReturn);
+    public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> blockFactory) {
+        return registerBlock(name, blockFactory, ModCreativeTab.MATERIAL_TAB_ITEMS);
+    }
+
+    public static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> blockFactory, List<DeferredHolder<Item, ? extends Item>> tabList) {
+        DeferredBlock<T> toReturn = Krasyrum.BLOCKS.registerBlock(name, blockFactory);
+        registerBlockItem(name, toReturn, tabList);
         Krasyrum.BLOCKMAP.put(name, toReturn);
         return toReturn;
     }
 
-    public static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> block, CreativeModeTab tab) {
-        RegistryObject<T> toReturn = Krasyrum.BLOCKS.register(name, block);
-        registerBlockItem(name, toReturn, tab);
-        Krasyrum.BLOCKMAP.put(name, toReturn);
-        return toReturn;
+    public static <T extends Block> DeferredItem<BlockItem> registerBlockItem(String name, Supplier<T> block) {
+        return registerBlockItem(name, block, ModCreativeTab.MATERIAL_TAB_ITEMS);
     }
 
-    public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block) {
-        RegistryObject<Item> toReturn = Krasyrum.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModCreativeTab.KRASYRUM_MATERIALS)));
-        Krasyrum.OREITEMMAP.put(name, toReturn);
-        return toReturn;
-    }
-
-    public static <T extends Block> RegistryObject<Item> registerBlockItem(String name, RegistryObject<T> block, CreativeModeTab tab) {
-        RegistryObject<Item> toReturn = Krasyrum.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(tab)));
+    public static <T extends Block> DeferredItem<BlockItem> registerBlockItem(String name, Supplier<T> block, List<DeferredHolder<Item, ? extends Item>> tabList) {
+        DeferredItem<BlockItem> toReturn = Krasyrum.ITEMS.registerSimpleBlockItem(name, block);
         Krasyrum.OREITEMMAP.put(name, toReturn);
         return toReturn;
     }

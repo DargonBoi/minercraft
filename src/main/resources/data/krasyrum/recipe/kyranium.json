@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ORO",
+    "BSB",
+    "VTV"
+  ],
+  "key": {
+    "B": "krasyrum:blue_nanitarium_block",
+    "R": "krasyrum:red_nanitarium_block",
+    "O": "krasyrum:refined_obsidian_ingot",
+    "T": "krasyrum:therium_ingot",
+    "V": "krasyrum:veranium_ingot",
+    "S": "krasyrum:compressed_netherite"
+  },
+  "result": {
+    "count": 2,
+    "id": "krasyrum:kyranium_ingot"
+  }
+}

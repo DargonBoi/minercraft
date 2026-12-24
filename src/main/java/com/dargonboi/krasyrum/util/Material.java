@@ -2,74 +2,77 @@ package com.dargonboi.krasyrum.util;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
-import com.dargonboi.krasyrum.util.item.BaseArmorMaterial;
 import com.dargonboi.krasyrum.util.item.ModCreativeTab;
-import com.dargonboi.krasyrum.world.feature.ModConfiguredFeatures;
-import com.dargonboi.krasyrum.world.feature.ModPlacedFeatures;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.*;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.material.MaterialColor;
-import net.minecraftforge.common.ForgeTier;
-import net.minecraftforge.common.TierSortingRegistry;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public class Material {
 
-    private static final CreativeModeTab DEFAULT_TAB = ModCreativeTab.KRASYRUM_MATERIALS;
-    private String name;
-    private CreativeModeTab tab = DEFAULT_TAB;
+    private static final List<DeferredHolder<Item, ? extends Item>> DEFAULT_TAB = ModCreativeTab.MATERIAL_TAB_ITEMS;
+    private final String name;
+    private final List<DeferredHolder<Item, ? extends Item>> tabList;
     private boolean fireResistant = false;
-    private Rarity rarity = Rarity.COMMON;
-    private Tier toolTier;
+    private final Supplier<Rarity> rarity;
+    private ToolMaterial toolMaterial;
     private ArmorMaterial armorMaterial;
+    private final TagKey<Item> repairTag;
 
-    private TagKey<Block> tag;
-
-
-    public Material(String pName, CreativeModeTab pTab, Rarity pRarity) {
-        this.name = pName;
-        this.rarity = pRarity;
-        this.tab = pTab;
+    public Material(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Supplier<Rarity> rarity) {
+        this.name = name;
+        this.rarity = rarity;
+        this.tabList = tabList;
+        this.repairTag = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "repairs_" + name));
     }
 
-    public Material(String pName, CreativeModeTab pTab) {
-        this.name = pName;
-        this.rarity = Rarity.COMMON;
-        this.tab = pTab;
+    public Material(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Rarity rarity) {
+        this(name, tabList, () -> rarity);
     }
 
-    public Material(String pName) {
-        this.name = pName;
-        this.rarity = Rarity.COMMON;
-        this.tab = DEFAULT_TAB;
+    public Material(String name, List<DeferredHolder<Item, ? extends Item>> tabList) {
+        this(name, tabList, () -> Rarity.COMMON);
+    }
+
+    public Material(String name) {
+        this(name, DEFAULT_TAB, () -> Rarity.COMMON);
     }
 
     public String getName() {
         return this.name;
     }
 
-    public Tier getToolTier() {
-        return this.toolTier;
+    public ToolMaterial getToolMaterial() {
+        return this.toolMaterial;
     }
 
     public ArmorMaterial getArmorMaterial() {
-        return armorMaterial;
+        return this.armorMaterial;
     }
 
-    public TagKey<Block> getTag() {
-        return tag;
-    }
-
-    public CreativeModeTab getTab() {
-        return tab;
+    public TagKey<Item> getRepairTag() {
+        return this.repairTag;
     }
 
     public boolean getFireResistant() {
@@ -86,198 +89,164 @@ public class Material {
         return this;
     }
 
+    private Item.Properties applyCommonItemProperties(Item.Properties properties) {
+        Item.Properties updated = properties.rarity(this.rarity.get());
+        return this.fireResistant ? updated.fireResistant() : updated;
+    }
+
     public Material ingot() {
-        final RegistryObject<Item> ITEM;
-        if (fireResistant) {
-            ITEM = Krasyrum.ITEMS.register(this.name + "_ingot", () -> new Item(new Item.Properties().tab(tab).rarity(rarity).fireResistant()));
-        } else {
-            ITEM = Krasyrum.ITEMS.register(this.name + "_ingot", () -> new Item(new Item.Properties().tab(tab).rarity(rarity)));
-        }
-        Krasyrum.ITEMMAP.put(this.name + "_ingot", ITEM);
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem(this.name + "_ingot",
+                props -> new Item(applyCommonItemProperties(props)));
+        Krasyrum.ITEMMAP.put(this.name + "_ingot", item);
+        this.tabList.add(item);
         return this;
     }
 
     public Material gem() {
-        final RegistryObject<Item> ITEM;
-        if (fireResistant) {
-            ITEM = Krasyrum.ITEMS.register(this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity).fireResistant()));
-        } else {
-            ITEM = Krasyrum.ITEMS.register(this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity)));
-        }
-        Krasyrum.ITEMMAP.put(this.name, ITEM);
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem(this.name,
+                props -> new Item(applyCommonItemProperties(props)));
+        Krasyrum.ITEMMAP.put(this.name, item);
+        this.tabList.add(item);
         return this;
     }
 
     public Material raw() {
-        final RegistryObject<Item> ITEM;
-        if (fireResistant) {
-            ITEM = Krasyrum.ITEMS.register("raw_" + this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity).fireResistant()));
-        } else {
-            ITEM = Krasyrum.ITEMS.register("raw_" + this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity)));
-        }
-        Krasyrum.ITEMMAP.put("raw_" + this.name, ITEM);
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem("raw_" + this.name,
+                props -> new Item(applyCommonItemProperties(props)));
+        Krasyrum.ITEMMAP.put("raw_" + this.name, item);
+        this.tabList.add(item);
         return this;
     }
 
     public Material crushable() {
-        final RegistryObject<Item> ITEM;
-        if (fireResistant) {
-            ITEM = Krasyrum.ITEMS.register("crushed_" + this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity).fireResistant()));
-        } else {
-            ITEM = Krasyrum.ITEMS.register("crushed_" + this.name, () -> new Item(new Item.Properties().tab(tab).rarity(rarity)));
-        }
-        Krasyrum.ITEMMAP.put("crushed_" + this.name, ITEM);
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem("crushed_" + this.name,
+                props -> new Item(applyCommonItemProperties(props)));
+        Krasyrum.ITEMMAP.put("crushed_" + this.name, item);
+        this.tabList.add(item);
         return this;
     }
 
-    public Material tools(int level, int durability, float speed, float attackDamageBonus, float attackSpeedBonus, int enchantmentValue, List beforeTier, List nextTier) {
-        final RegistryObject<SwordItem> SWORD;
-        final RegistryObject<PickaxeItem> PICKAXE;
-        final RegistryObject<AxeItem> AXE;
-        final RegistryObject<ShovelItem> SHOVEL;
-        final RegistryObject<HoeItem> HOE;
-        tag = BlockTags.create(new ResourceLocation("krasyrum:" + name + "_tool"));
-        this.toolTier = TierSortingRegistry.registerTier(
-                new ForgeTier(level, durability, speed, attackDamageBonus, enchantmentValue, tag, () -> Ingredient.of(Krasyrum.ITEMMAP.get(name + "_ingot").get())),
-                new ResourceLocation("krasyrum:" + name),
-                beforeTier, nextTier);
-        Krasyrum.TIERMAP.put(this.name, this.toolTier);
-
-        final float SWORD_ATTACK_BONUS = .2f;
-        final float PICK_ATTACK_BONUS = 0;
-        final float AXE_ATTACK_BONUS = .4f;
-        final float SHOVEL_ATTACK_BONUS = 0;
-        final float HOE_ATTACK_BONUS = -.8f;
-
-        if (fireResistant) {
-            SWORD = Krasyrum.ITEMS.register(this.name + "_sword",
-                    () -> new SwordItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * SWORD_ATTACK_BONUS), -2.4F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            PICKAXE = Krasyrum.ITEMS.register(this.name + "_pickaxe",
-                    () -> new PickaxeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * PICK_ATTACK_BONUS), -2.8F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            AXE = Krasyrum.ITEMS.register(this.name + "_axe",
-                    () -> new AxeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * AXE_ATTACK_BONUS), -3 + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            SHOVEL = Krasyrum.ITEMS.register(this.name + "_shovel",
-                    () -> new ShovelItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * SHOVEL_ATTACK_BONUS), -2.8F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            HOE = Krasyrum.ITEMS.register(this.name + "_hoe",
-                    () -> new HoeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * HOE_ATTACK_BONUS), 0 + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
+    private static TagKey<Block> incorrectBlocksTagForLevel(int level) {
+        if (level <= 1) {
+            return BlockTags.INCORRECT_FOR_STONE_TOOL;
+        } else if (level == 2) {
+            return BlockTags.INCORRECT_FOR_IRON_TOOL;
+        } else if (level == 3) {
+            return BlockTags.INCORRECT_FOR_DIAMOND_TOOL;
         } else {
-            SWORD = Krasyrum.ITEMS.register(this.name + "_sword",
-                    () -> new SwordItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * SWORD_ATTACK_BONUS), -2.4F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            PICKAXE = Krasyrum.ITEMS.register(this.name + "_pickaxe",
-                    () -> new PickaxeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * PICK_ATTACK_BONUS), -2.8F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            AXE = Krasyrum.ITEMS.register(this.name + "_axe",
-                    () -> new AxeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * AXE_ATTACK_BONUS), -3 + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            SHOVEL = Krasyrum.ITEMS.register(this.name + "_shovel",
-                    () -> new ShovelItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * SHOVEL_ATTACK_BONUS), -2.8F + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            HOE = Krasyrum.ITEMS.register(this.name + "_hoe",
-                    () -> new HoeItem(Krasyrum.TIERMAP.get(this.name), (int) (attackDamageBonus * HOE_ATTACK_BONUS), 0 + attackSpeedBonus,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
+            return BlockTags.INCORRECT_FOR_NETHERITE_TOOL;
         }
-
-        Krasyrum.TOOLMAP.put(this.name + "_pickaxe", PICKAXE);
-        Krasyrum.TOOLMAP.put(this.name + "_axe", AXE);
-        Krasyrum.TOOLMAP.put(this.name + "_shovel", SHOVEL);
-        Krasyrum.TOOLMAP.put(this.name + "_sword", SWORD);
-        Krasyrum.TOOLMAP.put(this.name + "_hoe", HOE);
-
-        return this;
-
     }
 
-    public Material armor(int enchantibility, int baseDurability, int[] armor, float knockbackResistance, float toughness, SoundEvent sound) {
-        final RegistryObject<ArmorItem> HELMET;
-        final RegistryObject<ArmorItem> CHESTPLATE;
-        final RegistryObject<ArmorItem> LEGGINGS;
-        final RegistryObject<ArmorItem> BOOTS;
-        this.armorMaterial = new BaseArmorMaterial(enchantibility, new int[]{(int) (baseDurability * 1.2), (int) (baseDurability * 1.5), (int) (baseDurability * 1.3), baseDurability},
-                armor, knockbackResistance, toughness, Krasyrum.MODID + ":" + name,
-                sound, () -> Ingredient.of(Krasyrum.ITEMMAP.get(name + "_ingot").get()));
+    public Material tools(int level, int durability, float speed, float attackDamageBonus, float attackSpeedBonus, int enchantmentValue) {
+        this.toolMaterial = new ToolMaterial(
+                incorrectBlocksTagForLevel(level),
+                durability,
+                speed,
+                attackDamageBonus,
+                enchantmentValue,
+                this.repairTag
+        );
+        Krasyrum.TIERMAP.put(this.name, this.toolMaterial);
 
+        final float swordAttackBaseline = attackDamageBonus * 0.2f;
+        final float pickAttackBaseline = 0.0f;
+        final float axeAttackBaseline = attackDamageBonus * 0.4f;
+        final float shovelAttackBaseline = 0.0f;
+        final float hoeAttackBaseline = -attackDamageBonus * 0.8f;
+
+        DeferredItem<Item> sword = Krasyrum.ITEMS.registerItem(this.name + "_sword",
+                props -> new Item(applyCommonItemProperties(props).sword(this.toolMaterial, swordAttackBaseline, -2.4F + attackSpeedBonus)));
+        DeferredItem<Item> pickaxe = Krasyrum.ITEMS.registerItem(this.name + "_pickaxe",
+                props -> new Item(applyCommonItemProperties(props).pickaxe(this.toolMaterial, pickAttackBaseline, -2.8F + attackSpeedBonus)));
+        DeferredItem<Item> axe = Krasyrum.ITEMS.registerItem(this.name + "_axe",
+                props -> new AxeItem(this.toolMaterial, axeAttackBaseline, -3.0F + attackSpeedBonus, applyCommonItemProperties(props)));
+        DeferredItem<Item> shovel = Krasyrum.ITEMS.registerItem(this.name + "_shovel",
+                props -> new ShovelItem(this.toolMaterial, shovelAttackBaseline, -2.8F + attackSpeedBonus, applyCommonItemProperties(props)));
+        DeferredItem<Item> hoe = Krasyrum.ITEMS.registerItem(this.name + "_hoe",
+                props -> new HoeItem(this.toolMaterial, hoeAttackBaseline, attackSpeedBonus, applyCommonItemProperties(props)));
+
+        Krasyrum.TOOLMAP.put(this.name + "_pickaxe", pickaxe);
+        Krasyrum.TOOLMAP.put(this.name + "_axe", axe);
+        Krasyrum.TOOLMAP.put(this.name + "_shovel", shovel);
+        Krasyrum.TOOLMAP.put(this.name + "_sword", sword);
+        Krasyrum.TOOLMAP.put(this.name + "_hoe", hoe);
+
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.addAll(List.of(sword, pickaxe, axe, shovel, hoe));
+
+        return this;
+    }
+
+    public Material armor(int enchantability, int baseDurability, int[] armor, float knockbackResistance, float toughness, Holder<SoundEvent> sound) {
+        ResourceKey<EquipmentAsset> assetId = ResourceKey.create(
+                EquipmentAssets.ROOT_ID,
+                Identifier.fromNamespaceAndPath(Krasyrum.MODID, this.name)
+        );
+        Map<ArmorType, Integer> defenseMap = Map.of(
+                ArmorType.BOOTS, armor[0],
+                ArmorType.LEGGINGS, armor[1],
+                ArmorType.CHESTPLATE, armor[2],
+                ArmorType.HELMET, armor[3]
+        );
+
+        this.armorMaterial = new ArmorMaterial(
+                baseDurability,
+                defenseMap,
+                enchantability,
+                sound,
+                toughness,
+                knockbackResistance,
+                this.repairTag,
+                assetId
+        );
         Krasyrum.ARMORMATERIALMAP.put(this.name, this.armorMaterial);
 
-        if (fireResistant) {
-            HELMET = Krasyrum.ITEMS.register(this.name + "_helmet",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.HEAD,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            CHESTPLATE = Krasyrum.ITEMS.register(this.name + "_chestplate",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.CHEST,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            LEGGINGS = Krasyrum.ITEMS.register(this.name + "_leggings",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.LEGS,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-            BOOTS = Krasyrum.ITEMS.register(this.name + "_boots",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.FEET,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).fireResistant().rarity(rarity)));
-        } else {
-            HELMET = Krasyrum.ITEMS.register(this.name + "_helmet",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.HEAD,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            CHESTPLATE = Krasyrum.ITEMS.register(this.name + "_chestplate",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.CHEST,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            LEGGINGS = Krasyrum.ITEMS.register(this.name + "_leggings",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.LEGS,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-            BOOTS = Krasyrum.ITEMS.register(this.name + "_boots",
-                    () -> new ArmorItem(Krasyrum.ARMORMATERIALMAP.get(this.name), EquipmentSlot.FEET,
-                            new Item.Properties().tab(ModCreativeTab.KRASYRUM_TOOLS_ARMOR).rarity(rarity)));
-        }
+        DeferredItem<Item> helmet = Krasyrum.ITEMS.registerItem(this.name + "_helmet",
+                props -> new Item(applyCommonItemProperties(props).humanoidArmor(this.armorMaterial, ArmorType.HELMET)));
+        DeferredItem<Item> chestplate = Krasyrum.ITEMS.registerItem(this.name + "_chestplate",
+                props -> new Item(applyCommonItemProperties(props).humanoidArmor(this.armorMaterial, ArmorType.CHESTPLATE)));
+        DeferredItem<Item> leggings = Krasyrum.ITEMS.registerItem(this.name + "_leggings",
+                props -> new Item(applyCommonItemProperties(props).humanoidArmor(this.armorMaterial, ArmorType.LEGGINGS)));
+        DeferredItem<Item> boots = Krasyrum.ITEMS.registerItem(this.name + "_boots",
+                props -> new Item(applyCommonItemProperties(props).humanoidArmor(this.armorMaterial, ArmorType.BOOTS)));
 
-        Krasyrum.ARMORMAP.put(this.name + "_helmet", HELMET);
-        Krasyrum.ARMORMAP.put(this.name + "_chestplate", CHESTPLATE);
-        Krasyrum.ARMORMAP.put(this.name + "_leggings", LEGGINGS);
-        Krasyrum.ARMORMAP.put(this.name + "_boots", BOOTS);
+        Krasyrum.ARMORMAP.put(this.name + "_helmet", helmet);
+        Krasyrum.ARMORMAP.put(this.name + "_chestplate", chestplate);
+        Krasyrum.ARMORMAP.put(this.name + "_leggings", leggings);
+        Krasyrum.ARMORMAP.put(this.name + "_boots", boots);
 
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.addAll(List.of(helmet, chestplate, leggings, boots));
 
         return this;
     }
 
-    public Material materialBlock(MaterialColor color, float destroyTime, float explosionResistance, boolean rawOreBlock) {
+    public Material materialBlock(MapColor color, float destroyTime, float explosionResistance, boolean rawOreBlock) {
         BlockRegisters.registerMaterialBlock(this.name + "_block", color, destroyTime, explosionResistance, rawOreBlock);
         return this;
     }
 
-    public Material ore(float destroyTime, float explosionResistance, int veinSize, int orePerChunk, int minY, int maxY) {
+    public Material ore(float destroyTime, float explosionResistance) {
         BlockRegisters.registerOre(this.name + "_ore", destroyTime, explosionResistance);
-        ModConfiguredFeatures.registerOverworldOres(this.name + "_ore", veinSize, Krasyrum.OREBLOCKMAP.get(this.name + "_ore"));
-        ModPlacedFeatures.placeOres(this.name + "_ore", Krasyrum.CONFIGUREDOREMAP, orePerChunk, minY, maxY);
         return this;
     }
 
-    public Material deepslateOre(float destroyTime, float explosionResistance, int veinSize, int orePerChunk, int minY, int maxY) {
+    public Material deepslateOre(float destroyTime, float explosionResistance) {
         BlockRegisters.registerDeepslateOre(this.name + "_ore", destroyTime, explosionResistance);
-        ModConfiguredFeatures.registerDeepslateOres(this.name + "_ore", veinSize, Krasyrum.OREBLOCKMAP.get("deepslate_" + this.name + "_ore"));
-        ModPlacedFeatures.placeOres(this.name + "_ore", Krasyrum.CONFIGUREDOREMAP, orePerChunk, minY, maxY);
         return this;
     }
 
-    public Material stoneDeepslateOre(float destroyTime, float explosionResistance, int veinSize, int orePerChunk, int minY, int maxY) {
+    public Material stoneDeepslateOre(float destroyTime, float explosionResistance) {
         BlockRegisters.registerOres(this.name + "_ore", destroyTime, explosionResistance);
-        ModConfiguredFeatures.registerOverworldOres(this.name + "_ore", veinSize, Krasyrum.OREBLOCKMAP.get(this.name + "_ore"), Krasyrum.OREBLOCKMAP.get("deepslate_" + this.name + "_ore"));
-        ModPlacedFeatures.placeOres(this.name + "_ore", Krasyrum.CONFIGUREDOREMAP, orePerChunk, minY, maxY);
         return this;
     }
 
-    public Material netherOre(float destroyTime, float explosionResistance, int veinSize, int orePerChunk, int minY, int maxY) {
+    public Material netherOre(float destroyTime, float explosionResistance) {
         BlockRegisters.registerOre(this.name + "_ore", destroyTime, explosionResistance);
-        ModConfiguredFeatures.registerNetherOres(this.name + "_ore", veinSize, Krasyrum.OREBLOCKMAP.get(this.name + "_ore"));
-        ModPlacedFeatures.placeOres(this.name + "_ore", Krasyrum.CONFIGUREDOREMAP, orePerChunk, minY, maxY);
         return this;
     }
 
-    public Material endOre(float destroyTime, float explosionResistance, int veinSize, int orePerChunk, int minY, int maxY) {
+    public Material endOre(float destroyTime, float explosionResistance) {
         BlockRegisters.registerOre(this.name + "_ore", destroyTime, explosionResistance);
-        ModConfiguredFeatures.registerEndOres(this.name + "_ore", veinSize, Krasyrum.OREBLOCKMAP.get(this.name + "_ore"));
-        ModPlacedFeatures.placeOres(this.name + "_ore", Krasyrum.CONFIGUREDOREMAP, orePerChunk, minY, maxY);
         return this;
     }
 }

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "R R",
+    "R R"
+  ],
+  "key": {
+    "R": "krasyrum:kyranium_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:kyranium_boots"
+  }
+}

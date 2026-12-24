@@ -1,42 +1,46 @@
 package com.dargonboi.krasyrum.util.world.feature;
 
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.Material;
-import net.minecraft.world.level.material.MaterialColor;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class Tree {
 
     private final String name;
-    private final RegistryObject<? extends Block> log;
-    private final RegistryObject<? extends Block> leaves;
+    private final DeferredBlock<? extends Block> log;
+    private final DeferredBlock<? extends Block> leaves;
 
-    public Tree(String name){
+    public Tree(String name) {
         this.name = name;
         this.leaves = leaves();
         this.log = log();
-
     }
 
     public String getName() {
         return name;
     }
 
+    public DeferredBlock<? extends Block> getLog() {
+        return log;
+    }
 
-    private RegistryObject<? extends Block> log(){
+    public DeferredBlock<? extends Block> getLeaves() {
+        return leaves;
+    }
+
+    private DeferredBlock<? extends Block> log() {
         return BlockRegisters.registerBlock(name + "_log",
-                () -> new RotatedPillarBlock(BlockBehaviour.Properties.of(Material.NETHER_WOOD, MaterialColor.COLOR_BLACK).strength(6, 12)));
+                props -> new RotatedPillarBlock(props.mapColor(MapColor.COLOR_BLACK).strength(6, 12).sound(SoundType.NETHER_WOOD)));
     }
 
-    private RegistryObject<? extends Block> leaves(){
+    private DeferredBlock<? extends Block> leaves() {
         return BlockRegisters.registerBlock(name + "_leaves",
-                () -> new LeavesBlock(BlockBehaviour.Properties.of(Material.NETHER_WOOD, MaterialColor.COLOR_BLACK).strength(3, 5)));
+                props -> new UntintedParticleLeavesBlock(0.01f, ParticleTypes.ASH,
+                        props.mapColor(MapColor.COLOR_BLACK).strength(3, 5).sound(SoundType.GRASS).noOcclusion()));
     }
-
-
 }

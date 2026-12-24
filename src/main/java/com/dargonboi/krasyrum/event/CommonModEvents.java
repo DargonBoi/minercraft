@@ -1,13 +1,9 @@
 package com.dargonboi.krasyrum.event;
 
 import com.dargonboi.krasyrum.Krasyrum;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@Mod.EventBusSubscriber(modid = Krasyrum.MODID, bus = Bus.MOD)
+@EventBusSubscriber(modid = Krasyrum.MODID)
 public class CommonModEvents {
 
-
 }
-
-

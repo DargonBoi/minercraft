@@ -1,90 +1,87 @@
 package com.dargonboi.krasyrum.util.item;
 
 import com.dargonboi.krasyrum.Krasyrum;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+
+import java.util.List;
+import java.util.function.Supplier;
+import java.util.function.UnaryOperator;
 
 public class ItemRegisters {
 
+    public static final List<DeferredHolder<Item, ? extends Item>> DEFAULT_TAB = ModCreativeTab.MATERIAL_TAB_ITEMS;
 
-    public static final CreativeModeTab DEFAULT_TAB = ModCreativeTab.KRASYRUM_MATERIALS;
-
-    public static RegistryObject<Item> registerItem(String name, Item.Properties properties) {
-        final RegistryObject<Item> ITEM = Krasyrum.ITEMS.register(name, () -> new Item(properties));
-        Krasyrum.ITEMMAP.put(name, ITEM);
-        return Krasyrum.ITEMMAP.get(name);
+    public static DeferredItem<Item> registerItem(String name, UnaryOperator<Item.Properties> propertiesModifier) {
+        return registerItem(name, DEFAULT_TAB, propertiesModifier);
     }
 
-
-    public static RegistryObject<Item> registerItem(String name, CreativeModeTab tab, Rarity rarity, boolean isFireResistant) {
-        final RegistryObject<Item> ITEM;
-        if (isFireResistant) {
-            ITEM = registerItem(name, new Item.Properties().tab(tab).rarity(rarity).fireResistant());
-        } else {
-            ITEM = registerItem(name, new Item.Properties().tab(tab).rarity(rarity));
-        }
-        Krasyrum.ITEMMAP.put(name, ITEM);
-        return Krasyrum.ITEMMAP.get(name);
+    public static DeferredItem<Item> registerItem(String name, List<DeferredHolder<Item, ? extends Item>> tabList, UnaryOperator<Item.Properties> propertiesModifier) {
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem(name, props -> new Item(propertiesModifier.apply(props)));
+        Krasyrum.ITEMMAP.put(name, item);
+        tabList.add(item);
+        return item;
     }
 
-    public static RegistryObject<Item> registerItem(String name, Rarity rarity, boolean isFireResistant) {
+    public static DeferredItem<Item> registerItem(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Supplier<Rarity> rarity, boolean isFireResistant) {
+        return registerItem(name, tabList, props -> {
+            Item.Properties updated = props.rarity(rarity.get());
+            return isFireResistant ? updated.fireResistant() : updated;
+        });
+    }
+
+    public static DeferredItem<Item> registerItem(String name, Supplier<Rarity> rarity, boolean isFireResistant) {
         return registerItem(name, DEFAULT_TAB, rarity, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerItem(String name, boolean isFireResistant) {
-        return registerItem(name, DEFAULT_TAB, Rarity.COMMON, isFireResistant);
+    public static DeferredItem<Item> registerItem(String name, Rarity rarity, boolean isFireResistant) {
+        return registerItem(name, DEFAULT_TAB, () -> rarity, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerItem(String name) {
-        return registerItem(name, DEFAULT_TAB, Rarity.COMMON, false);
+    public static DeferredItem<Item> registerItem(String name, boolean isFireResistant) {
+        return registerItem(name, DEFAULT_TAB, () -> Rarity.COMMON, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerIngot(String name, CreativeModeTab tab, Rarity rarity, boolean isFireResistant) {
-        final RegistryObject<Item> ITEM;
-        if (isFireResistant) {
-            ITEM = registerItem(name + "_ingot", new Item.Properties().tab(tab).rarity(rarity).fireResistant());
-        } else {
-            ITEM = registerItem(name + "_ingot", new Item.Properties().tab(tab).rarity(rarity));
-        }
-        return ITEM;
+    public static DeferredItem<Item> registerItem(String name) {
+        return registerItem(name, DEFAULT_TAB, () -> Rarity.COMMON, false);
     }
 
-    public static RegistryObject<Item> registerIngot(String name, CreativeModeTab tab, Rarity rarity) {
-        registerRaw(name, tab, rarity, false);
-        return registerIngot(name, tab, rarity, false);
+    public static DeferredItem<Item> registerIngot(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Supplier<Rarity> rarity, boolean isFireResistant) {
+        return registerItem(name + "_ingot", tabList, rarity, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerIngot(String name, Rarity rarity, boolean isFireResistant) {
+    public static DeferredItem<Item> registerIngot(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Supplier<Rarity> rarity) {
+        registerRaw(name, tabList, rarity, false);
+        return registerIngot(name, tabList, rarity, false);
+    }
+
+    public static DeferredItem<Item> registerIngot(String name, Supplier<Rarity> rarity, boolean isFireResistant) {
         registerRaw(name, DEFAULT_TAB, rarity, isFireResistant);
         return registerIngot(name, DEFAULT_TAB, rarity, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerIngot(String name) {
-        registerRaw(name, DEFAULT_TAB, Rarity.COMMON, false);
-        return registerIngot(name, DEFAULT_TAB, Rarity.COMMON, false);
+    public static DeferredItem<Item> registerIngot(String name) {
+        registerRaw(name, DEFAULT_TAB, () -> Rarity.COMMON, false);
+        return registerIngot(name, DEFAULT_TAB, () -> Rarity.COMMON, false);
     }
 
-    public static RegistryObject<Item> registerRaw(String name, CreativeModeTab tab, Rarity rarity, boolean isFireResistant) {
-        final RegistryObject<Item> ITEM;
-        if (isFireResistant) {
-            ITEM = registerItem("raw_" + name, new Item.Properties().tab(tab).rarity(rarity).fireResistant());
-        } else {
-            ITEM = registerItem("raw_" + name, new Item.Properties().tab(tab).rarity(rarity));
-        }
-        return ITEM;
+    public static DeferredItem<Item> registerRaw(String name, List<DeferredHolder<Item, ? extends Item>> tabList, Supplier<Rarity> rarity, boolean isFireResistant) {
+        return registerItem("raw_" + name, tabList, rarity, isFireResistant);
     }
 
-    public static RegistryObject<Item> registerBucket(String name, RegistryObject<FlowingFluid> fluid, Item.Properties properties) {
-        final RegistryObject<Item> BUCKET = Krasyrum.ITEMS.register(name, () -> new BucketItem(fluid, properties));
-        Krasyrum.ITEMMAP.put(name, BUCKET);
-        return Krasyrum.ITEMMAP.get(name);
+    public static DeferredItem<Item> registerBucket(String name, Supplier<? extends FlowingFluid> fluid, UnaryOperator<Item.Properties> propertiesModifier) {
+        DeferredItem<Item> bucket = Krasyrum.ITEMS.registerItem(name, props -> new BucketItem(fluid.get(), propertiesModifier.apply(props)));
+        Krasyrum.ITEMMAP.put(name, bucket);
+        DEFAULT_TAB.add(bucket);
+        return bucket;
     }
 
-    public static RegistryObject<Item> registerBucket(String name, RegistryObject<FlowingFluid> fluid) {
-        registerBucket(name, fluid, new Item.Properties().tab(ModCreativeTab.KRASYRUM_MATERIALS).craftRemainder(Items.BUCKET).stacksTo(1));
-        return Krasyrum.ITEMMAP.get(name);
+    public static DeferredItem<Item> registerBucket(String name, Supplier<? extends FlowingFluid> fluid) {
+        return registerBucket(name, fluid, props -> props.craftRemainder(Items.BUCKET).stacksTo(1));
     }
-
-
 }

@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "krasyrum:titanium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "krasyrum:titanium"
+      }
+    ]
+  }
+}

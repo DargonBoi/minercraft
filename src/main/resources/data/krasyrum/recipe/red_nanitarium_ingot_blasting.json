@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "krasyrum:raw_red_nanitarium",
+  "result": {
+    "id": "krasyrum:red_nanitarium_ingot"
+  },
+  "experience": 5.0,
+  "cookingtime": 1200
+}

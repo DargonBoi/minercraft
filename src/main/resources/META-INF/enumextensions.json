@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "KRASYRUM_INSANE",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "com/dargonboi/krasyrum/util/item/ModRarities",
+        "field": "INSANE_PROXY"
+      }
+    }
+  ]
+}

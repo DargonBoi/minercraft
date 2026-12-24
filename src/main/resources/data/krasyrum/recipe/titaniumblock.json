@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "RRR",
+    "RRR"
+  ],
+  "key": {
+    "R": "krasyrum:titanium_ingot"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:titanium_block"
+  }
+}

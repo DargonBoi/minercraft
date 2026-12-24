@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " RB",
+    " SR",
+    " S "
+  ],
+  "key": {
+    "R": "krasyrum:red_nanitarium_ingot",
+    "B": "krasyrum:red_nanitarium_block",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:red_nanitarium_axe"
+  }
+}

@@ -1,26 +1,40 @@
 {
-  "ultrawarm": true,
-  "natural": false,
-  "piglin_safe": true,
-  "respawn_anchor_works": true,
-  "bed_works": false,
-  "has_raids": false,
-  "has_skylight": false,
-  "has_ceiling": true,
-  "coordinate_scale": 8,
   "ambient_light": 0.1,
-  "fixed_time": 18000,
-  "logical_height": 128,
-  "effects": "minecraft:the_nether",
-  "infiniburn": "#minecraft:infiniburn_nether",
-  "min_y": 0,
+  "attributes": {
+    "minecraft:gameplay/bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never",
+      "explodes": true
+    },
+    "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/fast_lava": true,
+    "minecraft:gameplay/piglins_zombify": false,
+    "minecraft:gameplay/respawn_anchor_works": true,
+    "minecraft:gameplay/sky_light_level": 4.0,
+    "minecraft:gameplay/snow_golem_melts": true,
+    "minecraft:gameplay/water_evaporates": true,
+    "minecraft:visual/ambient_light_color": "#302821",
+    "minecraft:visual/fog_end_distance": 96.0,
+    "minecraft:visual/fog_start_distance": 10.0,
+    "minecraft:visual/sky_light_color": "#7a7aff",
+    "minecraft:visual/sky_light_factor": 0.0
+  },
+  "cardinal_light": "nether",
+  "coordinate_scale": 8.0,
+  "has_ceiling": true,
+  "has_ender_dragon_fight": false,
+  "has_fixed_time": true,
+  "has_skylight": false,
   "height": 256,
+  "infiniburn": "#minecraft:infiniburn_nether",
+  "logical_height": 128,
+  "min_y": 0,
+  "monster_spawn_block_light_limit": 0,
   "monster_spawn_light_level": {
     "type": "minecraft:uniform",
-    "value": {
-      "min_inclusive": 0,
-      "max_inclusive": 10
-    }
+    "min_inclusive": 0,
+    "max_inclusive": 10
   },
-  "monster_spawn_block_light_limit": 0
+  "skybox": "none",
+  "timelines": "#minecraft:in_nether"
 }

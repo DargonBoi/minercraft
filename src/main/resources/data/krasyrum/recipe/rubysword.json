@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    " R ",
+    " s "
+  ],
+  "key": {
+    "R": "krasyrum:ruby",
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:ruby_sword"
+  }
+}

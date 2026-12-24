@@ -1,20 +1,23 @@
 {
-  "temperature": -1,
+  "temperature": -1.0,
   "downfall": 0.1,
-  "precipitation": "snow",
-  "category": "desert",
-  "effects": {
-    "sky_color": 401233,
-    "fog_color": 401233,
-    "water_color": 5663119,
-    "water_fog_color": 334146,
-    "grass_color_modifier": "swamp",
-    "mood_sound": {
-      "sound": "minecraft:ambient.cave",
-      "tick_delay": 3000,
-      "block_search_extent": 8,
-      "offset": 2
+  "has_precipitation": true,
+  "attributes": {
+    "minecraft:visual/sky_color": "#061f51",
+    "minecraft:visual/fog_color": "#061f51",
+    "minecraft:visual/water_fog_color": "#051942",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 3000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
     }
+  },
+  "effects": {
+    "water_color": "#56698f",
+    "grass_color_modifier": "swamp"
   },
   "spawners": {
     "monster": [
@@ -103,10 +106,7 @@
     "misc": []
   },
   "spawn_costs": {},
-  "carvers": {
-    "air": [
-    ]
-  },
+  "carvers": [],
   "features": [
     [],
     [],

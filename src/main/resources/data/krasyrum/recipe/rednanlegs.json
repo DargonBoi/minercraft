@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RBR",
+    "R R",
+    "R R"
+  ],
+  "key": {
+    "R": "krasyrum:red_nanitarium_ingot",
+    "B": "krasyrum:red_nanitarium_block"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:red_nanitarium_leggings"
+  }
+}

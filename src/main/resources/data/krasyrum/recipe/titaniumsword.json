@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    " R ",
+    " s "
+  ],
+  "key": {
+    "R": "krasyrum:titanium_ingot",
+    "s": "minecraft:stick"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:titanium_sword"
+  }
+}

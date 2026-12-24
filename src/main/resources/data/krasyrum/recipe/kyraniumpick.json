@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ttt",
+    " s ",
+    " s "
+  ],
+  "key": {
+    "t": "krasyrum:kyranium_ingot",
+    "s": "krasyrum:kyranium_handle"
+  },
+  "result": {
+    "count": 1,
+    "id": "krasyrum:kyranium_pickaxe"
+  }
+}
