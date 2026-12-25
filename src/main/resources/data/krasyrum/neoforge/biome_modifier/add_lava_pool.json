@@ -2,5 +2,5 @@
   "type": "neoforge:add_features",
   "biomes": "krasyrum:krasyrum_hot_spot",
   "features": "krasyrum:lava_pool",
-  "step": "underground_ores"
+  "step": "surface_structures"
 }

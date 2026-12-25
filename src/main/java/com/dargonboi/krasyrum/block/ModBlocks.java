@@ -3,26 +3,87 @@ package com.dargonboi.krasyrum.block;
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
+import com.dargonboi.krasyrum.util.item.ModCreativeTab;
+import net.minecraft.util.ColorRGBA;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MagmaBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 public class ModBlocks {
+
+    private static final FoodProperties RED_MUSHROOM_FOOD = new FoodProperties.Builder()
+            .nutrition(6)
+            .saturationModifier(0.75F)
+            .build();
+
+    private static final Consumable RED_MUSHROOM_CONSUMABLE = Consumables.defaultFood()
+            .consumeSeconds(1.2F)
+            .build();
 
     public static final DeferredBlock<LiquidBlock> BOILING_WATER_BLOCK = Krasyrum.BLOCKS.registerBlock("boiling_water_block",
             props -> new LiquidBlock(ModFluids.SOURCE_BOILING_WATER.get(), props),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
 
+    public static final DeferredBlock<KrasyrumMushroomBlock> RED_KRASYRUM_MUSHROOM =
+            registerMushroom("red_krasyrum_mushroom", MapColor.COLOR_RED, true);
+
+    public static final DeferredBlock<KrasyrumMushroomBlock> ORANGE_KRASYRUM_MUSHROOM =
+            registerMushroom("orange_krasyrum_mushroom", MapColor.COLOR_ORANGE, false);
+
+    private static DeferredBlock<KrasyrumMushroomBlock> registerMushroom(String name, MapColor color, boolean edible) {
+        DeferredBlock<KrasyrumMushroomBlock> block = Krasyrum.BLOCKS.registerBlock(name,
+                props -> new KrasyrumMushroomBlock(props.mapColor(color).strength(0.3F).sound(SoundType.FUNGUS).noOcclusion()));
+        Krasyrum.BLOCKMAP.put(name, block);
+
+        DeferredItem<BlockItem> item = Krasyrum.ITEMS.registerItem(name, props -> {
+            Item.Properties itemProps = props.useBlockDescriptionPrefix();
+            if (edible) {
+                itemProps = itemProps.food(RED_MUSHROOM_FOOD, RED_MUSHROOM_CONSUMABLE);
+            }
+            return new BlockItem(block.get(), itemProps);
+        });
+        if (edible) {
+            ModCreativeTab.FOOD_TAB_ITEMS.add(item);
+        } else {
+            Krasyrum.OREITEMMAP.put(name, item);
+        }
+        return block;
+    }
+
     public static void register() {
         BlockRegisters.registerBlock("krasyrum_stone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("krasyrum_cobblestone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
-        BlockRegisters.registerBlock("krasyrum_magma", props -> new MagmaBlock(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("krasyrum_magma", props -> new MagmaBlock(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 3)));
         BlockRegisters.registerBlock("overgrown_krasyrum_stone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("krasyrum_sand", props -> new ColoredFallingBlock(new ColorRGBA(0x6C6A64), props.mapColor(MapColor.COLOR_GRAY).strength(0.7f).sound(SoundType.SAND)));
+        BlockRegisters.registerBlock("marble", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(3.0f, 8.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("obsidian_block", props -> new Block(props.mapColor(MapColor.COLOR_BLACK).strength(25f, 1200f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+
+        // Geothermal palette & interactive vents
+        BlockRegisters.registerBlock("travertine", props -> new Block(props.mapColor(MapColor.SAND).strength(2.5f, 6.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("sulfur_crusted_reibedite", props -> new Block(props.mapColor(MapColor.COLOR_YELLOW).strength(16f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("ochre_microbial_crust", props -> new Block(props.mapColor(MapColor.TERRACOTTA_YELLOW).strength(2.0f, 5.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("rust_microbial_crust", props -> new Block(props.mapColor(MapColor.TERRACOTTA_ORANGE).strength(2.0f, 5.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("fumarole", props -> new FumaroleBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 2)));
+        BlockRegisters.registerBlock("geyser", props -> new GeyserBlock(props.mapColor(MapColor.COLOR_GRAY).strength(8.0f, 600f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(GeyserBlock.ERUPTING) ? 8 : 2)));
+
+        // Geothermal flora
+        BlockRegisters.registerBlock("steam_moss", props -> new SteamMossBlock(props.mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2f).sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
 
         BlockRegisters.registerBlock("dark_fungus", props -> new FungusBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));
         BlockRegisters.registerBlock("dark_fungus_clump", props -> new FungusGroupBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));

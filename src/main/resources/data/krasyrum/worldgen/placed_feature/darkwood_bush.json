@@ -2,14 +2,11 @@
   "feature": "krasyrum:darkwood_bush",
   "placement": [
     {
-      "type": "minecraft:biome"
-    },
-    {
-      "type": "minecraft:in_square"
-    },
-    {
       "type": "minecraft:count_on_every_layer",
       "count": 6
+    },
+    {
+      "type": "minecraft:biome"
     }
   ]
 }

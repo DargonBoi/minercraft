@@ -16,9 +16,9 @@ public class ModFluids {
             DeferredRegister.create(Registries.FLUID, Krasyrum.MODID);
 
     public static final DeferredHolder<Fluid, FlowingFluid> SOURCE_BOILING_WATER = FLUIDS.register("boiling_water_fluid",
-            () -> new BaseFlowingFluid.Source(ModFluids.BOILING_WATER_FLUID_PROPERTIES));
+            () -> new BoilingWaterFluid.Source(ModFluids.BOILING_WATER_FLUID_PROPERTIES));
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_BOILING_WATER = FLUIDS.register("flowing_boiling_water",
-            () -> new BaseFlowingFluid.Flowing(ModFluids.BOILING_WATER_FLUID_PROPERTIES));
+            () -> new BoilingWaterFluid.Flowing(ModFluids.BOILING_WATER_FLUID_PROPERTIES));
 
     public static final BaseFlowingFluid.Properties BOILING_WATER_FLUID_PROPERTIES = new BaseFlowingFluid.Properties(
             ModFluidTypes.BOILING_WATER_FLUID_TYPE, SOURCE_BOILING_WATER, FLOWING_BOILING_WATER)

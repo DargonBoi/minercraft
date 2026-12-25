@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:krasyrum_hot_spot",
+  "features": "krasyrum:hot_spring",
+  "step": "surface_structures"
+}

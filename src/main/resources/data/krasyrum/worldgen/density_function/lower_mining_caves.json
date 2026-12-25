@@ -1,0 +1,47 @@
+{
+  "type": "minecraft:add",
+  "argument1": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": -62,
+      "to_y": -50,
+      "from_value": 2.0,
+      "to_value": 0.0
+    },
+    "argument2": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 74,
+      "to_y": 90,
+      "from_value": 0.0,
+      "to_value": 2.0
+    }
+  },
+  "argument2": {
+    "type": "minecraft:min",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": "minecraft:overworld/caves/spaghetti_2d",
+      "argument2": "minecraft:overworld/caves/spaghetti_roughness_function"
+    },
+    "argument2": {
+      "type": "minecraft:clamp",
+      "min": -0.5,
+      "max": 1.0,
+      "input": {
+        "type": "minecraft:add",
+        "argument1": 0.48,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": 0.55,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "minecraft:cave_cheese",
+            "xz_scale": 1.4,
+            "y_scale": 0.9
+          }
+        }
+      }
+    }
+  }
+}

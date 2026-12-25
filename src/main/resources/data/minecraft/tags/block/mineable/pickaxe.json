@@ -18,6 +18,18 @@
     "krasyrum:titanium_block",
     "krasyrum:ruby_ore",
     "krasyrum:deepslate_ruby_ore",
-    "krasyrum:ruby_block"
+    "krasyrum:ruby_block",
+    "krasyrum:marble",
+    "krasyrum:obsidian_block",
+    "krasyrum:geyser",
+    "krasyrum:krasyrum_stone",
+    "krasyrum:krasyrum_cobblestone",
+    "krasyrum:krasyrum_magma",
+    "krasyrum:overgrown_krasyrum_stone",
+    "krasyrum:travertine",
+    "krasyrum:sulfur_crusted_reibedite",
+    "krasyrum:ochre_microbial_crust",
+    "krasyrum:rust_microbial_crust",
+    "krasyrum:fumarole"
   ]
 }

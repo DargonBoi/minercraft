@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:add",
+      "argument1": 216.0,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 14.0,
+        "argument2": {
+          "type": "minecraft:noise",
+          "noise": "krasyrum:floor_elevation",
+          "xz_scale": 0.35,
+          "y_scale": 0.0
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -12.0,
+      "argument2": {
+        "type": "minecraft:max",
+        "argument1": 0.0,
+        "argument2": {
+          "type": "minecraft:add",
+          "argument1": 0.50,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": -1.0,
+            "argument2": {
+              "type": "minecraft:abs",
+              "argument": {
+                "type": "minecraft:noise",
+                "noise": "krasyrum:pillar_column",
+                "xz_scale": 0.40,
+                "y_scale": 0.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

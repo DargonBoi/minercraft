@@ -3,10 +3,13 @@ package com.dargonboi.krasyrum;
 import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
+import com.dargonboi.krasyrum.item.ModEffects;
 import com.dargonboi.krasyrum.item.ModFoods;
 import com.dargonboi.krasyrum.item.ModIngots;
 import com.dargonboi.krasyrum.item.ModPotions;
 import com.dargonboi.krasyrum.util.Material;
+import com.dargonboi.krasyrum.util.ModAttachments;
+import com.dargonboi.krasyrum.util.ModParticles;
 import com.dargonboi.krasyrum.util.item.ModCreativeTab;
 import com.dargonboi.krasyrum.util.item.ModRarities;
 import com.dargonboi.krasyrum.util.world.feature.Tree;
@@ -15,9 +18,14 @@ import com.dargonboi.krasyrum.world.feature.darkforest.DarkFungusFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
+import com.dargonboi.krasyrum.world.feature.hotspot.FumaroleFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.GeyserVentFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.HotSpringFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.KrasyrumMushroomFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.LavaPoolFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MagmaFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MiniVolcanoFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.TravertineTerraceFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -33,6 +41,9 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -71,8 +82,26 @@ public class Krasyrum {
     private static final DeferredHolder<Feature<?>, MiniVolcanoFeature> MINI_VOLCANO = FEATURES.register("mini_volcano",
             () -> new MiniVolcanoFeature(NoneFeatureConfiguration.CODEC));
 
+    private static final DeferredHolder<Feature<?>, HotSpringFeature> HOT_SPRING = FEATURES.register("hot_spring",
+            () -> new HotSpringFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, GeyserVentFeature> GEYSER_VENT = FEATURES.register("geyser_vent",
+            () -> new GeyserVentFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, FumaroleFeature> FUMAROLE_VENT = FEATURES.register("fumarole_vent",
+            () -> new FumaroleFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, TravertineTerraceFeature> TRAVERTINE_TERRACE = FEATURES.register("travertine_terrace",
+            () -> new TravertineTerraceFeature(NoneFeatureConfiguration.CODEC));
+
     private static final DeferredHolder<Feature<?>, MagmaFeature> MAGMA = FEATURES.register("magma",
             () -> new MagmaFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, KrasyrumMushroomFeature> RED_KRASYRUM_MUSHROOM_FEATURE = FEATURES.register("red_krasyrum_mushroom",
+            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.RED_KRASYRUM_MUSHROOM, 3));
+
+    private static final DeferredHolder<Feature<?>, KrasyrumMushroomFeature> ORANGE_KRASYRUM_MUSHROOM_FEATURE = FEATURES.register("orange_krasyrum_mushroom",
+            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.ORANGE_KRASYRUM_MUSHROOM, 2));
 
     private static final Tree DARKWOOD = new Tree("darkwood");
     private static final DeferredHolder<Feature<?>, DarkwoodTreeFeature> DARKWOOD_TREE = FEATURES.register("darkwood_tree",
@@ -140,11 +169,36 @@ public class Krasyrum {
         ITEMS.register(bus);
         BLOCKS.register(bus);
         ModCreativeTab.register(bus);
+        ModEffects.register(bus);
         ModPotions.register(bus);
+        ModAttachments.register(bus);
+        ModParticles.register(bus);
         ModDimensions.register();
 
         ModFluids.register(bus);
         ModFluidTypes.register(bus);
         FEATURES.register(bus);
+
+        bus.addListener(this::commonSetup);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            // Lava + Boiling Water = Krasyrum Magma (source lava) / Krasyrum Cobblestone (flowing lava)
+            FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new FluidInteractionRegistry.InteractionInformation(
+                    ModFluidTypes.BOILING_WATER_FLUID_TYPE.get(),
+                    fluidState -> fluidState.isSource()
+                            ? BLOCKMAP.get("krasyrum_magma").get().defaultBlockState()
+                            : BLOCKMAP.get("krasyrum_cobblestone").get().defaultBlockState()
+            ));
+
+            // Flowing Boiling Water + Cold Water = Krasyrum Cobblestone
+            FluidInteractionRegistry.addInteraction(ModFluidTypes.BOILING_WATER_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                    NeoForgeMod.WATER_TYPE.value(),
+                    fluidState -> fluidState.isSource()
+                            ? BLOCKMAP.get("marble").get().defaultBlockState()
+                            : BLOCKMAP.get("krasyrum_cobblestone").get().defaultBlockState()
+            ));
+        });
     }
 }

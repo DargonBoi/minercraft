@@ -1,6 +1,6 @@
 package com.dargonboi.krasyrum.world.feature.hotspot;
 
-import com.dargonboi.krasyrum.block.ModBlocks;
+import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
@@ -11,55 +11,54 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
+/**
+ * Generates contained lava pools across four weighted size tiers
+ * (Small 43%, Medium 40%, Large 14%, Extra Large caldera basin 3%).
+ */
 public class LavaPoolFeature extends Feature<NoneFeatureConfiguration> {
 
-    private int poolMaxRadius;
-
-    public LavaPoolFeature(Codec<NoneFeatureConfiguration> pCodec, int poolMaxRadius) {
-        super(pCodec);
-        this.poolMaxRadius = poolMaxRadius;
+    public LavaPoolFeature(Codec<NoneFeatureConfiguration> codec, int poolMaxRadius) {
+        super(codec);
     }
 
     @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> pContext) {
-        BlockPos origin = pContext.origin().below();
-        WorldGenLevel worldgenlevel = pContext.level();
-        RandomSource randomsource = pContext.random();
-        if (worldgenlevel.getBlockState(origin.below()) == ModBlocks.BOILING_WATER_BLOCK.get().defaultBlockState()) {
-            return false;
-        }
-        if (worldgenlevel.getBlockState(origin.above()) != Blocks.AIR.defaultBlockState()) {
-            return false;
-        }
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        BlockPos origin = context.origin().below();
+        WorldGenLevel level = context.level();
+        RandomSource random = context.random();
 
-        if (FeatureHelper.blockCheck(origin, worldgenlevel, 2, Blocks.AIR.defaultBlockState()))
-            return false;
-        if (FeatureHelper.blockCheck(origin, worldgenlevel, 2, Blocks.CAVE_AIR.defaultBlockState()))
-            return false;
+        HotspotSizeTier tier = HotspotSizeTier.roll(random);
+        FeatureHelper.PoolStyle style = switch (tier) {
+            case SMALL -> new FeatureHelper.PoolStyle(
+                    Blocks.LAVA,
+                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
+                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
+                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
+                    null, null, null, 0.0F, false, 1, 2, 2.4
+            );
+            case MEDIUM -> new FeatureHelper.PoolStyle(
+                    Blocks.LAVA,
+                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
+                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
+                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
+                    null, null, null, 0.0F, false, 2, 3, 4.6
+            );
+            case LARGE -> new FeatureHelper.PoolStyle(
+                    Blocks.LAVA,
+                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
+                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
+                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
+                    null, null, null, 0.0F, false, 3, 4, 6.8
+            );
+            case EXTRA_LARGE -> new FeatureHelper.PoolStyle(
+                    Blocks.LAVA,
+                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
+                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
+                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
+                    null, null, null, 0.0F, false, 3, 5, 9.4
+            );
+        };
 
-        int w = randomsource.nextInt(6);
-        int h = randomsource.nextInt(6);
-        FeatureHelper.filledNoOverhangEllipse(origin, Blocks.LAVA, w, h, worldgenlevel);
-        int poolCount = randomsource.nextInt(3);
-        for (int i = 0; i <= poolCount; i++) {
-
-            int north = randomsource.nextInt(12) - 6;
-            int west = randomsource.nextInt(12) - 6;
-
-            if (north < 2 && north > -2)
-                north = north + 3;
-            if (west < 2 && west > -2)
-                west = west + 3;
-
-            int a = randomsource.nextInt(4) + 2;
-            int b = randomsource.nextInt(4) + 2;
-
-            FeatureHelper.filledNoOverhangEllipse(origin.north(north).west(west), Blocks.LAVA, randomsource.nextInt(6), randomsource.nextInt(6), worldgenlevel);
-        }
-
-        System.out.println("===================> Lava Pool Registration Success");
-        return true;
+        return FeatureHelper.placeContainedPool(level, origin, random, style);
     }
-
 }
-

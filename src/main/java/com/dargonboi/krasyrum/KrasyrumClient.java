@@ -1,7 +1,9 @@
 package com.dargonboi.krasyrum;
 
+import com.dargonboi.krasyrum.client.particle.SteamMistParticle;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
+import com.dargonboi.krasyrum.util.ModParticles;
 import com.dargonboi.krasyrum.util.fluid.BaseFluidType;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
@@ -11,6 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
 import org.joml.Vector3f;
@@ -42,5 +45,17 @@ public class KrasyrumClient {
                 ModFluids.SOURCE_BOILING_WATER,
                 ModFluids.FLOWING_BOILING_WATER
         );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.STEAM_MIST.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.STEAM_MIST));
+        event.registerSpriteSet(ModParticles.GEYSER_POOF.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.GEYSER_POOF));
+        event.registerSpriteSet(ModParticles.GEYSER_PLUME.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.GEYSER_PLUME));
+        event.registerSpriteSet(ModParticles.FUMAROLE_STEAM.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.FUMAROLE_STEAM));
     }
 }

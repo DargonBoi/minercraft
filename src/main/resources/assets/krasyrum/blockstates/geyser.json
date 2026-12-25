@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "erupting=false": {
+      "model": "krasyrum:block/geyser"
+    },
+    "erupting=true": {
+      "model": "krasyrum:block/geyser"
+    }
+  }
+}

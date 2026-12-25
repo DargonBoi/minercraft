@@ -6,10 +6,15 @@ import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
+/**
+ * Places small, irregular thermal magma fissures feathered into cobbled reibedite
+ * and sulfur crust rather than abrupt flat sheets.
+ */
 public class MagmaFeature extends Feature<NoneFeatureConfiguration> {
 
     public MagmaFeature(Codec<NoneFeatureConfiguration> pCodec) {
@@ -19,40 +24,55 @@ public class MagmaFeature extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> pContext) {
         BlockPos origin = pContext.origin().below();
-        WorldGenLevel worldgenlevel = pContext.level();
-        RandomSource randomsource = pContext.random();
+        WorldGenLevel level = pContext.level();
+        RandomSource random = pContext.random();
 
-        placeSphere(origin, worldgenlevel, randomsource, randomsource.nextInt(3)+4);
-        if(randomsource.nextInt(10) <= 3)
-            placeSphere(origin.north(randomsource.nextInt(6) - 12).west(randomsource.nextInt(6) - 12), worldgenlevel, randomsource,  randomsource.nextInt(3)+4);
-
-        if(randomsource.nextInt(10) <= 3)
-            placeSphere(origin.north(randomsource.nextInt(6) - 12).west(randomsource.nextInt(6) - 12), worldgenlevel, randomsource,  randomsource.nextInt(3)+4);
-
-        if(randomsource.nextInt(10) <= 3)
-            placeSphere(origin.north(randomsource.nextInt(6) - 12).west(randomsource.nextInt(6) - 12), worldgenlevel, randomsource, randomsource.nextInt(3)+4);
-
-        if(randomsource.nextInt(10) <= 3)
-            placeSphere(origin.north(randomsource.nextInt(6) - 12).west(randomsource.nextInt(6) - 12), worldgenlevel, randomsource, randomsource.nextInt(3)+4);
-
-        if(randomsource.nextInt(10) <= 3)
-            placeSphere(origin.north(randomsource.nextInt(6) - 12).west(randomsource.nextInt(6) - 12), worldgenlevel, randomsource, randomsource.nextInt(3)+4);
-
-
-
-
-        return true;
-    }
-
-    public static boolean placeSphere(BlockPos origin, WorldGenLevel worldgenlevel, RandomSource randomSource, int r){
-        for (double x = 0; x <= r; x = x + 0.25) {
-            double y = Math.sqrt((r * r) - (x * x));
-            FeatureHelper.filledNoOverhangEllipse(origin.above((int) y), Krasyrum.BLOCKMAP.get("krasyrum_magma").get(), x + randomSource.nextInt(3), x + randomSource.nextInt(3), worldgenlevel);
-            FeatureHelper.filledNoOverhangEllipse(origin.below((int) y), Krasyrum.BLOCKMAP.get("krasyrum_magma").get(), x + randomSource.nextInt(3), x + randomSource.nextInt(3), worldgenlevel);
+        if (origin.getY() < 96 || origin.getY() > 156) {
+            return false;
         }
-        return true;
+        if (FeatureHelper.isOpenSpace(origin, level) || !FeatureHelper.airTest(origin.above(), level)) {
+            return false;
+        }
+
+        Block magma = Krasyrum.BLOCKMAP.get("krasyrum_magma").get();
+        Block cobble = Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get();
+        Block sulfurStone = Krasyrum.BLOCKMAP.get("sulfur_crusted_reibedite").get();
+
+        double theta = random.nextDouble() * Math.PI * 2.0;
+        double cosT = Math.cos(theta);
+        double sinT = Math.sin(theta);
+        int length = 2 + random.nextInt(3);
+
+        boolean placedAny = false;
+        for (int step = -length; step <= length; step++) {
+            int cx = origin.getX() + (int) Math.round(cosT * step);
+            int cz = origin.getZ() + (int) Math.round(sinT * step);
+            BlockPos center = FeatureHelper.findSurfaceNear(level, cx, origin.getY(), cz, 2);
+            if (center == null) {
+                continue;
+            }
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) > 1 && random.nextFloat() < 0.6F) {
+                        continue;
+                    }
+                    BlockPos pos = center.offset(dx, 0, dz);
+                    if (!level.ensureCanWrite(pos) || FeatureHelper.isOpenSpace(pos, level)) {
+                        continue;
+                    }
+                    if (dx == 0 && dz == 0) {
+                        FeatureHelper.setBlockSafe(level, pos, magma.defaultBlockState());
+                        placedAny = true;
+                    } else if (random.nextFloat() < 0.35F) {
+                        FeatureHelper.setBlockSafe(level, pos, magma.defaultBlockState());
+                    } else {
+                        Block edge = random.nextInt(5) == 0 ? sulfurStone : cobble;
+                        FeatureHelper.setBlockSafe(level, pos, edge.defaultBlockState());
+                    }
+                }
+            }
+        }
+
+        return placedAny;
     }
-
 }
-
-

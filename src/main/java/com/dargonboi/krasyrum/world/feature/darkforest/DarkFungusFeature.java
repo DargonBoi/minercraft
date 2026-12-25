@@ -53,6 +53,6 @@ public class DarkFungusFeature extends Feature<NoneFeatureConfiguration> {
         }
 
 
-        return false;
+        return true;
     }
 }

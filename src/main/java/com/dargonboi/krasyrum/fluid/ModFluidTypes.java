@@ -15,9 +15,12 @@ public class ModFluidTypes {
     public static final DeferredHolder<FluidType, FluidType> BOILING_WATER_FLUID_TYPE = register("boiling_water_fluid",
             FluidType.Properties.create()
                     .lightLevel(2)
-                    .density(15)
-                    .viscosity(5)
-                    .temperature(2)
+                    .density(1000)
+                    .viscosity(1000)
+                    .temperature(373)
+                    .motionScale(0.014D)
+                    .isWaterLike(true)
+                    .canSwim(true)
                     .supportsBoating(true)
                     .canHydrate(true)
                     .canExtinguish(false));
