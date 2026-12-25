@@ -20,6 +20,7 @@ public class SteamMistParticle extends SingleQuadParticle {
     private final float startScale;
     private final float endScale;
     private final float driftPhase;
+    private final boolean fullbright;
     private final SpriteSet sprites;
 
     protected SteamMistParticle(
@@ -32,6 +33,7 @@ public class SteamMistParticle extends SingleQuadParticle {
     ) {
         super(level, x, y, z, initialSprite);
         this.sprites = sprites;
+        this.fullbright = preset.fullbright;
         this.lifetime = preset.minLifetime + this.random.nextInt(preset.lifetimeVariance);
         this.maxAlpha = preset.minAlpha + this.random.nextFloat() * (preset.maxAlpha - preset.minAlpha);
         this.startScale = preset.baseScale * (0.75F + this.random.nextFloat() * 0.5F);
@@ -94,6 +96,11 @@ public class SteamMistParticle extends SingleQuadParticle {
     }
 
     @Override
+    protected int getLightCoords(float partialTick) {
+        return this.fullbright ? 0xF000F0 : super.getLightCoords(partialTick);
+    }
+
+    @Override
     public SingleQuadParticle.Layer getLayer() {
         return SingleQuadParticle.Layer.TRANSLUCENT;
     }
@@ -111,7 +118,8 @@ public class SteamMistParticle extends SingleQuadParticle {
             double verticalBias,
             float red,
             float green,
-            float blue
+            float blue,
+            boolean fullbright
     ) {
         public static final Preset STEAM_MIST = new Preset(
                 45, 35,
@@ -119,7 +127,8 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.16F, 1.9F,
                 -0.0005F, false,
                 0.014, 0.018,
-                0.92F, 0.95F, 0.98F
+                0.92F, 0.95F, 0.98F,
+                false
         );
 
         public static final Preset GEYSER_POOF = new Preset(
@@ -128,7 +137,8 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.22F, 2.2F,
                 -0.001F, false,
                 0.08, 0.04,
-                0.90F, 0.94F, 0.96F
+                0.90F, 0.94F, 0.96F,
+                false
         );
 
         public static final Preset GEYSER_PLUME = new Preset(
@@ -137,7 +147,8 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.14F, 1.6F,
                 0.006F, true,
                 0.04, 0.08,
-                0.86F, 0.94F, 0.98F
+                0.86F, 0.94F, 0.98F,
+                false
         );
 
         public static final Preset FUMAROLE_STEAM = new Preset(
@@ -146,7 +157,8 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.10F, 1.75F,
                 -0.0008F, false,
                 0.008, 0.025,
-                0.94F, 0.92F, 0.80F
+                0.94F, 0.92F, 0.80F,
+                false
         );
 
         public static final Preset VENT_SMOKE = new Preset(
@@ -155,7 +167,18 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.16F, 2.15F,
                 -0.0012F, false,
                 0.012, 0.042,
-                0.22F, 0.24F, 0.28F
+                0.22F, 0.24F, 0.28F,
+                false
+        );
+
+        public static final Preset KARST_MOTE = new Preset(
+                90, 60,
+                0.42F, 0.78F,
+                0.055F, 1.15F,
+                -0.00008F, false,
+                0.005, 0.002,
+                0.84F, 0.95F, 0.99F,
+                true
         );
     }
 

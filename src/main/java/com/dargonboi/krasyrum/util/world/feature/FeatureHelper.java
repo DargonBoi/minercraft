@@ -7,6 +7,7 @@ import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.SteamMossBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -783,6 +784,7 @@ public class FeatureHelper {
 
     /**
      * Scans vertically around a reference Y coordinate to find solid ground beneath air.
+     * Skips logs and leaves so tree trunks/canopies are never treated as terrain.
      */
     public static @Nullable BlockPos findSurfaceNear(WorldGenLevel level, int x, int refY, int z, int searchRange) {
         for (int dy = searchRange; dy >= -searchRange; dy--) {
@@ -790,11 +792,36 @@ public class FeatureHelper {
             if (!level.ensureCanWrite(pos)) {
                 continue;
             }
-            if (airTest(pos.above(), level) && !isOpenSpace(pos, level)) {
+            BlockState state = level.getBlockState(pos);
+            if (isOpenSpace(pos, level) || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) {
+                continue;
+            }
+            BlockPos above = pos.above();
+            BlockState aboveState = level.getBlockState(above);
+            if (aboveState.isAir() || aboveState.is(BlockTags.LEAVES)) {
                 return pos;
             }
         }
         return null;
+    }
+
+    /**
+     * Whitelist of natural Krasyrum/karst ground stones that {@code karst_moss} is allowed to replace.
+     * Strictly excludes logs, leaves, air, fluids, and fragile flora.
+     */
+    public static boolean canReplaceWithKarstMoss(BlockState state) {
+        if (state.isAir() || state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)) {
+            return false;
+        }
+        return state.is(Krasyrum.BLOCKMAP.get("weathered_alabaster").get())
+                || state.is(Krasyrum.BLOCKMAP.get("travertine").get())
+                || state.is(Krasyrum.BLOCKMAP.get("marble").get())
+                || state.is(Krasyrum.BLOCKMAP.get("karst_slate").get())
+                || state.is(Krasyrum.BLOCKMAP.get("volcanic_slate").get())
+                || state.is(Krasyrum.BLOCKMAP.get("weathered_ashstone").get())
+                || state.is(Krasyrum.BLOCKMAP.get("krasyrum_stone").get())
+                || state.is(Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get())
+                || state.is(Krasyrum.BLOCKMAP.get("thermal_silt").get());
     }
 
     /**
@@ -818,6 +845,77 @@ public class FeatureHelper {
                 return pos;
             }
             if (!state.isAir() && !FluidLoggedSupport.isFluidBlock(level.getFluidState(pos))) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public record BasinBounds(int minY, int maxY) {}
+
+    /**
+     * Validates every integer column in an elliptical footprint for dry, solid terrain
+     * without fluid overlap, deep air pockets underneath, or steep slope variance.
+     */
+    public static @Nullable BasinBounds validateDryBasinFootprint(
+            WorldGenLevel level,
+            int centerX,
+            int refY,
+            int centerZ,
+            double radiusX,
+            double radiusZ,
+            int minSolidDepth,
+            int maxSlopeVariance
+    ) {
+        int bx = Mth.ceil(radiusX);
+        int bz = Mth.ceil(radiusZ);
+        int minY = Integer.MAX_VALUE;
+        int maxY = Integer.MIN_VALUE;
+
+        for (int dx = -bx; dx <= bx; dx++) {
+            for (int dz = -bz; dz <= bz; dz++) {
+                double norm = (dx * dx) / (radiusX * radiusX) + (dz * dz) / (radiusZ * radiusZ);
+                if (norm > 1.0) {
+                    continue;
+                }
+                BlockPos surface = findSurfaceNear(level, centerX + dx, refY, centerZ + dz, 4);
+                if (surface == null) {
+                    return null;
+                }
+                if (!level.getFluidState(surface.above()).isEmpty() || !level.getFluidState(surface).isEmpty()) {
+                    return null;
+                }
+                for (int d = 1; d <= minSolidDepth; d++) {
+                    BlockPos sub = surface.below(d);
+                    if (!level.ensureCanWrite(sub) || isOpenSpace(sub, level)) {
+                        return null;
+                    }
+                }
+                minY = Math.min(minY, surface.getY());
+                maxY = Math.max(maxY, surface.getY());
+            }
+        }
+        if (minY == Integer.MAX_VALUE || (maxY - minY) > maxSlopeVariance) {
+            return null;
+        }
+        return new BasinBounds(minY, maxY);
+    }
+
+    /**
+     * Scans upward from an open air block to locate the nearest sturdy cavern ceiling face.
+     */
+    public static @Nullable BlockPos findCeilingAbove(WorldGenLevel level, int x, int startAirY, int z, int maxScan) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(x, startAirY, z);
+        for (int dy = 0; dy <= maxScan; dy++) {
+            cursor.set(x, startAirY + dy, z);
+            if (!level.ensureCanWrite(cursor)) {
+                return null;
+            }
+            BlockState state = level.getBlockState(cursor);
+            if (state.isFaceSturdy(level, cursor, Direction.DOWN) && level.getFluidState(cursor).isEmpty()) {
+                return cursor.immutable();
+            }
+            if (!isOpenSpace(cursor, level)) {
                 return null;
             }
         }

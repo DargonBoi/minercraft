@@ -31,6 +31,7 @@ public class ModCreativeTab {
             "krasyrum_cobblestone",
             "weathered_ashstone",
             "volcanic_slate",
+            "karst_slate",
             "krasyrum_magma",
             "sulfur_crusted_reibedite",
             "overgrown_krasyrum_stone",
@@ -38,9 +39,12 @@ public class ModCreativeTab {
             "krasyrum_sand",
             "thermal_silt",
             "obsidian_block",
-            // 2. Mineral Stones & Crusts
+            // 2. Mineral Stones, Crystals & Crusts
             "marble",
+            "weathered_alabaster",
             "travertine",
+            "selenite_block",
+            "selenite_cluster",
             "ochre_microbial_crust",
             "rust_microbial_crust",
             // 3. Hydrothermal & Functional Blocks
@@ -51,7 +55,14 @@ public class ModCreativeTab {
             "calcified_log",
             "darkwood_log",
             "darkwood_leaves",
+            "karst_leaves",
             "steam_moss",
+            "karst_moss",
+            "karst_moss_carpet",
+            "pale_cavern_lichen",
+            "karst_fern",
+            "karst_blossom",
+            "drip_root_vine",
             "cinder_reeds",
             "vent_tube_worms",
             "thermal_seagrass",
@@ -73,6 +84,9 @@ public class ModCreativeTab {
                             DeferredBlock<? extends Block> holder = Krasyrum.BLOCKMAP.get(blockId);
                             if (holder != null && holder.isBound()) {
                                 output.accept(holder.get());
+                            }
+                            if ("selenite_cluster".equals(blockId)) {
+                                output.accept(ModIngots.SELENITE_SHARD.get());
                             }
                         }
                     })

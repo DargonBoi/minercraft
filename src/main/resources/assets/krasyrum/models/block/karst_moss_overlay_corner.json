@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/overlay_quad_template",
+  "textures": {
+    "overlay": "krasyrum:blocks/karst_moss_overlay_corner",
+    "particle": "krasyrum:blocks/karst_moss"
+  }
+}

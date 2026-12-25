@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "krasyrum:alabaster_karst",
+    "krasyrum:verdant_karst_spires"
+  ],
+  "features": "krasyrum:cavern_lichen",
+  "step": "vegetal_decoration"
+}

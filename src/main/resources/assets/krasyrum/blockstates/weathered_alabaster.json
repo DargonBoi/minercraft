@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/weathered_alabaster",
+      "alt_bases": [
+        "krasyrum:block/weathered_alabaster_1"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

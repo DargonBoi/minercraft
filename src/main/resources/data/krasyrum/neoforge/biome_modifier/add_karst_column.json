@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:alabaster_karst",
+  "features": "krasyrum:karst_column",
+  "step": "local_modifications"
+}

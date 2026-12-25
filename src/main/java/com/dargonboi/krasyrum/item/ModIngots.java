@@ -15,6 +15,8 @@ public class ModIngots {
             props -> new BucketItem(ModFluids.SOURCE_BOILING_WATER.get(),
                     props.craftRemainder(Items.BUCKET).stacksTo(1)));
 
+    public static final DeferredItem<Item> SELENITE_SHARD = ItemRegisters.registerItem("selenite_shard", props -> props);
+
     public static void register() {
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");

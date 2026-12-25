@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "krasyrum:blocks/karst_slate_top",
+    "bottom": "krasyrum:blocks/karst_slate_top",
+    "side": "krasyrum:blocks/karst_slate_side"
+  }
+}

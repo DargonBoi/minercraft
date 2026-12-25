@@ -131,17 +131,20 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         COBBLED_REIBEDITE(1, 1, "krasyrum_cobblestone", true),
         GEYSER(1, 1, "geyser", false),
         VOLCANIC_SLATE(2, 2, "volcanic_slate", true),
-        WEATHERED_ASHSTONE(3, 3, "weathered_ashstone", true),
-        THERMAL_SILT(4, 4, "thermal_silt", true),
-        KRASYRUM_SAND(5, 5, "krasyrum_sand", true),
-        SULFUR_REIBEDITE(6, 6, "sulfur_crusted_reibedite", true),
-        KRASYRUM_MAGMA(7, 7, "krasyrum_magma", true),
-        MARBLE(8, 8, "marble", true),
-        TRAVERTINE(9, 9, "travertine", true),
-        WITHERED_OVERGROWN_REIBEDITE(10, 10, "withered_overgrown_reibedite", true),
-        OCHRE_CRUST(11, 11, "ochre_microbial_crust", true),
-        RUST_CRUST(12, 12, "rust_microbial_crust", true),
-        OVERGROWN_REIBEDITE(13, 13, "overgrown_krasyrum_stone", true);
+        KARST_SLATE(3, 3, "karst_slate", true),
+        WEATHERED_ASHSTONE(4, 4, "weathered_ashstone", true),
+        THERMAL_SILT(5, 5, "thermal_silt", true),
+        KRASYRUM_SAND(6, 6, "krasyrum_sand", true),
+        SULFUR_REIBEDITE(7, 7, "sulfur_crusted_reibedite", true),
+        KRASYRUM_MAGMA(8, 8, "krasyrum_magma", true),
+        MARBLE(9, 9, "marble", true),
+        WEATHERED_ALABASTER(10, 10, "weathered_alabaster", true),
+        TRAVERTINE(11, 11, "travertine", true),
+        WITHERED_OVERGROWN_REIBEDITE(12, 12, "withered_overgrown_reibedite", true),
+        OCHRE_CRUST(13, 13, "ochre_microbial_crust", true),
+        RUST_CRUST(14, 14, "rust_microbial_crust", true),
+        OVERGROWN_REIBEDITE(15, 15, "overgrown_krasyrum_stone", true),
+        KARST_MOSS(16, 16, "karst_moss", true);
 
         public static final int COUNT = values().length;
         public static final BlendMaterial[] VALUES = values();
@@ -187,7 +190,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
             return cached;
         }
         Map<Block, BlendMaterial> built = new IdentityHashMap<>();
-        BlendMaterial[] byCode = new BlendMaterial[16];
+        BlendMaterial[] byCode = new BlendMaterial[32];
         for (BlendMaterial mat : BlendMaterial.VALUES) {
             DeferredBlock<? extends Block> holder = Krasyrum.BLOCKMAP.get(mat.blockId);
             if (holder != null && holder.isBound()) {
@@ -213,10 +216,10 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
 
     /**
      * Compact immutable geometry key storing random top rotation plus all 6 faces
-     * (4 edges × 4 bits + 4 corners × 4 bits = 32 bits per face).
+     * (4 edges × 5 bits + 4 corners × 5 bits = 40 bits per face, supporting up to 31 emitters).
      */
-    private record GeometryKey(int baseRot, int f0, int f1, int f2, int f3, int f4, int f5) {
-        int getFaceKey(int faceOrdinal) {
+    private record GeometryKey(int baseRot, long f0, long f1, long f2, long f3, long f4, long f5) {
+        long getFaceKey(int faceOrdinal) {
             return switch (faceOrdinal) {
                 case 0 -> this.f0;
                 case 1 -> this.f1;
@@ -293,12 +296,12 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         }
 
         for (int fi = 0; fi < 6; fi++) {
-            int faceKey = key.getFaceKey(fi);
-            if (faceKey == 0) {
+            long faceKey = key.getFaceKey(fi);
+            if (faceKey == 0L) {
                 continue;
             }
             for (int slot = 0; slot < 4; slot++) {
-                int edgeCode = (faceKey >>> (slot * 4)) & 0xF;
+                int edgeCode = (int) ((faceKey >>> (slot * 5)) & 0x1FL);
                 if (edgeCode != 0) {
                     BlendMaterial mat = emitterFromCode(edgeCode);
                     if (mat != null) {
@@ -309,7 +312,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
                     }
                 }
 
-                int cornerCode = (faceKey >>> (16 + slot * 4)) & 0xF;
+                int cornerCode = (int) ((faceKey >>> (20 + slot * 5)) & 0x1FL);
                 if (cornerCode != 0) {
                     BlendMaterial mat = emitterFromCode(cornerCode);
                     if (mat != null) {
@@ -326,7 +329,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
     private GeometryKey computeGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state) {
         int baseRot = this.baseVariants.length > 1 ? hashVariant(pos, this.baseVariants.length) : 0;
         if (this.selfMaterial == null || !state.canOcclude()) {
-            return new GeometryKey(baseRot, 0, 0, 0, 0, 0, 0);
+            return new GeometryKey(baseRot, 0L, 0L, 0L, 0L, 0L, 0L);
         }
 
         Map<Block, BlendMaterial> lookup = getBlockLookup();
@@ -334,7 +337,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         BlockPos.MutableBlockPos frontCursor = new BlockPos.MutableBlockPos();
 
-        int[] faceKeys = new int[6];
+        long[] faceKeys = new long[6];
         for (int fi = 0; fi < 6; fi++) {
             Direction face = ALL_FACES[fi];
             // Face is exposed whenever air, water, boiling water, or non-occluding block sits in front of it
@@ -351,7 +354,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
      * Evaluates strictly the 8 direct coplanar neighbors in {@code face}'s exact plane.
      * A neighbor only bleeds if it is a full occluding block AND its own {@code face} is also exposed.
      */
-    private static int computeCoplanarFaceKey(
+    private static long computeCoplanarFaceKey(
             BlockAndTintGetter level,
             BlockPos pos,
             Direction face,
@@ -375,10 +378,10 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
             }
         }
 
-        int key = 0;
+        long key = 0L;
         for (int slot = 0; slot < 4; slot++) {
             if (edgeCode[slot] != 0) {
-                key |= edgeCode[slot] << (slot * 4);
+                key |= ((long) edgeCode[slot]) << (slot * 5);
             }
 
             Direction prevDir = edges[(slot + 3) & 3];
@@ -388,7 +391,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
                 int adjPrioA = edgePrio[slot];
                 int adjPrioB = edgePrio[(slot + 3) & 3];
                 if (adjPrioA < diagMat.priority && adjPrioB < diagMat.priority) {
-                    key |= diagMat.emitterCode << (16 + slot * 4);
+                    key |= ((long) diagMat.emitterCode) << (20 + slot * 5);
                 }
             }
         }

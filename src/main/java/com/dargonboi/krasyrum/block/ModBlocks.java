@@ -4,19 +4,24 @@ import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
 import com.dargonboi.krasyrum.util.item.ModCreativeTab;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
+import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MagmaBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -116,5 +121,19 @@ public class ModBlocks {
 
         BlockRegisters.registerBlock("dark_fungus", props -> new FungusBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));
         BlockRegisters.registerBlock("dark_fungus_clump", props -> new FungusGroupBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));
+
+        // Alabaster Karst stones, crystals & cavern flora
+        BlockRegisters.registerBlock("weathered_alabaster", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(2.5f, 6.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("karst_slate", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(20f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("selenite_block", props -> new Block(props.mapColor(MapColor.ICE).strength(2.0f, 5.0f).sound(SoundType.AMETHYST).requiresCorrectToolForDrops().lightLevel(state -> 11)));
+        BlockRegisters.registerBlock("selenite_cluster", props -> new AmethystClusterBlock(7.0F, 3.0F, props.mapColor(MapColor.ICE).forceSolidOn().noOcclusion().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel(state -> 10).pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("waterfall_mist_travertine", props -> new WaterfallMistBlock(props.mapColor(MapColor.SAND).strength(2.5f, 6.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("pale_cavern_lichen", props -> new GlowLichenBlock(props.mapColor(MapColor.COLOR_LIGHT_GRAY).replaceable().noCollision().strength(0.2F).sound(SoundType.GLOW_LICHEN).lightLevel(GlowLichenBlock.emission(3)).ignitedByLava().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("karst_fern", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("karst_moss", props -> new Block(props.mapColor(MapColor.COLOR_GREEN).strength(0.35f, 1.0f).sound(SoundType.MOSS)));
+        BlockRegisters.registerBlock("karst_moss_carpet", props -> new CarpetBlock(props.mapColor(MapColor.COLOR_GREEN).strength(0.15f).sound(SoundType.MOSS_CARPET).noOcclusion().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("karst_leaves", props -> new UntintedParticleLeavesBlock(0.015f, ParticleTypes.SPORE_BLOSSOM_AIR, props.mapColor(MapColor.COLOR_GREEN).strength(0.2f).sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("karst_blossom", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_YELLOW).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("drip_root_vine", props -> new DripRootVineBlock(props.mapColor(MapColor.QUARTZ).instabreak().noOcclusion().noCollision().sound(SoundType.HANGING_ROOTS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
     }
 }

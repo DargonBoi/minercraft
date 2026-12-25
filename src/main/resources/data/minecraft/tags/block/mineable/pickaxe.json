@@ -30,6 +30,11 @@
     "krasyrum:sulfur_crusted_reibedite",
     "krasyrum:ochre_microbial_crust",
     "krasyrum:rust_microbial_crust",
-    "krasyrum:fumarole"
+    "krasyrum:fumarole",
+    "krasyrum:weathered_alabaster",
+    "krasyrum:karst_slate",
+    "krasyrum:selenite_block",
+    "krasyrum:selenite_cluster",
+    "krasyrum:waterfall_mist_travertine"
   ]
 }

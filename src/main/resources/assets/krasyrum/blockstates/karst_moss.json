@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/karst_moss",
+      "alt_bases": [
+        "krasyrum:block/karst_moss_1"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

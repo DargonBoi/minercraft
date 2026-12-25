@@ -38,6 +38,18 @@ import com.dargonboi.krasyrum.world.feature.hotspot.LavaPoolFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MagmaFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MiniVolcanoFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.TravertineTerraceFeature;
+import com.dargonboi.krasyrum.world.feature.karst.CavernLichenFeature;
+import com.dargonboi.krasyrum.world.feature.karst.CavernWaterfallFeature;
+import com.dargonboi.krasyrum.world.feature.karst.CeilingChandelierFeature;
+import com.dargonboi.krasyrum.world.feature.karst.CenoteSinkholeFeature;
+import com.dargonboi.krasyrum.world.feature.karst.DripRootVineFeature;
+import com.dargonboi.krasyrum.world.feature.karst.FlowstoneCurtainFeature;
+import com.dargonboi.krasyrum.world.feature.karst.KarstClutterFeature;
+import com.dargonboi.krasyrum.world.feature.karst.KarstColumnFeature;
+import com.dargonboi.krasyrum.world.feature.karst.KarstOasisTreeFeature;
+import com.dargonboi.krasyrum.world.feature.karst.SeleniteGeodeFeature;
+import com.dargonboi.krasyrum.world.feature.karst.SinterAmphitheaterFeature;
+import com.dargonboi.krasyrum.world.feature.karst.VerdantPinnacleFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
@@ -150,6 +162,43 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, KrasyrumMushroomFeature> ORANGE_KRASYRUM_MUSHROOM_FEATURE = FEATURES.register("orange_krasyrum_mushroom",
             () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.ORANGE_KRASYRUM_MUSHROOM, ModBlocks.ORANGE_KRASYRUM_MUSHROOM_CLUMP, 3));
+
+    // Alabaster Karst features
+    private static final DeferredHolder<Feature<?>, KarstColumnFeature> KARST_COLUMN = FEATURES.register("karst_column",
+            () -> new KarstColumnFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CenoteSinkholeFeature> CENOTE_SINKHOLE = FEATURES.register("cenote_sinkhole",
+            () -> new CenoteSinkholeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SinterAmphitheaterFeature> SINTER_AMPHITHEATER = FEATURES.register("sinter_amphitheater",
+            () -> new SinterAmphitheaterFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SeleniteGeodeFeature> SELENITE_GEODE = FEATURES.register("selenite_geode",
+            () -> new SeleniteGeodeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DripRootVineFeature> DRIP_ROOT_VINE_FEATURE = FEATURES.register("drip_root_vine",
+            () -> new DripRootVineFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CavernLichenFeature> CAVERN_LICHEN = FEATURES.register("cavern_lichen",
+            () -> new CavernLichenFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, FlowstoneCurtainFeature> FLOWSTONE_CURTAIN = FEATURES.register("flowstone_curtain",
+            () -> new FlowstoneCurtainFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CavernWaterfallFeature> CAVERN_WATERFALL = FEATURES.register("cavern_waterfall",
+            () -> new CavernWaterfallFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CeilingChandelierFeature> CEILING_CHANDELIER = FEATURES.register("ceiling_chandelier",
+            () -> new CeilingChandelierFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, KarstClutterFeature> KARST_CLUTTER = FEATURES.register("karst_clutter",
+            () -> new KarstClutterFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, VerdantPinnacleFeature> VERDANT_PINNACLE = FEATURES.register("verdant_pinnacle",
+            () -> new VerdantPinnacleFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, KarstOasisTreeFeature> KARST_OASIS_TREE = FEATURES.register("karst_oasis_tree",
+            () -> new KarstOasisTreeFeature(NoneFeatureConfiguration.CODEC));
 
     private static final Tree DARKWOOD = new Tree("darkwood");
     private static final DeferredHolder<Feature<?>, DarkwoodTreeFeature> DARKWOOD_TREE = FEATURES.register("darkwood_tree",

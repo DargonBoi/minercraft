@@ -69,5 +69,7 @@ public class KrasyrumClient {
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.FUMAROLE_STEAM));
         event.registerSpriteSet(ModParticles.VENT_SMOKE.get(),
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.VENT_SMOKE));
+        event.registerSpriteSet(ModParticles.KARST_MOTE.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.KARST_MOTE));
     }
 }

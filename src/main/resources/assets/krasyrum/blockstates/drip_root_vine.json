@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "krasyrum:block/drip_root_vine_body"
+    },
+    "tip=true": {
+      "model": "krasyrum:block/drip_root_vine_tip"
+    }
+  }
+}

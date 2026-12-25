@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "krasyrum:blocks/karst_leaves"
+  }
+}

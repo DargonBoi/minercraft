@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:verdant_karst_spires",
+  "features": "krasyrum:verdant_pinnacle",
+  "step": "local_modifications"
+}

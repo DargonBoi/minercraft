@@ -5,8 +5,8 @@
     "argument1": "krasyrum:shell_base",
     "argument2": {
       "type": "minecraft:y_clamped_gradient",
-      "from_y": 230,
-      "to_y": 248,
+      "from_y": 210,
+      "to_y": 228,
       "from_value": 0.0,
       "to_value": 3.0
     }
@@ -34,8 +34,8 @@
       "type": "minecraft:mul",
       "argument1": {
         "type": "minecraft:y_clamped_gradient",
-        "from_y": 226,
-        "to_y": 242,
+        "from_y": 206,
+        "to_y": 222,
         "from_value": 1.0,
         "to_value": 0.0
       },

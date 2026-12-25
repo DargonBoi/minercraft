@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/karst_slate",
+      "random_top_rotation": true
+    }
+  }
+}
