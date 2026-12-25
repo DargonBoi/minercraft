@@ -33,7 +33,7 @@ public class SinterAmphitheaterFeature extends Feature<NoneFeatureConfiguration>
         BlockPos origin = context.origin();
 
         BlockPos startFloor = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 8);
-        if (startFloor == null || startFloor.getY() < 98 || startFloor.getY() > 165) {
+        if (startFloor == null || startFloor.getY() < 104 || startFloor.getY() > 173) {
             return false;
         }
 

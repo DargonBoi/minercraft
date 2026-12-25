@@ -27,7 +27,7 @@ public class MagmaFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = pContext.level();
         RandomSource random = pContext.random();
 
-        if (origin.getY() < 96 || origin.getY() > 156) {
+        if (origin.getY() < 102 || origin.getY() > 166) {
             return false;
         }
         if (FeatureHelper.isOpenSpace(origin, level) || !FeatureHelper.airTest(origin.above(), level)) {

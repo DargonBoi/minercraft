@@ -41,12 +41,12 @@
       },
       "argument2": {
         "type": "minecraft:mul",
-        "argument1": 0.42,
+        "argument1": 0.78,
         "argument2": {
           "type": "minecraft:noise",
           "noise": "krasyrum:overhang_3d",
-          "xz_scale": 0.16,
-          "y_scale": 0.12
+          "xz_scale": 0.34,
+          "y_scale": 0.22
         }
       }
     }

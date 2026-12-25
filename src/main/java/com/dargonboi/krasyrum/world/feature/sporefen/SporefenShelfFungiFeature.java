@@ -131,7 +131,7 @@ public class SporefenShelfFungiFeature extends Feature<NoneFeatureConfiguration>
 
         for (int attempt = 0; attempt < 8; attempt++) {
             int ox = origin.getX() + random.nextInt(7) - 3;
-            int oy = Mth.clamp(origin.getY() + random.nextInt(7) - 3, 97, 150);
+            int oy = Mth.clamp(origin.getY() + random.nextInt(7) - 3, 103, 160);
             int oz = origin.getZ() + random.nextInt(7) - 3;
             BlockPos candidate = new BlockPos(ox, oy, oz);
             if (!level.ensureCanWrite(candidate) || !isSlateWallRock(level.getBlockState(candidate))) {

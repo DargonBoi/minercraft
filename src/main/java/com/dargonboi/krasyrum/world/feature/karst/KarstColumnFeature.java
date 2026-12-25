@@ -42,7 +42,7 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         BlockPos floorPos = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 10);
-        if (floorPos == null || floorPos.getY() < 98 || floorPos.getY() > 175) {
+        if (floorPos == null || floorPos.getY() < 104 || floorPos.getY() > 180) {
             return false;
         }
         if (!level.getFluidState(floorPos.above()).isEmpty()) {

@@ -32,7 +32,7 @@ public class DarkForestUndergrowthFeature extends Feature<NoneFeatureConfigurati
         RandomSource random = context.random();
         BlockPos center = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 5);
-        if (center == null || center.getY() < 96 || center.getY() > 144) {
+        if (center == null || center.getY() < 102 || center.getY() > 154) {
             return false;
         }
         if (DarkForestHelper.hasNearbyWater(level, center, 6)) {

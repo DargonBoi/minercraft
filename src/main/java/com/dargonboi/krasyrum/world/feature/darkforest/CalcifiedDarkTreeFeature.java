@@ -38,7 +38,7 @@ public class CalcifiedDarkTreeFeature extends Feature<NoneFeatureConfiguration> 
         RandomSource random = context.random();
         BlockPos ground = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 5);
-        if (ground == null || ground.getY() < 96 || ground.getY() > 142) {
+        if (ground == null || ground.getY() < 102 || ground.getY() > 152) {
             return false;
         }
         if (!DarkForestHelper.isForestTerrain(level.getBlockState(ground))) {

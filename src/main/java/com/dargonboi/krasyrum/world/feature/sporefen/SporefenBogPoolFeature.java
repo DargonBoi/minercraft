@@ -36,7 +36,7 @@ public class SporefenBogPoolFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos surfaceCenter = SporefenFeatureHelper.findSporefenGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (surfaceCenter == null || surfaceCenter.getY() < 96 || surfaceCenter.getY() > 110) {
+        if (surfaceCenter == null || surfaceCenter.getY() < 102 || surfaceCenter.getY() > 118) {
             return false;
         }
 

@@ -35,7 +35,7 @@ public class CenoteSinkholeFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         BlockPos rimCenter = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 8);
-        if (rimCenter == null || rimCenter.getY() < 102 || rimCenter.getY() > 155) {
+        if (rimCenter == null || rimCenter.getY() < 108 || rimCenter.getY() > 163) {
             return false;
         }
         int rimY = rimCenter.getY();

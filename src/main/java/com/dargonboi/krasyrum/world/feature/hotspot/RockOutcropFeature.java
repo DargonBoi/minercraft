@@ -36,7 +36,7 @@ public class RockOutcropFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        if (origin.getY() < 96 || origin.getY() > 168) {
+        if (origin.getY() < 102 || origin.getY() > 176) {
             return false;
         }
         if (FeatureHelper.isOpenSpace(origin, level) || !FeatureHelper.airTest(origin.above(), level)) {

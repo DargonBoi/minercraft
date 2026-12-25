@@ -197,13 +197,13 @@ public final class WeepingLanternGladeTests {
 
         for (int dx = -32; dx <= 32; dx++) {
             for (int dz = -32; dz <= 32; dz++) {
-                int topY = (dz <= uphillDzThreshold) ? uphillTopY : 100;
-                for (int y = 86; y < topY; y++) {
+                int topY = (dz <= uphillDzThreshold) ? uphillTopY : 106;
+                for (int y = 92; y < topY; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), slate.defaultBlockState(), 2);
                 }
                 level.setBlock(new BlockPos(chunkCenterX + dx, topY, chunkCenterZ + dz),
                         ((dx + dz) & 2) == 0 ? overgrown.defaultBlockState() : loam.defaultBlockState(), 2);
-                for (int y = topY + 1; y <= 130; y++) {
+                for (int y = topY + 1; y <= 136; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), Blocks.AIR.defaultBlockState(), 2);
                 }
             }
@@ -216,8 +216,8 @@ public final class WeepingLanternGladeTests {
             for (int qz = -32; qz < 32; qz += 32) {
                 FillBiomeCommand.fill(
                         level,
-                        new BlockPos(chunkCenterX + qx, 96, chunkCenterZ + qz),
-                        new BlockPos(chunkCenterX + qx + 31, 120, chunkCenterZ + qz + 31),
+                        new BlockPos(chunkCenterX + qx, 102, chunkCenterZ + qz),
+                        new BlockPos(chunkCenterX + qx + 31, 126, chunkCenterZ + qz + 31),
                         darkForest
                 );
             }
@@ -232,50 +232,50 @@ public final class WeepingLanternGladeTests {
         helper.assertTrue(smallSeed != 0L && medSeed != 0L && largeSeed != 0L, "Must find seeds for SMALL, MEDIUM, and LARGE");
 
         // Slope abort test: 5-block slope across chunk (40, 32) exceeds Small/Medium maxSlope=4
-        setupDarkForestArena(level, 40, 32, 0, 105);
+        setupDarkForestArena(level, 40, 32, 0, 111);
         int c40X = 40 * 16 + 8;
         int c40Z = 32 * 16 + 8;
         FeaturePlaceContext<NoneFeatureConfiguration> steepSmallCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(smallSeed), new BlockPos(c40X, 100, c40Z),
+                RandomSource.create(smallSeed), new BlockPos(c40X, 106, c40Z),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(!feature.place(steepSmallCtx), "SMALL glade must abort when slope (5) > maxSlope (4)");
 
         // Nearby fluid abort test on flat chunk (40, 32)
-        setupDarkForestArena(level, 40, 32, -99, 100);
-        level.setBlock(new BlockPos(c40X + 10, 100, c40Z), Blocks.WATER.defaultBlockState(), 2);
+        setupDarkForestArena(level, 40, 32, -99, 106);
+        level.setBlock(new BlockPos(c40X + 10, 106, c40Z), Blocks.WATER.defaultBlockState(), 2);
         helper.assertTrue(!feature.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(smallSeed), new BlockPos(c40X, 100, c40Z),
+                RandomSource.create(smallSeed), new BlockPos(c40X, 106, c40Z),
                 NoneFeatureConfiguration.INSTANCE
         )), "Glade must abort when nearby existing fluid is present");
 
         // SMALL tier generation
-        setupDarkForestArena(level, 40, 32, -99, 100);
+        setupDarkForestArena(level, 40, 32, -99, 106);
         helper.assertTrue(feature.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(smallSeed), new BlockPos(c40X, 100, c40Z),
+                RandomSource.create(smallSeed), new BlockPos(c40X, 106, c40Z),
                 NoneFeatureConfiguration.INSTANCE
         )), "SMALL glade must place cleanly");
 
         // MEDIUM tier generation on chunk (46, 32)
-        setupDarkForestArena(level, 46, 32, -99, 100);
+        setupDarkForestArena(level, 46, 32, -99, 106);
         int c46X = 46 * 16 + 8;
         int c46Z = 32 * 16 + 8;
         helper.assertTrue(feature.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(medSeed), new BlockPos(c46X, 100, c46Z),
+                RandomSource.create(medSeed), new BlockPos(c46X, 106, c46Z),
                 NoneFeatureConfiguration.INSTANCE
         )), "MEDIUM glade must place cleanly");
 
-        // LARGE tier generation with uphill rise at dz <= -11 (topY = 104, slope = 4 <= 6) on chunk (52, 32)
-        setupDarkForestArena(level, 52, 32, -11, 104);
+        // LARGE tier generation with uphill rise at dz <= -11 (topY = 110, slope = 4 <= 6) on chunk (52, 32)
+        setupDarkForestArena(level, 52, 32, -11, 110);
         int c52X = 52 * 16 + 8;
         int c52Z = 32 * 16 + 8;
         helper.assertTrue(feature.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(largeSeed), new BlockPos(c52X, 100, c52Z),
+                RandomSource.create(largeSeed), new BlockPos(c52X, 106, c52Z),
                 NoneFeatureConfiguration.INSTANCE
         )), "LARGE glade with uphill waterfall must place cleanly");
 
@@ -283,9 +283,9 @@ public final class WeepingLanternGladeTests {
         int largePondWater = 0;
         for (int dx = -22; dx <= 22; dx++) {
             for (int dz = -22; dz <= 22; dz++) {
-                for (int y = 93; y <= 106; y++) {
+                for (int y = 99; y <= 112; y++) {
                     if (level.getBlockState(new BlockPos(c52X + dx, y, c52Z + dz)).is(Blocks.WATER)) {
-                        if (y >= 100) largeWaterfallWater++;
+                        if (y >= 106) largeWaterfallWater++;
                         else largePondWater++;
                     }
                 }
@@ -307,27 +307,27 @@ public final class WeepingLanternGladeTests {
         Block leaves = Krasyrum.BLOCKMAP.get("darkwood_leaves").get();
         Block shelf = Krasyrum.BLOCKMAP.get("bark_shelf_fungus").get();
 
-        // 1) REAL sea_level=96 natural lake (top water block at Y=95, Y=96 is AIR!) (chunk 60, 32)
-        setupDarkForestArena(level, 60, 32, -99, 100);
+        // 1) REAL sea_level=102 natural lake (top water block at Y=101, Y=102 is AIR!) (chunk 60, 32)
+        setupDarkForestArena(level, 60, 32, -99, 106);
         int lX = 60 * 16 + 8;
         int lZ = 32 * 16 + 8;
         for (int dx = -12; dx <= 12; dx++) {
             for (int dz = -12; dz <= 12; dz++) {
                 double d = Math.hypot(dx, dz);
                 if (d <= 6.5) {
-                    for (int y = 93; y <= 95; y++) {
+                    for (int y = 99; y <= 101; y++) {
                         level.setBlock(new BlockPos(lX + dx, y, lZ + dz), boilingWater.defaultBlockState(), 2);
                     }
-                    level.setBlock(new BlockPos(lX + dx, 92, lZ + dz), (d < 4.0 ? silt : slate).defaultBlockState(), 2);
-                    for (int y = 96; y <= 104; y++) {
+                    level.setBlock(new BlockPos(lX + dx, 98, lZ + dz), (d < 4.0 ? silt : slate).defaultBlockState(), 2);
+                    for (int y = 102; y <= 110; y++) {
                         level.setBlock(new BlockPos(lX + dx, y, lZ + dz), Blocks.AIR.defaultBlockState(), 2);
                     }
                 } else if (d <= 10.5) {
-                    for (int y = 92; y <= 95; y++) {
+                    for (int y = 98; y <= 101; y++) {
                         level.setBlock(new BlockPos(lX + dx, y, lZ + dz), slate.defaultBlockState(), 2);
                     }
-                    level.setBlock(new BlockPos(lX + dx, 96, lZ + dz), overgrown.defaultBlockState(), 2);
-                    for (int y = 97; y <= 104; y++) {
+                    level.setBlock(new BlockPos(lX + dx, 102, lZ + dz), overgrown.defaultBlockState(), 2);
+                    for (int y = 103; y <= 110; y++) {
                         level.setBlock(new BlockPos(lX + dx, y, lZ + dz), Blocks.AIR.defaultBlockState(), 2);
                     }
                 }
@@ -338,14 +338,14 @@ public final class WeepingLanternGladeTests {
         for (long s = 1; s <= 12 && !lakePlaced; s++) {
             lakePlaced = lakeDeco.place(new FeaturePlaceContext<>(
                     Optional.empty(), level, level.getChunkSource().getGenerator(),
-                    RandomSource.create(s), new BlockPos(lX + 5, 95, lZ), NoneFeatureConfiguration.INSTANCE
+                    RandomSource.create(s), new BlockPos(lX + 5, 101, lZ), NoneFeatureConfiguration.INSTANCE
             ));
         }
-        helper.assertTrue(lakePlaced, "DarkForestLakeDecoratorFeature must decorate real y=95 sea_level=96 lake");
+        helper.assertTrue(lakePlaced, "DarkForestLakeDecoratorFeature must decorate real y=101 sea_level=102 lake");
         int lakePads = 0;
         for (int dx = -9; dx <= 9; dx++) {
             for (int dz = -9; dz <= 9; dz++) {
-                BlockState st = level.getBlockState(new BlockPos(lX + dx, 96, lZ + dz));
+                BlockState st = level.getBlockState(new BlockPos(lX + dx, 102, lZ + dz));
                 if (st.is(duskPad) || st.is(emberPad)) {
                     lakePads++;
                 }
@@ -354,33 +354,33 @@ public final class WeepingLanternGladeTests {
         for (long s = 13; s <= 24 && lakePads == 0; s++) {
             lakeDeco.place(new FeaturePlaceContext<>(
                     Optional.empty(), level, level.getChunkSource().getGenerator(),
-                    RandomSource.create(s), new BlockPos(lX - 5, 95, lZ), NoneFeatureConfiguration.INSTANCE
+                    RandomSource.create(s), new BlockPos(lX - 5, 101, lZ), NoneFeatureConfiguration.INSTANCE
             ));
             for (int dx = -9; dx <= 9; dx++) {
                 for (int dz = -9; dz <= 9; dz++) {
-                    BlockState st = level.getBlockState(new BlockPos(lX + dx, 96, lZ + dz));
+                    BlockState st = level.getBlockState(new BlockPos(lX + dx, 102, lZ + dz));
                     if (st.is(duskPad) || st.is(emberPad)) {
                         lakePads++;
                     }
                 }
             }
         }
-        helper.assertTrue(lakePads > 0, "Natural Dark Forest lake (top water Y=95) must spawn dusk/ember lily pads at Y=96");
+        helper.assertTrue(lakePads > 0, "Natural Dark Forest lake (top water Y=101) must spawn dusk/ember lily pads at Y=102");
 
         // 2) Ancient Old-Growth Tree (chunk 66, 32)
-        setupDarkForestArena(level, 66, 32, -99, 100);
+        setupDarkForestArena(level, 66, 32, -99, 106);
         int aX = 66 * 16 + 8;
         int aZ = 32 * 16 + 8;
         AncientDarkForestTreeFeature ancient = new AncientDarkForestTreeFeature(NoneFeatureConfiguration.CODEC);
         helper.assertTrue(ancient.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(777L), new BlockPos(aX, 100, aZ), NoneFeatureConfiguration.INSTANCE
+                RandomSource.create(777L), new BlockPos(aX, 106, aZ), NoneFeatureConfiguration.INSTANCE
         )), "AncientDarkForestTreeFeature must place cleanly");
         int ancLogs = 0;
         int ancLeaves = 0;
         for (int dx = -14; dx <= 14; dx++) {
             for (int dz = -14; dz <= 14; dz++) {
-                for (int y = 100; y <= 132; y++) {
+                for (int y = 106; y <= 138; y++) {
                     BlockState st = level.getBlockState(new BlockPos(aX + dx, y, aZ + dz));
                     if (st.is(darkLog)) ancLogs++;
                     if (st.is(leaves)) ancLeaves++;
@@ -391,19 +391,19 @@ public final class WeepingLanternGladeTests {
                 "Ancient tree should be massive (logs=" + ancLogs + ", leaves=" + ancLeaves + ")");
 
         // 3) Calcified Dead Tree (chunk 72, 32)
-        setupDarkForestArena(level, 72, 32, -99, 100);
+        setupDarkForestArena(level, 72, 32, -99, 106);
         int cX = 72 * 16 + 8;
         int cZ = 32 * 16 + 8;
         CalcifiedDarkTreeFeature calcifiedTree = new CalcifiedDarkTreeFeature(NoneFeatureConfiguration.CODEC);
         helper.assertTrue(calcifiedTree.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(321L), new BlockPos(cX, 100, cZ), NoneFeatureConfiguration.INSTANCE
+                RandomSource.create(321L), new BlockPos(cX, 106, cZ), NoneFeatureConfiguration.INSTANCE
         )), "CalcifiedDarkTreeFeature must place cleanly");
         int calcLogs = 0;
         int calcLeaves = 0;
         for (int dx = -8; dx <= 8; dx++) {
             for (int dz = -8; dz <= 8; dz++) {
-                for (int y = 100; y <= 122; y++) {
+                for (int y = 106; y <= 128; y++) {
                     BlockState st = level.getBlockState(new BlockPos(cX + dx, y, cZ + dz));
                     if (st.is(calcifiedLog)) calcLogs++;
                     if (st.is(leaves)) calcLeaves++;
@@ -414,19 +414,19 @@ public final class WeepingLanternGladeTests {
                 "Calcified dead tree must be bare pale logs (logs=" + calcLogs + ", leaves=" + calcLeaves + ")");
 
         // 4) Fallen Mushroom Log (chunk 78, 32)
-        setupDarkForestArena(level, 78, 32, -99, 100);
+        setupDarkForestArena(level, 78, 32, -99, 106);
         int fX = 78 * 16 + 8;
         int fZ = 32 * 16 + 8;
         FallenMushroomLogFeature fallenLog = new FallenMushroomLogFeature(NoneFeatureConfiguration.CODEC);
         helper.assertTrue(fallenLog.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(555L), new BlockPos(fX, 100, fZ), NoneFeatureConfiguration.INSTANCE
+                RandomSource.create(555L), new BlockPos(fX, 106, fZ), NoneFeatureConfiguration.INSTANCE
         )), "FallenMushroomLogFeature must place cleanly");
         int fallenShelves = 0;
         int fallenLogs = 0;
         for (int dx = -12; dx <= 12; dx++) {
             for (int dz = -12; dz <= 12; dz++) {
-                for (int y = 100; y <= 106; y++) {
+                for (int y = 106; y <= 112; y++) {
                     BlockState st = level.getBlockState(new BlockPos(fX + dx, y, fZ + dz));
                     if (st.is(darkLog) || st.is(calcifiedLog)) fallenLogs++;
                     if (st.is(shelf)) fallenShelves++;
@@ -448,31 +448,31 @@ public final class WeepingLanternGladeTests {
         }
         helper.assertTrue(hasKelpInTab && hasBulbInTab, "dusk_kelp and sunken_lantern_bulb must be in Krasyrum Blocks tab");
 
-        // 6) Drowned Lantern Tree (chunk 84, 32) on 5-deep bay (top water Y=95, Y=96 AIR, headroom=9, off-center dry origin)
-        setupDarkForestArena(level, 84, 32, -99, 100);
+        // 6) Drowned Lantern Tree (chunk 84, 32) on 5-deep bay (top water Y=101, Y=102 AIR, headroom=9, off-center dry origin)
+        setupDarkForestArena(level, 84, 32, -99, 106);
         int dX = 84 * 16 + 8;
         int dZ = 32 * 16 + 8;
         for (int dx = -6; dx <= 6; dx++) {
             for (int dz = -6; dz <= 6; dz++) {
-                for (int y = 91; y <= 95; y++) {
+                for (int y = 97; y <= 101; y++) {
                     level.setBlock(new BlockPos(dX + dx, y, dZ + dz), boilingWater.defaultBlockState(), 2);
                 }
-                level.setBlock(new BlockPos(dX + dx, 90, dZ + dz), slate.defaultBlockState(), 2);
-                for (int y = 96; y <= 104; y++) {
+                level.setBlock(new BlockPos(dX + dx, 96, dZ + dz), slate.defaultBlockState(), 2);
+                for (int y = 102; y <= 110; y++) {
                     level.setBlock(new BlockPos(dX + dx, y, dZ + dz), Blocks.AIR.defaultBlockState(), 2);
                 }
-                level.setBlock(new BlockPos(dX + dx, 105, dZ + dz), slate.defaultBlockState(), 2);
+                level.setBlock(new BlockPos(dX + dx, 111, dZ + dz), slate.defaultBlockState(), 2);
             }
         }
         DrownedLanternTreeFeature drowned = new DrownedLanternTreeFeature(NoneFeatureConfiguration.CODEC);
         helper.assertTrue(drowned.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(888L), new BlockPos(dX + 7, 95, dZ + 7), NoneFeatureConfiguration.INSTANCE
-        )), "DrownedLanternTreeFeature must scan chunk offsets and place cleanly on 5-deep Y=95 bay with 9 headroom");
+                RandomSource.create(888L), new BlockPos(dX + 7, 101, dZ + 7), NoneFeatureConfiguration.INSTANCE
+        )), "DrownedLanternTreeFeature must scan chunk offsets and place cleanly on 5-deep Y=101 bay with 9 headroom");
         int dLogs = 0, dLeaves = 0, dPads = 0;
         for (int dx = -9; dx <= 9; dx++) {
             for (int dz = -9; dz <= 9; dz++) {
-                for (int y = 89; y <= 108; y++) {
+                for (int y = 95; y <= 114; y++) {
                     BlockState st = level.getBlockState(new BlockPos(dX + dx, y, dZ + dz));
                     if (st.is(darkLog)) dLogs++;
                     if (st.is(leaves)) dLeaves++;
@@ -483,17 +483,17 @@ public final class WeepingLanternGladeTests {
         helper.assertTrue(dLogs >= 18 && dLeaves >= 10 && dPads >= 3,
                 "Drowned tree must anchor stilt roots, crown, and lily ring (logs=" + dLogs + ", leaves=" + dLeaves + ", pads=" + dPads + ")");
 
-        // 7) Medium-bay Lake Islet (chunk 90, 32) on 6-deep bay (top water Y=95, shore clearance = 4 blocks)
-        setupDarkForestArena(level, 90, 32, -99, 100);
+        // 7) Medium-bay Lake Islet (chunk 90, 32) on 6-deep bay (top water Y=101, shore clearance = 4 blocks)
+        setupDarkForestArena(level, 90, 32, -99, 106);
         int iX = 90 * 16 + 8;
         int iZ = 32 * 16 + 8;
         for (int dx = -5; dx <= 5; dx++) {
             for (int dz = -5; dz <= 5; dz++) {
-                for (int y = 90; y <= 95; y++) {
+                for (int y = 96; y <= 101; y++) {
                     level.setBlock(new BlockPos(iX + dx, y, iZ + dz), boilingWater.defaultBlockState(), 2);
                 }
-                level.setBlock(new BlockPos(iX + dx, 89, iZ + dz), slate.defaultBlockState(), 2);
-                for (int y = 96; y <= 116; y++) {
+                level.setBlock(new BlockPos(iX + dx, 95, iZ + dz), slate.defaultBlockState(), 2);
+                for (int y = 102; y <= 122; y++) {
                     level.setBlock(new BlockPos(iX + dx, y, iZ + dz), Blocks.AIR.defaultBlockState(), 2);
                 }
             }
@@ -501,23 +501,23 @@ public final class WeepingLanternGladeTests {
         DarkForestLakeIsletFeature islet = new DarkForestLakeIsletFeature(NoneFeatureConfiguration.CODEC);
         helper.assertTrue(islet.place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(999L), new BlockPos(iX, 95, iZ), NoneFeatureConfiguration.INSTANCE
-        )), "DarkForestLakeIsletFeature must place cleanly in 6-deep Y=95 bay with 4-block shore clearance");
+                RandomSource.create(999L), new BlockPos(iX, 101, iZ), NoneFeatureConfiguration.INSTANCE
+        )), "DarkForestLakeIsletFeature must place cleanly in 6-deep Y=101 bay with 4-block shore clearance");
         int isletBlocks = 0;
         for (int dx = -5; dx <= 5; dx++) {
             for (int dz = -5; dz <= 5; dz++) {
-                if (!level.getBlockState(new BlockPos(iX + dx, 96, iZ + dz)).isAir()
-                        && !level.getBlockState(new BlockPos(iX + dx, 96, iZ + dz)).is(duskPad)
-                        && !level.getBlockState(new BlockPos(iX + dx, 96, iZ + dz)).is(emberPad)) {
+                if (!level.getBlockState(new BlockPos(iX + dx, 102, iZ + dz)).isAir()
+                        && !level.getBlockState(new BlockPos(iX + dx, 102, iZ + dz)).is(duskPad)
+                        && !level.getBlockState(new BlockPos(iX + dx, 102, iZ + dz)).is(emberPad)) {
                     isletBlocks++;
                 }
             }
         }
-        helper.assertTrue(isletBlocks >= 12, "Lake islet must build solid island mound above Y=95 waterline, got " + isletBlocks);
+        helper.assertTrue(isletBlocks >= 12, "Lake islet must build solid island mound above Y=101 waterline, got " + isletBlocks);
     }
 
     private static void testValidationAbortsAndExtraLargeSanctuary(GameTestHelper helper, ServerLevel level) {
-        // Load a 5x5 chunk region around chunk (32, 32) -> center (520, 100, 520)
+        // Load a 5x5 chunk region around chunk (32, 32) -> center (520, 106, 520)
         int chunkCenterX = 32 * 16 + 8;
         int chunkCenterZ = 32 * 16 + 8;
         for (int cx = 30; cx <= 34; cx++) {
@@ -530,16 +530,16 @@ public final class WeepingLanternGladeTests {
         Block overgrown = Krasyrum.BLOCKMAP.get("overgrown_krasyrum_stone").get();
         Block loam = Krasyrum.BLOCKMAP.get("crimson_forest_loam").get();
 
-        // Build solid Dark Forest plateau at Y=86..100 with a 4-block uphill rise on the north side (dz <= -17)
+        // Build solid Dark Forest plateau at Y=92..106 with a 4-block uphill rise on the north side (dz <= -17)
         for (int dx = -32; dx <= 32; dx++) {
             for (int dz = -32; dz <= 32; dz++) {
-                int topY = (dz <= -17) ? 104 : 100;
-                for (int y = 86; y < topY; y++) {
+                int topY = (dz <= -17) ? 110 : 106;
+                for (int y = 92; y < topY; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), slate.defaultBlockState(), 2);
                 }
                 level.setBlock(new BlockPos(chunkCenterX + dx, topY, chunkCenterZ + dz),
                         ((dx + dz) & 2) == 0 ? overgrown.defaultBlockState() : loam.defaultBlockState(), 2);
-                for (int y = topY + 1; y <= 130; y++) {
+                for (int y = topY + 1; y <= 136; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), Blocks.AIR.defaultBlockState(), 2);
                 }
             }
@@ -550,7 +550,7 @@ public final class WeepingLanternGladeTests {
         // Edge case 1: Wrong biome (minecraft:plains) must abort cleanly
         FeaturePlaceContext<NoneFeatureConfiguration> wrongBiomeCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(12345L), new BlockPos(chunkCenterX - 3, 100, chunkCenterZ + 4),
+                RandomSource.create(12345L), new BlockPos(chunkCenterX - 3, 106, chunkCenterZ + 4),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(!feature.place(wrongBiomeCtx), "Glade must abort outside krasyrum_dark_forest");
@@ -563,8 +563,8 @@ public final class WeepingLanternGladeTests {
             for (int qz = -32; qz < 32; qz += 32) {
                 var res = FillBiomeCommand.fill(
                         level,
-                        new BlockPos(chunkCenterX + qx, 96, chunkCenterZ + qz),
-                        new BlockPos(chunkCenterX + qx + 31, 120, chunkCenterZ + qz + 31),
+                        new BlockPos(chunkCenterX + qx, 102, chunkCenterZ + qz),
+                        new BlockPos(chunkCenterX + qx + 31, 126, chunkCenterZ + qz + 31),
                         darkForest
                 );
                 helper.assertTrue(res.left().isPresent(), "FillBiomeCommand must succeed for test quadrant");
@@ -581,55 +581,55 @@ public final class WeepingLanternGladeTests {
         }
         helper.assertTrue(xlSeed != 0L, "Must find an EXTRA_LARGE seed");
 
-        // Edge case 2: Low cavern ceiling blocking headroom (stone ceiling at Y=107..112) must abort
+        // Edge case 2: Low cavern ceiling blocking headroom (stone ceiling at Y=113..118) must abort
         for (int dx = -4; dx <= 4; dx++) {
             for (int dz = -4; dz <= 4; dz++) {
-                for (int y = 107; y <= 112; y++) {
+                for (int y = 113; y <= 118; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), slate.defaultBlockState(), 2);
                 }
             }
         }
         FeaturePlaceContext<NoneFeatureConfiguration> ceilingAbortCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 100, chunkCenterZ + 6),
+                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 106, chunkCenterZ + 6),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(!feature.place(ceilingAbortCtx), "Glade must abort when cavern ceiling blocks headroom");
         for (int dx = -4; dx <= 4; dx++) {
             for (int dz = -4; dz <= 4; dz++) {
-                for (int y = 107; y <= 112; y++) {
+                for (int y = 113; y <= 118; y++) {
                     level.setBlock(new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz), Blocks.AIR.defaultBlockState(), 2);
                 }
             }
         }
 
-        // Edge case 3: Cavern drop-off (hollow air below basin floor at Y=96) must abort
+        // Edge case 3: Cavern drop-off (hollow air below basin floor at Y=102) must abort
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
-                level.setBlock(new BlockPos(chunkCenterX + dx, 96, chunkCenterZ + dz), Blocks.AIR.defaultBlockState(), 2);
+                level.setBlock(new BlockPos(chunkCenterX + dx, 102, chunkCenterZ + dz), Blocks.AIR.defaultBlockState(), 2);
             }
         }
         FeaturePlaceContext<NoneFeatureConfiguration> dropoffAbortCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 100, chunkCenterZ + 6),
+                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 106, chunkCenterZ + 6),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(!feature.place(dropoffAbortCtx), "Glade must abort when cavern drop-off exists below basin");
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
-                level.setBlock(new BlockPos(chunkCenterX + dx, 96, chunkCenterZ + dz), slate.defaultBlockState(), 2);
+                level.setBlock(new BlockPos(chunkCenterX + dx, 102, chunkCenterZ + dz), slate.defaultBlockState(), 2);
             }
         }
 
         // Pass an off-center origin inside chunk (32, 32) to verify chunk-center snapping
         FeaturePlaceContext<NoneFeatureConfiguration> xlCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 100, chunkCenterZ + 6),
+                RandomSource.create(xlSeed), new BlockPos(chunkCenterX - 5, 106, chunkCenterZ + 6),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(feature.place(xlCtx), "Extra Large Elder Mirror Sanctuary must place cleanly on valid terrain");
 
-        // Inspect generated sanctuary across [-28..+28, Y=90..126]
+        // Inspect generated sanctuary across [-28..+28, Y=96..132]
         Block duskPad = Krasyrum.BLOCKMAP.get("dusk_lily_pad").get();
         Block emberPad = Krasyrum.BLOCKMAP.get("ember_lily_pad").get();
         Block vineHead = Krasyrum.BLOCKMAP.get("crimson_lantern_vine").get();
@@ -647,13 +647,13 @@ public final class WeepingLanternGladeTests {
 
         for (int dx = -26; dx <= 26; dx++) {
             for (int dz = -26; dz <= 26; dz++) {
-                for (int y = 92; y <= 126; y++) {
+                for (int y = 98; y <= 132; y++) {
                     BlockPos p = new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz);
                     BlockState st = level.getBlockState(p);
                     if (st.is(Blocks.WATER)) {
                         waterCount++;
-                        // Verify basin containment at waterY=99 (below uphill waterfall) and 3x3 chunk bounds
-                        if (y <= 99) {
+                        // Verify basin containment at waterY=105 (below uphill waterfall) and 3x3 chunk bounds
+                        if (y <= 105) {
                             helper.assertTrue(dx >= -22 && dx <= 22 && dz >= -22 && dz <= 22,
                                     "Pond water at offset (" + dx + "," + dz + ") must stay inside 3x3 chunk bounds");
                             for (Direction d : Direction.Plane.HORIZONTAL) {
@@ -681,7 +681,7 @@ public final class WeepingLanternGladeTests {
                     }
                 }
                 if (dx * dx + dz * dz <= 16) {
-                    if (!level.getBlockState(new BlockPos(chunkCenterX + dx, 100, chunkCenterZ + dz)).is(Blocks.WATER)) {
+                    if (!level.getBlockState(new BlockPos(chunkCenterX + dx, 106, chunkCenterZ + dz)).is(Blocks.WATER)) {
                         islandSolidCount++;
                     }
                 }
@@ -695,15 +695,15 @@ public final class WeepingLanternGladeTests {
         helper.assertTrue(shelfCount > 0, "Glade must attach bark_shelf_fungus");
         helper.assertTrue(leafCount > 0, "Glade must generate darkwood_leaves canopies");
 
-        // Verify walk-through hollow inside the 3x3 Elder Tree at center (dx=0, dz=0, y=102..104)
-        helper.assertTrue(level.isEmptyBlock(new BlockPos(chunkCenterX, 103, chunkCenterZ)),
+        // Verify walk-through hollow inside the 3x3 Elder Tree at center (dx=0, dz=0, y=108..110)
+        helper.assertTrue(level.isEmptyBlock(new BlockPos(chunkCenterX, 109, chunkCenterZ)),
                 "Hollow Elder Tree interior must stay open walk-through air");
 
         // Verify regular DarkwoodTreeFeature / DarkForestUndergrowthFeature / DarkFungusFeature stay out of the glade
         DarkwoodTreeFeature normalTree = new DarkwoodTreeFeature(NoneFeatureConfiguration.CODEC);
         FeaturePlaceContext<NoneFeatureConfiguration> innerTreeCtx = new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(),
-                RandomSource.create(99L), new BlockPos(chunkCenterX + 1, 102, chunkCenterZ + 1),
+                RandomSource.create(99L), new BlockPos(chunkCenterX + 1, 108, chunkCenterZ + 1),
                 NoneFeatureConfiguration.INSTANCE
         );
         helper.assertTrue(!normalTree.place(innerTreeCtx), "Normal DarkwoodTreeFeature must not spawn inside glade/island");
@@ -719,8 +719,8 @@ public final class WeepingLanternGladeTests {
         BlockPos apronPos = null;
         for (int dx = -24; dx <= 24 && apronPos == null; dx++) {
             for (int dz = -24; dz <= 24 && apronPos == null; dz++) {
-                BlockPos g = DarkForestHelper.findForestGround(level, chunkCenterX + dx, 100, chunkCenterZ + dz, 3);
-                if (g != null && g.getY() <= 101 && DarkForestHelper.hasNearbyWater(level, g, 5)
+                BlockPos g = DarkForestHelper.findForestGround(level, chunkCenterX + dx, 106, chunkCenterZ + dz, 3);
+                if (g != null && g.getY() <= 107 && DarkForestHelper.hasNearbyWater(level, g, 5)
                         && DarkForestHelper.canReplaceFloorWithLoam(level.getBlockState(g))) {
                     apronPos = g;
                 }
@@ -737,13 +737,13 @@ public final class WeepingLanternGladeTests {
             int waterfallBlocks = 0;
             for (int dx = -26; dx <= 26; dx++) {
                 for (int dz = -26; dz <= 26; dz++) {
-                    for (int y = 100; y <= 106; y++) {
+                    for (int y = 106; y <= 112; y++) {
                         BlockPos wp = new BlockPos(chunkCenterX + dx, y, chunkCenterZ + dz);
                         if (level.getBlockState(wp).is(Blocks.WATER)) {
                             waterfallBlocks++;
                             helper.assertTrue(!level.getBlockState(wp.below()).isAir(),
                                     "Waterfall water at " + wp + " must stay supported above slate/water (no mid-air leak)");
-                            if (y > 100) {
+                            if (y > 106) {
                                 for (Direction d : Direction.Plane.HORIZONTAL) {
                                     BlockPos side = wp.relative(d);
                                     BlockState adj = level.getBlockState(side);

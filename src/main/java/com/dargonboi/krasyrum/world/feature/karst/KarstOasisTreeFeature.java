@@ -41,7 +41,7 @@ public class KarstOasisTreeFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         BlockPos floor = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 8);
-        if (floor == null || floor.getY() < 97 || floor.getY() > 165) {
+        if (floor == null || floor.getY() < 103 || floor.getY() > 173) {
             return false;
         }
         BlockState floorState = level.getBlockState(floor);

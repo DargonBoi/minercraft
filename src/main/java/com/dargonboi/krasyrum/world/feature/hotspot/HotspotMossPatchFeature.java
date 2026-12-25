@@ -32,7 +32,7 @@ public class HotspotMossPatchFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        if (origin.getY() < 96 || origin.getY() > 126) {
+        if (origin.getY() < 102 || origin.getY() > 134) {
             return false;
         }
 

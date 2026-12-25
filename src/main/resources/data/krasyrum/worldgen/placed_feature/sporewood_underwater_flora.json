@@ -1,0 +1,27 @@
+{
+  "feature": "krasyrum:sporewood_underwater_flora",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 5
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": 75
+        },
+        "max_inclusive": {
+          "absolute": 101
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

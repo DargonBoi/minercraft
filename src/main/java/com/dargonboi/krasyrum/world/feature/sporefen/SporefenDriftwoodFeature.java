@@ -35,7 +35,7 @@ public class SporefenDriftwoodFeature extends Feature<NoneFeatureConfiguration> 
         RandomSource random = context.random();
         BlockPos startGround = SporefenFeatureHelper.findSporefenGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (startGround == null || startGround.getY() < 95 || startGround.getY() > 124) {
+        if (startGround == null || startGround.getY() < 101 || startGround.getY() > 134) {
             return false;
         }
 

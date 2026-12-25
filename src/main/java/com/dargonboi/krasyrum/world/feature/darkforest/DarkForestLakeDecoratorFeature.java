@@ -25,8 +25,8 @@ import java.util.List;
 
 /**
  * Decorates natural terrain-generated Dark Forest lakes and bays by scanning dynamically
- * across {@code y = 98..91} (Minecraft's {@code sea_level: 96} fills {@code y <= 95}, so
- * {@code y = 96} is air!). Populates coves with sweeping lily drifts (6–14 pads),
+ * across {@code y = 104..97} (Minecraft's {@code sea_level: 102} fills {@code y <= 101}, so
+ * {@code y = 102} is air!). Populates coves with sweeping lily drifts (6–14 pads),
  * {@code dusk_kelp} (1–5 tall), {@code thermal_seagrass}, sparse {@code sunken_lantern_bulb}s,
  * submerged logs, shoreline boulders, roots, reeds, moss, and overhanging trees.
  */
@@ -86,7 +86,7 @@ public class DarkForestLakeDecoratorFeature extends Feature<NoneFeatureConfigura
                         coveSurfaceSpots.add(waterPos.above());
                     }
 
-                    BlockPos floor = DrownedLanternTreeFeature.findLakebed(level, wx, surfaceY, wz, 10);
+                    BlockPos floor = DrownedLanternTreeFeature.findLakebed(level, wx, surfaceY, wz, 16);
                     if (floor == null) {
                         continue;
                     }
@@ -109,10 +109,10 @@ public class DarkForestLakeDecoratorFeature extends Feature<NoneFeatureConfigura
                     double grassN = FeatureHelper.smoothNoise2D(wx * 0.36, wz * 0.36, seed + 4447L);
                     double bulbN = FeatureHelper.smoothNoise2D(wx * 0.42, wz * 0.42, seed + 4987L);
 
-                    if (depth >= 3 && bulbN > 0.22 && random.nextFloat() < 0.32F) {
+                    if (depth >= 3 && bulbN > 0.28 && random.nextFloat() < 0.16F) {
                         FeatureHelper.setBlockSafe(level, cell, FeatureHelper.withOceanFluid(level, cell, lanternBulb.defaultBlockState()));
                         placedAny = true;
-                    } else if (depth >= 2 && kelpN > 0.24 && random.nextFloat() < 0.22F) {
+                    } else if (depth >= 2 && kelpN > 0.30 && random.nextFloat() < 0.10F) {
                         int maxKelpH = Math.min(5, Math.max(1, depth - 1));
                         int kelpH = 1 + random.nextInt(maxKelpH);
                         for (int k = 0; k < kelpH; k++) {
@@ -130,7 +130,7 @@ public class DarkForestLakeDecoratorFeature extends Feature<NoneFeatureConfigura
                                 break;
                             }
                         }
-                    } else if (depth <= 7 && grassN > 0.08 && random.nextFloat() < 0.48F) {
+                    } else if (depth <= 7 && grassN > 0.20 && random.nextFloat() < 0.22F) {
                         FeatureHelper.setBlockSafe(level, cell, FeatureHelper.withOceanFluid(level, cell, seagrass.defaultBlockState()));
                         placedAny = true;
                     }

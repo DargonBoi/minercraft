@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SEA_LEVEL = 96;
+    private static final int SEA_LEVEL = 102;
 
     public HydrothermalVentFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -35,7 +35,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
 
-        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 24);
+        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 32);
         if (seabed == null) {
             return false;
         }
@@ -84,7 +84,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
         int bound = 4;
         for (int dx = -bound; dx <= bound; dx++) {
             for (int dz = -bound; dz <= bound; dz++) {
-                BlockPos colFloor = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 24);
+                BlockPos colFloor = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 32);
                 int floorY = colFloor != null ? colFloor.getY() : seabed.getY();
                 int startY = floorY - 2;
 
@@ -145,7 +145,7 @@ public class HydrothermalVentFeature extends Feature<NoneFeatureConfiguration> {
                 if (dist > 3.2 && clump < -0.05) {
                     continue;
                 }
-                BlockPos floor = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 24);
+                BlockPos floor = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 32);
                 if (floor == null || !level.ensureCanWrite(floor) || level.getBlockState(floor).is(Blocks.BEDROCK)) {
                     continue;
                 }

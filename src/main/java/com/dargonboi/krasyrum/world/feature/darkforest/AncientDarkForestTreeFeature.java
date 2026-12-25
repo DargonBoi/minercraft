@@ -39,7 +39,7 @@ public class AncientDarkForestTreeFeature extends Feature<NoneFeatureConfigurati
         RandomSource random = context.random();
         BlockPos ground = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 5);
-        if (ground == null || ground.getY() < 97 || ground.getY() > 136) {
+        if (ground == null || ground.getY() < 103 || ground.getY() > 146) {
             return false;
         }
         if (!DarkForestHelper.isForestTerrain(level.getBlockState(ground))) {

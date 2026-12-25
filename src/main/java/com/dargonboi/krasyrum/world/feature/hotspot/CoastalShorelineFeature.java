@@ -23,7 +23,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class CoastalShorelineFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SEA_LEVEL = 96;
+    private static final int SEA_LEVEL = 102;
 
     public CoastalShorelineFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

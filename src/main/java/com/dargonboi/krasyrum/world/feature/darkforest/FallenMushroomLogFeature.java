@@ -38,7 +38,7 @@ public class FallenMushroomLogFeature extends Feature<NoneFeatureConfiguration> 
         RandomSource random = context.random();
         BlockPos startGround = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (startGround == null || startGround.getY() < 96 || startGround.getY() > 138) {
+        if (startGround == null || startGround.getY() < 102 || startGround.getY() > 148) {
             return false;
         }
         if (!DarkForestHelper.isForestTerrain(level.getBlockState(startGround))) {

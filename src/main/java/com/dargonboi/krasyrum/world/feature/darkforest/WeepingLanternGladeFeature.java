@@ -148,7 +148,7 @@ public class WeepingLanternGladeFeature extends Feature<NoneFeatureConfiguration
         int centerZ = (SectionPos.blockToSectionCoord(context.origin().getZ()) << 4) + 8;
 
         BlockPos surfaceCenter = findGladeGround(level, centerX, context.origin().getY(), centerZ, 12);
-        if (surfaceCenter == null || surfaceCenter.getY() < 97 || surfaceCenter.getY() > 132) {
+        if (surfaceCenter == null || surfaceCenter.getY() < 103 || surfaceCenter.getY() > 142) {
             return false;
         }
         if (!level.getBiome(surfaceCenter).is(DARK_FOREST_BIOME)) {

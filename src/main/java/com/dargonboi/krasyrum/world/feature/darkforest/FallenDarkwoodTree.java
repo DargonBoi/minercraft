@@ -34,7 +34,7 @@ public class FallenDarkwoodTree<N> extends Feature<NoneFeatureConfiguration> {
         RandomSource random = pContext.random();
         BlockPos startGround = DarkForestHelper.findForestGround(
                 level, pContext.origin().getX(), pContext.origin().getY(), pContext.origin().getZ(), 4);
-        if (startGround == null || startGround.getY() < 96 || startGround.getY() > 136) {
+        if (startGround == null || startGround.getY() < 102 || startGround.getY() > 146) {
             return false;
         }
         if (!DarkForestHelper.isForestTerrain(level.getBlockState(startGround))) {

@@ -1,12 +1,12 @@
 {
   "type": "minecraft:mul",
-  "argument1": 0.28,
+  "argument1": 0.34,
   "argument2": {
     "type": "minecraft:old_blended_noise",
     "smear_scale_multiplier": 6.0,
     "xz_factor": 90.0,
-    "xz_scale": 0.20,
+    "xz_scale": 0.26,
     "y_factor": 80.0,
-    "y_scale": 0.05
+    "y_scale": 0.07
   }
 }

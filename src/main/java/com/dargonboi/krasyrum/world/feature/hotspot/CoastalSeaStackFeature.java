@@ -20,7 +20,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class CoastalSeaStackFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SEA_LEVEL = 96;
+    private static final int SEA_LEVEL = 102;
 
     public CoastalSeaStackFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -32,7 +32,7 @@ public class CoastalSeaStackFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
 
-        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 12);
+        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 24);
         if (seabed == null) {
             return false;
         }
@@ -80,7 +80,7 @@ public class CoastalSeaStackFeature extends Feature<NoneFeatureConfiguration> {
 
         for (int dx = -bound; dx <= bound; dx++) {
             for (int dz = -bound; dz <= bound; dz++) {
-                BlockPos colSeabed = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 14);
+                BlockPos colSeabed = FeatureHelper.findSeabedBelow(level, seabed.getX() + dx, SEA_LEVEL - 1, seabed.getZ() + dz, 26);
                 int minFloorY = (colSeabed != null ? colSeabed.getY() : seabed.getY()) - 3;
 
                 for (int y = minFloorY; y <= topY; y++) {

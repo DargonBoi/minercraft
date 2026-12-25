@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class UnderwaterFloraFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SEA_LEVEL = 96;
+    private static final int SEA_LEVEL = 102;
 
     public UnderwaterFloraFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -33,7 +33,7 @@ public class UnderwaterFloraFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos origin = context.origin();
 
-        BlockPos center = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 24);
+        BlockPos center = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 32);
         if (center == null) {
             return false;
         }
@@ -61,7 +61,7 @@ public class UnderwaterFloraFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
 
-                BlockPos floor = FeatureHelper.findSeabedBelow(level, wx, SEA_LEVEL - 1, wz, 24);
+                BlockPos floor = FeatureHelper.findSeabedBelow(level, wx, SEA_LEVEL - 1, wz, 32);
                 if (floor == null || floor.getY() >= SEA_LEVEL - 1) {
                     continue;
                 }

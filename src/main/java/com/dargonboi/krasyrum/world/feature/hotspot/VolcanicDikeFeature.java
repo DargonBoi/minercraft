@@ -30,7 +30,7 @@ public class VolcanicDikeFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = FeatureHelper.findSurfaceNear(level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 3);
-        if (origin == null || origin.getY() < 104 || origin.getY() > 166) {
+        if (origin == null || origin.getY() < 110 || origin.getY() > 174) {
             return false;
         }
         if (FeatureHelper.isOpenSpace(origin, level) || !FeatureHelper.airTest(origin.above(), level)) {

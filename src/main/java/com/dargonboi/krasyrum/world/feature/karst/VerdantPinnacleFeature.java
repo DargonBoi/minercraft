@@ -41,7 +41,7 @@ public class VerdantPinnacleFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         BlockPos centerFloor = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 8);
-        if (centerFloor == null || centerFloor.getY() < 97 || centerFloor.getY() > 168) {
+        if (centerFloor == null || centerFloor.getY() < 103 || centerFloor.getY() > 176) {
             return false;
         }
         if (!level.getFluidState(centerFloor.above()).isEmpty()) {

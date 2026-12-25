@@ -153,7 +153,7 @@ public class CavernWaterfallFeature extends Feature<NoneFeatureConfiguration> {
                         break;
                     }
                 }
-                if (hitFloor != null && airDrop >= 12 && airDrop <= 35 && hitFloor.getY() >= 98) {
+                if (hitFloor != null && airDrop >= 12 && airDrop <= 35 && hitFloor.getY() >= 104) {
                     return new WaterfallSpan(probe, dir, hitFloor);
                 }
             }

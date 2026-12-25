@@ -8,7 +8,7 @@
       "max": 1.5,
       "input": {
         "type": "minecraft:mul",
-        "argument1": 0.055,
+        "argument1": 0.068,
         "argument2": {
           "type": "minecraft:add",
           "argument1": "krasyrum:floor_level",

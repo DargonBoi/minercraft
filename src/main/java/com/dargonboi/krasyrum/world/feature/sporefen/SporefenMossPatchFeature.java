@@ -29,7 +29,7 @@ public class SporefenMossPatchFeature extends Feature<NoneFeatureConfiguration> 
         RandomSource random = context.random();
         BlockPos ground = SporefenFeatureHelper.findSporefenGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (ground == null || ground.getY() < 96 || ground.getY() > 145) {
+        if (ground == null || ground.getY() < 102 || ground.getY() > 155) {
             return false;
         }
 

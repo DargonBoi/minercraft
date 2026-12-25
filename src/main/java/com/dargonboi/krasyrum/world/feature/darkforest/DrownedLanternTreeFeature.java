@@ -25,15 +25,15 @@ import java.util.List;
 
 /**
  * Signature Dark Forest aquatic landmark: <b>Drowned Lantern Tree</b>.
- * Scans up to 10 chunk offsets and {@code y = 98..91} (never cavern-blocked heightmaps
- * and never assuming exact {@code y = 96} — Minecraft's {@code sea_level: 96} top water
- * block is {@code y = 95}). Supports water depths 1–6, headroom >= 8, and 1–12 blocks
+ * Scans up to 10 chunk offsets and {@code y = 104..97} (never cavern-blocked heightmaps
+ * and never assuming exact {@code y = 102} — Minecraft's {@code sea_level: 102} top water
+ * block is {@code y = 101}). Supports water depths 1–6, headroom >= 8, and 1–12 blocks
  * from shore.
  */
 public class DrownedLanternTreeFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SCAN_MAX_Y = 98;
-    private static final int SCAN_MIN_Y = 91;
+    private static final int SCAN_MAX_Y = 104;
+    private static final int SCAN_MIN_Y = 97;
 
     public DrownedLanternTreeFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

@@ -36,7 +36,7 @@ public class CalcifiedTreeFeature extends Feature<NoneFeatureConfiguration> {
             return false;
         }
 
-        if (ground.getY() < 96 || ground.getY() > 142) {
+        if (ground.getY() < 102 || ground.getY() > 152) {
             return false;
         }
         if (FeatureHelper.isOpenSpace(ground, level) || !FeatureHelper.airTest(ground.above(), level)) {

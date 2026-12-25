@@ -65,7 +65,7 @@ public class GiantSporefenMushroomFeature extends Feature<NoneFeatureConfigurati
         RandomSource random = context.random();
         BlockPos originGround = SporefenFeatureHelper.findSporefenGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 5);
-        if (originGround == null || originGround.getY() < 96 || originGround.getY() > 142) {
+        if (originGround == null || originGround.getY() < 102 || originGround.getY() > 152) {
             return false;
         }
 
@@ -211,7 +211,7 @@ public class GiantSporefenMushroomFeature extends Feature<NoneFeatureConfigurati
     private boolean placeGreatSporeHollow(
             WorldGenLevel level, BlockPos baseGround, RandomSource random, SporefenFeatureHelper.MushroomPalette palette
     ) {
-        if (baseGround.getY() < 96 || baseGround.getY() > 116) {
+        if (baseGround.getY() < 102 || baseGround.getY() > 124) {
             return false;
         }
         Block stemBlock = Krasyrum.BLOCKMAP.get("fungal_stem").get();

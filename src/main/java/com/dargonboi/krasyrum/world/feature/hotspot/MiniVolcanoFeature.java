@@ -111,7 +111,7 @@ public class MiniVolcanoFeature extends Feature<NoneFeatureConfiguration> {
             origin = recentered;
         }
 
-        if (origin.getY() < 96 || origin.getY() > 152) {
+        if (origin.getY() < 102 || origin.getY() > 160) {
             return false;
         }
         if (origin.getY() + spec.height + 5 > 224) {

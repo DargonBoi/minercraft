@@ -4,21 +4,34 @@
     "type": "minecraft:add",
     "argument1": {
       "type": "minecraft:add",
-      "argument1": 96.0,
+      "argument1": 93.0,
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": 15.0,
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": 24.0,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "krasyrum:floor_elevation",
+            "xz_scale": 0.45,
+            "y_scale": 0.0
+          }
+        },
         "argument2": {
-          "type": "minecraft:noise",
-          "noise": "krasyrum:floor_elevation",
-          "xz_scale": 0.45,
-          "y_scale": 0.0
+          "type": "minecraft:mul",
+          "argument1": 12.0,
+          "argument2": {
+            "type": "minecraft:noise",
+            "noise": "krasyrum:floor_elevation",
+            "xz_scale": 1.05,
+            "y_scale": 0.0
+          }
         }
       }
     },
     "argument2": {
       "type": "minecraft:mul",
-      "argument1": 62.0,
+      "argument1": 72.0,
       "argument2": {
         "type": "minecraft:mul",
         "argument1": {
@@ -27,7 +40,7 @@
           "max": 1.0,
           "input": {
             "type": "minecraft:add",
-            "argument1": 0.45,
+            "argument1": 0.55,
             "argument2": {
               "type": "minecraft:mul",
               "argument1": 0.75,
@@ -45,7 +58,7 @@
           "argument1": 0.0,
           "argument2": {
             "type": "minecraft:add",
-            "argument1": 0.55,
+            "argument1": 0.68,
             "argument2": {
               "type": "minecraft:mul",
               "argument1": -1.35,

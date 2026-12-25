@@ -30,7 +30,7 @@ public class KarstClutterFeature extends Feature<NoneFeatureConfiguration> {
         BlockPos origin = context.origin();
 
         BlockPos centerFloor = FeatureHelper.findSurfaceNear(level, origin.getX(), origin.getY(), origin.getZ(), 8);
-        if (centerFloor == null || centerFloor.getY() < 97 || centerFloor.getY() > 170) {
+        if (centerFloor == null || centerFloor.getY() < 103 || centerFloor.getY() > 178) {
             return false;
         }
         if (!level.getFluidState(centerFloor.above()).isEmpty()) {

@@ -28,7 +28,7 @@ public class DarkForestFloorPatchFeature extends Feature<NoneFeatureConfiguratio
         RandomSource random = context.random();
         BlockPos ground = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (ground == null || ground.getY() < 96 || ground.getY() > 148) {
+        if (ground == null || ground.getY() < 102 || ground.getY() > 158) {
             return false;
         }
         if (DarkForestHelper.hasNearbyWater(level, ground, 9)) {

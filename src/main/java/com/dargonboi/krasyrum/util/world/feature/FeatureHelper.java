@@ -134,7 +134,7 @@ public class FeatureHelper {
             RandomSource random,
             PoolStyle style
     ) {
-        if (surfaceCenter.getY() < 96 || surfaceCenter.getY() > 156) {
+        if (surfaceCenter.getY() < 102 || surfaceCenter.getY() > 166) {
             return false;
         }
         if (isOpenSpace(surfaceCenter, level) || isOpenSpace(surfaceCenter.below(), level)) {

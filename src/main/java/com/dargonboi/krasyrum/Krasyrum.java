@@ -32,6 +32,7 @@ import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
 import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodThicketCanopyFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodUnderwaterFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalSeaStackFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalShorelineFeature;
@@ -304,6 +305,9 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, SporewoodThicketCanopyFeature> SPOREWOOD_THICKET_CANOPY = FEATURES.register("sporewood_thicket_canopy",
             () -> new SporewoodThicketCanopyFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporewoodUnderwaterFeature> SPOREWOOD_UNDERWATER_FLORA = FEATURES.register("sporewood_underwater_flora",
+            () -> new SporewoodUnderwaterFeature(NoneFeatureConfiguration.CODEC));
 
     // Materials
     private static final Material KYRANIUM = new Material("kyranium", ModCreativeTab.MATERIAL_TAB_ITEMS, ModRarities::insane)

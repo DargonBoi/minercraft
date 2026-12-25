@@ -21,7 +21,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  */
 public class SubmergedMagmaFissureFeature extends Feature<NoneFeatureConfiguration> {
 
-    private static final int SEA_LEVEL = 96;
+    private static final int SEA_LEVEL = 102;
 
     public SubmergedMagmaFissureFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -33,7 +33,7 @@ public class SubmergedMagmaFissureFeature extends Feature<NoneFeatureConfigurati
         RandomSource random = context.random();
         BlockPos origin = context.origin();
 
-        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 24);
+        BlockPos seabed = FeatureHelper.findSeabedBelow(level, origin.getX(), SEA_LEVEL - 1, origin.getZ(), 32);
         if (seabed == null || seabed.getY() > SEA_LEVEL - 5) {
             return false;
         }
@@ -59,7 +59,7 @@ public class SubmergedMagmaFissureFeature extends Feature<NoneFeatureConfigurati
             double progress = (double) s / Math.max(1, steps - 1);
             int bx = Mth.floor(cx);
             int bz = Mth.floor(cz);
-            BlockPos floor = FeatureHelper.findSeabedBelow(level, bx, SEA_LEVEL - 1, bz, 24);
+            BlockPos floor = FeatureHelper.findSeabedBelow(level, bx, SEA_LEVEL - 1, bz, 32);
             if (floor != null && floor.getY() <= SEA_LEVEL - 4 && !level.getBlockState(floor).is(Blocks.BEDROCK)) {
                 FeatureHelper.setBlockSafe(level, floor, magma.defaultBlockState());
                 placedAny = true;
@@ -68,7 +68,7 @@ public class SubmergedMagmaFissureFeature extends Feature<NoneFeatureConfigurati
                 if (wideCenter && progress > 0.28 && progress < 0.72) {
                     int sx = bx + (int) Math.round(-dirZ);
                     int sz = bz + (int) Math.round(dirX);
-                    BlockPos sideFloor = FeatureHelper.findSeabedBelow(level, sx, SEA_LEVEL - 1, sz, 24);
+                    BlockPos sideFloor = FeatureHelper.findSeabedBelow(level, sx, SEA_LEVEL - 1, sz, 32);
                     if (sideFloor != null && !level.getBlockState(sideFloor).is(Blocks.BEDROCK)) {
                         FeatureHelper.setBlockSafe(level, sideFloor, magma.defaultBlockState());
                     }
@@ -76,7 +76,7 @@ public class SubmergedMagmaFissureFeature extends Feature<NoneFeatureConfigurati
 
                 // Scorched mineral lip border + occasional tube worms along the edge
                 for (Direction hdir : Direction.Plane.HORIZONTAL) {
-                    BlockPos rim = FeatureHelper.findSeabedBelow(level, bx + hdir.getStepX(), SEA_LEVEL - 1, bz + hdir.getStepZ(), 24);
+                    BlockPos rim = FeatureHelper.findSeabedBelow(level, bx + hdir.getStepX(), SEA_LEVEL - 1, bz + hdir.getStepZ(), 32);
                     if (rim == null || level.getBlockState(rim).is(magma) || level.getBlockState(rim).is(Blocks.BEDROCK)) {
                         continue;
                     }

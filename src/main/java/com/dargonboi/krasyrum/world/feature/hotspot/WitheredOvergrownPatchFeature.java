@@ -33,7 +33,7 @@ public class WitheredOvergrownPatchFeature extends Feature<NoneFeatureConfigurat
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = FeatureHelper.findSurfaceNear(level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 3);
-        if (origin == null || origin.getY() < 98 || origin.getY() > 158) {
+        if (origin == null || origin.getY() < 104 || origin.getY() > 166) {
             return false;
         }
         if (!isDryReplaceableSurface(level, origin)) {
@@ -56,7 +56,7 @@ public class WitheredOvergrownPatchFeature extends Feature<NoneFeatureConfigurat
             Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(random);
             BlockPos step = anchor.relative(dir);
             BlockPos candidate = FeatureHelper.findSurfaceNear(level, step.getX(), anchor.getY(), step.getZ(), 1);
-            if (candidate == null || candidate.getY() < 98 || !visited.add(candidate.asLong())) {
+            if (candidate == null || candidate.getY() < 104 || !visited.add(candidate.asLong())) {
                 continue;
             }
             if (Math.abs(candidate.getX() - origin.getX()) > 3 || Math.abs(candidate.getZ() - origin.getZ()) > 3) {

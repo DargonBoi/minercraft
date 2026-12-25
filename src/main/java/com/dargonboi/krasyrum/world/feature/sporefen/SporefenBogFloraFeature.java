@@ -40,7 +40,7 @@ public class SporefenBogFloraFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         BlockPos centerGround = SporefenFeatureHelper.findSporefenGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 5);
-        if (centerGround == null || centerGround.getY() < 95 || centerGround.getY() > 145) {
+        if (centerGround == null || centerGround.getY() < 101 || centerGround.getY() > 155) {
             return false;
         }
 
@@ -99,7 +99,7 @@ public class SporefenBogFloraFeature extends Feature<NoneFeatureConfiguration> {
                 double shroomNoise = FeatureHelper.smoothNoise2D(wx * 0.44, wz * 0.44, seed + 6217L);
 
                 // Dry bank Cinder Reeds eligibility (adjacent to open bog water within MOISTURE_RADIUS)
-                if (ground.getY() >= 96 && ground.getY() <= 99
+                if (ground.getY() >= 102 && ground.getY() <= 105
                         && CinderReedsBlock.isValidSubstrate(groundState)
                         && hasNearbyWater(level, ground, 3)) {
                     reedSpots.add(ground);

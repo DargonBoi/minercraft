@@ -25,7 +25,7 @@
           "input": {
             "type": "minecraft:add",
             "argument1": "krasyrum:floor_level",
-            "argument2": -106.0
+            "argument2": -110.0
           }
         }
       }

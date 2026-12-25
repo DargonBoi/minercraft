@@ -24,8 +24,8 @@ import java.util.List;
 
 /**
  * Rare mossy open-water island inside natural Dark Forest bays.
- * Scans up to 10 chunk offsets and {@code y = 98..91} (Minecraft's {@code sea_level: 96}
- * top fluid block is {@code y = 95}), allows water depths 2–8 and minimum shore clearance
+ * Scans up to 10 chunk offsets and {@code y = 104..97} (Minecraft's {@code sea_level: 102}
+ * top fluid block is {@code y = 101}), allows water depths 2–8 and minimum shore clearance
  * of 4 blocks so typical Dark Forest lakes host scenic islets.
  */
 public class DarkForestLakeIsletFeature extends Feature<NoneFeatureConfiguration> {

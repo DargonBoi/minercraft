@@ -34,7 +34,7 @@ public class DarkForestBoulderFeature extends Feature<NoneFeatureConfiguration> 
         RandomSource random = context.random();
         BlockPos center = DarkForestHelper.findForestGround(
                 level, context.origin().getX(), context.origin().getY(), context.origin().getZ(), 4);
-        if (center == null || center.getY() < 96 || center.getY() > 142) {
+        if (center == null || center.getY() < 102 || center.getY() > 152) {
             return false;
         }
         if (!DarkForestHelper.isForestTerrain(level.getBlockState(center))) {
