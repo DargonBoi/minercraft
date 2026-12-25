@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "krasyrum:sunken_sporefen",
+  "biomes": [
+    "krasyrum:sunken_sporefen",
+    "krasyrum:sporewood_thicket"
+  ],
   "features": "krasyrum:sporefen_moss_patch",
   "step": "local_modifications"
 }

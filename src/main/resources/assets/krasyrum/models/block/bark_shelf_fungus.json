@@ -1,0 +1,279 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "tex": "krasyrum:blocks/bark_shelf_fungus",
+    "particle": "krasyrum:blocks/bark_shelf_fungus"
+  },
+  "elements": [
+    {
+      "name": "upper_shelf_core",
+      "from": [
+        3,
+        10,
+        11
+      ],
+      "to": [
+        11,
+        11.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            0,
+            11,
+            7
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            12,
+            0,
+            16,
+            12
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            1,
+            8,
+            11,
+            9
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15,
+            3
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12,
+            3,
+            15,
+            6
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            1,
+            0,
+            11,
+            2
+          ],
+          "texture": "#tex",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "upper_shelf_lip",
+      "from": [
+        4.5,
+        10.2,
+        10
+      ],
+      "to": [
+        9.5,
+        11.4,
+        11
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            7,
+            10,
+            9
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            12,
+            6,
+            16,
+            12
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            2,
+            8,
+            10,
+            9
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            13,
+            0,
+            15,
+            2
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            13,
+            2,
+            15,
+            4
+          ],
+          "texture": "#tex"
+        }
+      }
+    },
+    {
+      "name": "mid_shelf_core",
+      "from": [
+        6,
+        6.5,
+        11.5
+      ],
+      "to": [
+        13.5,
+        8,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            10,
+            11,
+            15
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            12,
+            2,
+            16,
+            14
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            1,
+            14,
+            11,
+            15
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12,
+            8,
+            15,
+            11
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12,
+            11,
+            15,
+            14
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            1,
+            10,
+            11,
+            12
+          ],
+          "texture": "#tex",
+          "cullface": "south"
+        }
+      }
+    },
+    {
+      "name": "lower_shelf_left",
+      "from": [
+        2,
+        3.2,
+        12.5
+      ],
+      "to": [
+        8.5,
+        4.5,
+        16
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2,
+            10,
+            10,
+            15
+          ],
+          "texture": "#tex"
+        },
+        "down": {
+          "uv": [
+            12,
+            4,
+            16,
+            14
+          ],
+          "texture": "#tex"
+        },
+        "north": {
+          "uv": [
+            2,
+            14,
+            10,
+            15
+          ],
+          "texture": "#tex"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            15,
+            3
+          ],
+          "texture": "#tex"
+        },
+        "west": {
+          "uv": [
+            12,
+            3,
+            15,
+            6
+          ],
+          "texture": "#tex"
+        },
+        "south": {
+          "uv": [
+            2,
+            10,
+            10,
+            12
+          ],
+          "texture": "#tex",
+          "cullface": "south"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "krasyrum:blocks/dusk_lily_pad",
+    "leaf": "krasyrum:blocks/dusk_lily_pad",
+    "bud": "krasyrum:blocks/ember_lily_pad_bud"
+  },
+  "elements": [
+    {
+      "from": [0, 0.25, 0],
+      "to": [16, 0.25, 16],
+      "faces": {
+        "down": {
+          "uv": [0, 16, 16, 0],
+          "texture": "#leaf"
+        },
+        "up": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#leaf"
+        }
+      }
+    },
+    {
+      "from": [0.8, 0.25, 8],
+      "to": [15.2, 16.25, 8],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#bud"
+        },
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#bud"
+        }
+      }
+    },
+    {
+      "from": [8, 0.25, 0.8],
+      "to": [8, 16.25, 15.2],
+      "rotation": {
+        "origin": [8, 8, 8],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "shade": false,
+      "faces": {
+        "west": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#bud"
+        },
+        "east": {
+          "uv": [0, 0, 16, 16],
+          "texture": "#bud"
+        }
+      }
+    }
+  ]
+}

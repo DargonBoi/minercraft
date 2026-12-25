@@ -30,6 +30,9 @@ public class DarkFungusFeature extends Feature<NoneFeatureConfiguration> {
 //            System.out.println("Incrorrect Block Above\n" + level.getBlockState(origin) + " != air");
             return false;
         }
+        if (DarkForestHelper.hasNearbyWater(level, origin, 7)) {
+            return false;
+        }
 
         level.setBlock(origin, Krasyrum.BLOCKMAP.get("dark_fungus_clump").get().defaultBlockState(), 2);
 

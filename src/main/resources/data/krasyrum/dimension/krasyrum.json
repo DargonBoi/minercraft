@@ -10,8 +10,20 @@
         {
           "biome": "krasyrum:krasyrum",
           "parameters": {
-            "temperature": 0,
-            "humidity": 0,
+            "temperature": -0.45,
+            "humidity": -0.1,
+            "continentalness": 0,
+            "erosion": -0.25,
+            "weirdness": -0.1,
+            "depth": 0,
+            "offset": 0.08
+          }
+        },
+        {
+          "biome": "krasyrum:krasyrum_hot_spot",
+          "parameters": {
+            "temperature": 0.48,
+            "humidity": 0.35,
             "continentalness": 0,
             "erosion": 0,
             "weirdness": 0,
@@ -20,63 +32,63 @@
           }
         },
         {
-          "biome": "krasyrum:krasyrum_hot_spot",
-          "parameters": {
-            "temperature": 0.6,
-            "humidity": 0.5,
-            "continentalness": 0,
-            "erosion": 0,
-            "weirdness": 0,
-            "depth": 0,
-            "offset": 0.1
-          }
-        },
-        {
           "biome": "krasyrum:krasyrum_dark_forest",
           "parameters": {
-            "temperature": 0.3,
-            "humidity": 0.3,
+            "temperature": -0.2,
+            "humidity": 0.26,
             "continentalness": 0,
-            "erosion": 0.5,
+            "erosion": 0.22,
             "weirdness": 0,
-            "depth": 0.2,
-            "offset": 0.25
+            "depth": 0,
+            "offset": 0
           }
         },
         {
           "biome": "krasyrum:alabaster_karst",
           "parameters": {
             "temperature": 0.05,
-            "humidity": -0.52,
-            "continentalness": 0.15,
-            "erosion": -0.15,
-            "weirdness": 0.2,
+            "humidity": -0.38,
+            "continentalness": 0.08,
+            "erosion": -0.1,
+            "weirdness": 0.1,
             "depth": 0,
-            "offset": 0.06
+            "offset": 0.02
           }
         },
         {
           "biome": "krasyrum:verdant_karst_spires",
           "parameters": {
             "temperature": 0.02,
-            "humidity": -0.68,
-            "continentalness": 0.22,
-            "erosion": -0.22,
-            "weirdness": 0.42,
+            "humidity": -0.45,
+            "continentalness": 0.10,
+            "erosion": -0.14,
+            "weirdness": 0.22,
             "depth": 0,
-            "offset": 0.14
+            "offset": 0.03
           }
         },
         {
           "biome": "krasyrum:sunken_sporefen",
           "parameters": {
-            "temperature": 0.26,
-            "humidity": 0.72,
-            "continentalness": -0.18,
-            "erosion": 0.32,
-            "weirdness": -0.25,
+            "temperature": 0.14,
+            "humidity": 0.48,
+            "continentalness": -0.1,
+            "erosion": 0.18,
+            "weirdness": -0.15,
             "depth": 0,
-            "offset": 0.12
+            "offset": 0.02
+          }
+        },
+        {
+          "biome": "krasyrum:sporewood_thicket",
+          "parameters": {
+            "temperature": -0.03,
+            "humidity": 0.38,
+            "continentalness": -0.05,
+            "erosion": 0.20,
+            "weirdness": -0.08,
+            "depth": 0,
+            "offset": 0.04
           }
         }
       ]

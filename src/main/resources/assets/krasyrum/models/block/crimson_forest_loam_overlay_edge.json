@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/overlay_quad_template",
+  "textures": {
+    "overlay": "krasyrum:blocks/crimson_forest_loam_overlay_edge",
+    "particle": "krasyrum:blocks/crimson_forest_loam"
+  }
+}

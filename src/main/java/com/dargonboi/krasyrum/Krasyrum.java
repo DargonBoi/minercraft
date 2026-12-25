@@ -14,10 +14,24 @@ import com.dargonboi.krasyrum.util.item.ModCreativeTab;
 import com.dargonboi.krasyrum.util.item.ModRarities;
 import com.dargonboi.krasyrum.util.world.feature.Tree;
 import com.dargonboi.krasyrum.world.dimension.ModDimensions;
+import com.dargonboi.krasyrum.world.feature.darkforest.AncientDarkForestTreeFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.BarkShelfFungusFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.CalcifiedDarkTreeFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestBoulderFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestCeilingRootFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestFloorPatchFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestLakeDecoratorFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestLakeIsletFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DarkForestUndergrowthFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.DrownedLanternTreeFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.FallenMushroomLogFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.WeepingLanternGladeFeature;
+import com.dargonboi.krasyrum.world.feature.darkforest.WeepingLanternGladeTests;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkFungusFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
+import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodThicketCanopyFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalSeaStackFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalShorelineFeature;
@@ -59,6 +73,7 @@ import com.dargonboi.krasyrum.world.feature.karst.SeleniteGeodeFeature;
 import com.dargonboi.krasyrum.world.feature.karst.SinterAmphitheaterFeature;
 import com.dargonboi.krasyrum.world.feature.karst.VerdantPinnacleFeature;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
@@ -84,6 +99,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.function.Consumer;
 
 @Mod(Krasyrum.MODID)
 public class Krasyrum {
@@ -106,6 +122,10 @@ public class Krasyrum {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, MODID);
+    public static final DeferredRegister<Consumer<GameTestHelper>> TEST_FUNCTIONS = DeferredRegister.create(Registries.TEST_FUNCTION, MODID);
+
+    private static final DeferredHolder<Consumer<GameTestHelper>, Consumer<GameTestHelper>> WEEPING_LANTERN_GLADE_TEST =
+            TEST_FUNCTIONS.register("weeping_lantern_glade_suite", () -> WeepingLanternGladeTests::runAll);
 
     // Features
     private static final DeferredHolder<Feature<?>, LavaPoolFeature> LAVA_POOL = FEATURES.register("lava_pool",
@@ -246,6 +266,45 @@ public class Krasyrum {
     private static final DeferredHolder<Feature<?>, DarkFungusFeature> DARK_FUNGUS = FEATURES.register("dark_fungus",
             () -> new DarkFungusFeature(NoneFeatureConfiguration.CODEC));
 
+    private static final DeferredHolder<Feature<?>, DarkForestFloorPatchFeature> DARK_FOREST_FLOOR_PATCH = FEATURES.register("dark_forest_floor_patch",
+            () -> new DarkForestFloorPatchFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DarkForestBoulderFeature> DARK_FOREST_BOULDER = FEATURES.register("dark_forest_boulder",
+            () -> new DarkForestBoulderFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DarkForestUndergrowthFeature> DARK_FOREST_UNDERGROWTH = FEATURES.register("dark_forest_undergrowth",
+            () -> new DarkForestUndergrowthFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DarkForestCeilingRootFeature> DARK_FOREST_CEILING_ROOT = FEATURES.register("dark_forest_ceiling_root",
+            () -> new DarkForestCeilingRootFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, BarkShelfFungusFeature> BARK_SHELF_FUNGUS_FEATURE = FEATURES.register("bark_shelf_fungus",
+            () -> new BarkShelfFungusFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, WeepingLanternGladeFeature> WEEPING_LANTERN_GLADE = FEATURES.register("weeping_lantern_glade",
+            () -> new WeepingLanternGladeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DarkForestLakeDecoratorFeature> DARK_FOREST_LAKE_DECORATOR = FEATURES.register("dark_forest_lake_decorator",
+            () -> new DarkForestLakeDecoratorFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, AncientDarkForestTreeFeature> ANCIENT_DARK_FOREST_TREE = FEATURES.register("ancient_dark_forest_tree",
+            () -> new AncientDarkForestTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CalcifiedDarkTreeFeature> CALCIFIED_DARK_TREE = FEATURES.register("calcified_dark_tree",
+            () -> new CalcifiedDarkTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, FallenMushroomLogFeature> FALLEN_MUSHROOM_LOG = FEATURES.register("fallen_mushroom_log",
+            () -> new FallenMushroomLogFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DrownedLanternTreeFeature> DROWNED_LANTERN_TREE = FEATURES.register("drowned_lantern_tree",
+            () -> new DrownedLanternTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DarkForestLakeIsletFeature> DARK_FOREST_LAKE_ISLET = FEATURES.register("dark_forest_lake_islet",
+            () -> new DarkForestLakeIsletFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporewoodThicketCanopyFeature> SPOREWOOD_THICKET_CANOPY = FEATURES.register("sporewood_thicket_canopy",
+            () -> new SporewoodThicketCanopyFeature(NoneFeatureConfiguration.CODEC));
+
     // Materials
     private static final Material KYRANIUM = new Material("kyranium", ModCreativeTab.MATERIAL_TAB_ITEMS, ModRarities::insane)
             .fireResistant().ingot()
@@ -308,6 +367,7 @@ public class Krasyrum {
         ModFluids.register(bus);
         ModFluidTypes.register(bus);
         FEATURES.register(bus);
+        TEST_FUNCTIONS.register(bus);
 
         bus.addListener(this::commonSetup);
     }

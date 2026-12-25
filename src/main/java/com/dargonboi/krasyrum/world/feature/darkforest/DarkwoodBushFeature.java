@@ -34,6 +34,9 @@ public class DarkwoodBushFeature extends Feature<NoneFeatureConfiguration> {
 //            System.out.println("Incrorrect Block Above\n" + level.getBlockState(origin) + " != air");
             return false;
         }
+        if (DarkForestHelper.hasNearbyWater(level, origin, 7)) {
+            return false;
+        }
 
         level.setBlock(origin, Krasyrum.BLOCKMAP.get("darkwood_log").get().defaultBlockState(), 2);
 

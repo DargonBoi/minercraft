@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "krasyrum:blocks/crimson_lantern_vine_body"
+  }
+}

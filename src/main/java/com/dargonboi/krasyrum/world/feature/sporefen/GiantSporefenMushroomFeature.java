@@ -85,10 +85,23 @@ public class GiantSporefenMushroomFeature extends Feature<NoneFeatureConfigurati
             tier = Tier.MEDIUM;
         }
         if (tier == Tier.MEDIUM) {
-            if (placeMediumParasol(level, originGround, random, palette)) {
+            if (placeMediumParasol(level, originGround, random, palette, false)) {
                 return true;
             }
             return placeSmallToadstoolCluster(level, originGround, random, palette);
+        }
+        return placeSmallToadstoolCluster(level, originGround, random, palette);
+    }
+
+    /**
+     * Shared entry point for {@code sporewood_thicket}: generates Small and Medium
+     * giant parasol mushrooms enforcing 7-block spacing against both {@code fungal_stem}
+     * and {@code darkwood_log} canopies.
+     */
+    public boolean placeParasolForThicket(WorldGenLevel level, BlockPos originGround, RandomSource random) {
+        SporefenFeatureHelper.MushroomPalette palette = SporefenFeatureHelper.MushroomPalette.roll(random);
+        if (random.nextFloat() < 0.55F && placeMediumParasol(level, originGround, random, palette, true)) {
+            return true;
         }
         return placeSmallToadstoolCluster(level, originGround, random, palette);
     }
@@ -124,10 +137,12 @@ public class GiantSporefenMushroomFeature extends Feature<NoneFeatureConfigurati
     }
 
     private boolean placeMediumParasol(
-            WorldGenLevel level, BlockPos baseGround, RandomSource random, SporefenFeatureHelper.MushroomPalette palette
+            WorldGenLevel level, BlockPos baseGround, RandomSource random, SporefenFeatureHelper.MushroomPalette palette, boolean inThicket
     ) {
         Block stemBlock = Krasyrum.BLOCKMAP.get("fungal_stem").get();
-        if (SporefenFeatureHelper.hasNearbyBlock(level, baseGround, 6, stemBlock)) {
+        Block logBlock = Krasyrum.BLOCKMAP.get("darkwood_log").get();
+        if (SporefenFeatureHelper.hasNearbyBlock(level, baseGround, inThicket ? 7 : 6, stemBlock)
+                || (inThicket && SporefenFeatureHelper.hasNearbyBlock(level, baseGround, 7, logBlock))) {
             return false;
         }
         FeatureHelper.BasinBounds bounds = FeatureHelper.validateDryBasinFootprint(

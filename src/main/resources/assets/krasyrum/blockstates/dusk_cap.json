@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "krasyrum:block/dusk_cap"
+    },
+    "facing=east": {
+      "model": "krasyrum:block/dusk_cap",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "krasyrum:block/dusk_cap",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "krasyrum:block/dusk_cap",
+      "y": 270
+    }
+  }
+}

@@ -1,6 +1,9 @@
 {
   "type": "neoforge:add_features",
-  "biomes": "krasyrum:krasyrum_dark_forest",
+  "biomes": [
+    "krasyrum:krasyrum_dark_forest",
+    "krasyrum:sporewood_thicket"
+  ],
   "features": "krasyrum:darkwood_tree_fallen",
-  "step": "underground_ores"
+  "step": "surface_structures"
 }

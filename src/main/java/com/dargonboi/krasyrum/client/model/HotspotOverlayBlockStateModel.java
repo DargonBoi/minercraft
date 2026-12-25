@@ -146,7 +146,8 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         OCHRE_CRUST(15, 15, "ochre_microbial_crust", true),
         RUST_CRUST(16, 16, "rust_microbial_crust", true),
         OVERGROWN_REIBEDITE(17, 17, "overgrown_krasyrum_stone", true),
-        KARST_MOSS(18, 18, "karst_moss", true);
+        CRIMSON_FOREST_LOAM(18, 18, "crimson_forest_loam", true),
+        KARST_MOSS(19, 19, "karst_moss", true);
 
         public static final int COUNT = values().length;
         public static final BlendMaterial[] VALUES = values();

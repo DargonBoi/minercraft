@@ -4,6 +4,7 @@ import com.dargonboi.krasyrum.Krasyrum;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
@@ -59,7 +60,10 @@ public class SteamMossBlock extends Block {
                 || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("mycelial_peat").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("spore_crusted_slate").get())
-                || ground.is(Krasyrum.BLOCKMAP.get("calcified_log").get());
+                || ground.is(Krasyrum.BLOCKMAP.get("volcanic_slate").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("crimson_forest_loam").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("calcified_log").get())
+                || ground.is(BlockTags.LOGS);
     }
 
     @Override

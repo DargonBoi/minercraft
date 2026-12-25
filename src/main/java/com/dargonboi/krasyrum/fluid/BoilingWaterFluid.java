@@ -31,28 +31,28 @@ public final class BoilingWaterFluid {
             double y = pos.getY() + fluidState.getHeight(level, pos);
             double z = pos.getZ() + random.nextDouble();
 
-            // Frequent small surface bubbles
+            // Occasional crisp rising & popping surface bubbles
             if (random.nextInt(10) == 0) {
-                level.addParticle(ParticleTypes.BUBBLE_POP, x, y, z, 0.0, 0.05 + random.nextDouble() * 0.04, 0.0);
-                level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, x, Math.max(pos.getY() + 0.1, y - 0.15), z, 0.0, 0.04, 0.0);
+                level.addParticle(ParticleTypes.BUBBLE_POP, x, y + 0.02, z, 0.0, 0.05 + random.nextDouble() * 0.04, 0.0);
+                level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, x, Math.max(pos.getY() + 0.1, y - 0.18), z, 0.0, 0.06, 0.0);
             }
 
-            // Subtle translucent rising mist wisps
-            if (random.nextInt(18) == 0) {
+            // Delicate translucent rising steam wisps
+            if (random.nextInt(14) == 0) {
                 level.addParticle(ModParticles.STEAM_MIST.get(),
-                        x, y + 0.04, z,
-                        (random.nextDouble() - 0.5) * 0.01,
-                        0.025 + random.nextDouble() * 0.015,
-                        (random.nextDouble() - 0.5) * 0.01);
+                        x, y + 0.06, z,
+                        (random.nextDouble() - 0.5) * 0.012,
+                        0.022 + random.nextDouble() * 0.014,
+                        (random.nextDouble() - 0.5) * 0.012);
             }
 
             // Occasional popping water-droplet splashes + simmering sound
-            if (random.nextInt(32) == 0) {
-                level.addParticle(ParticleTypes.SPLASH, x, y + 0.02, z,
-                        (random.nextDouble() - 0.5) * 0.04,
-                        0.09 + random.nextDouble() * 0.05,
-                        (random.nextDouble() - 0.5) * 0.04);
-                if (random.nextInt(2) == 0) {
+            if (random.nextInt(22) == 0) {
+                level.addParticle(ParticleTypes.SPLASH, x, y + 0.03, z,
+                        (random.nextDouble() - 0.5) * 0.05,
+                        0.11 + random.nextDouble() * 0.06,
+                        (random.nextDouble() - 0.5) * 0.05);
+                if (random.nextInt(5) == 0) {
                     level.playLocalSound(
                             x, y, z,
                             SoundEvents.LAVA_POP,
@@ -96,7 +96,7 @@ public final class BoilingWaterFluid {
                             (random.nextDouble() - 0.5) * 0.02
                     );
                 }
-            } else if (random.nextInt(8) == 0) {
+            } else if (random.nextInt(32) == 0) {
                 level.addParticle(
                         ParticleTypes.BUBBLE,
                         pos.getX() + random.nextDouble(),

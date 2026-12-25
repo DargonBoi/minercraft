@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "fluid=none,tip=true": {
+      "model": "krasyrum:block/dusk_kelp_top"
+    },
+    "fluid=water,tip=true": {
+      "model": "krasyrum:block/dusk_kelp_top"
+    },
+    "fluid=boiling_water,tip=true": {
+      "model": "krasyrum:block/dusk_kelp_top"
+    },
+    "fluid=none,tip=false": {
+      "model": "krasyrum:block/dusk_kelp_stem"
+    },
+    "fluid=water,tip=false": {
+      "model": "krasyrum:block/dusk_kelp_stem"
+    },
+    "fluid=boiling_water,tip=false": {
+      "model": "krasyrum:block/dusk_kelp_stem"
+    }
+  }
+}

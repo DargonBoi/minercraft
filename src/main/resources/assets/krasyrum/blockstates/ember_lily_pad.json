@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "krasyrum:block/ember_lily_pad"
+      },
+      {
+        "model": "krasyrum:block/ember_lily_pad",
+        "y": 90
+      },
+      {
+        "model": "krasyrum:block/ember_lily_pad",
+        "y": 180
+      },
+      {
+        "model": "krasyrum:block/ember_lily_pad",
+        "y": 270
+      }
+    ]
+  }
+}

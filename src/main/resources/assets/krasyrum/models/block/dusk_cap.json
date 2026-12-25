@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/dark_fungus",
+  "textures": {
+    "0": "krasyrum:blocks/dusk_cap",
+    "particle": "krasyrum:blocks/dusk_cap"
+  }
+}

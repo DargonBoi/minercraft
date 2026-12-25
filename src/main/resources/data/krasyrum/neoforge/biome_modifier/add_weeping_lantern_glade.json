@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:krasyrum_dark_forest",
+  "features": "krasyrum:weeping_lantern_glade",
+  "step": "lakes"
+}

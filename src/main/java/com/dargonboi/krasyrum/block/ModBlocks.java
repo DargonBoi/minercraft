@@ -9,6 +9,7 @@ import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.block.AmethystClusterBlock;
@@ -46,6 +47,22 @@ public class ModBlocks {
     public static final DeferredBlock<MycelialCurtainBodyBlock> MYCELIAL_CURTAIN_PLANT = Krasyrum.BLOCKS.registerBlock(
             "mycelial_curtain_plant",
             props -> new MycelialCurtainBodyBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.WEEPING_VINES).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ))
+    );
+    public static final DeferredBlock<CrimsonLanternVineHeadBlock> CRIMSON_LANTERN_VINE = Krasyrum.BLOCKS.registerBlock(
+            "crimson_lantern_vine",
+            props -> new CrimsonLanternVineHeadBlock(props.mapColor(MapColor.COLOR_RED).instabreak().noOcclusion().noCollision().sound(SoundType.WEEPING_VINES).lightLevel(state -> 12).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ))
+    );
+    public static final DeferredBlock<CrimsonLanternVineBodyBlock> CRIMSON_LANTERN_VINE_PLANT = Krasyrum.BLOCKS.registerBlock(
+            "crimson_lantern_vine_plant",
+            props -> new CrimsonLanternVineBodyBlock(props.mapColor(MapColor.COLOR_RED).instabreak().noOcclusion().noCollision().sound(SoundType.WEEPING_VINES).lightLevel(state -> 5).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ))
+    );
+    public static final DeferredBlock<DuskLilyPadBlock> DUSK_LILY_PAD = Krasyrum.BLOCKS.registerBlock(
+            "dusk_lily_pad",
+            props -> new DuskLilyPadBlock(props.mapColor(MapColor.COLOR_BROWN).instabreak().sound(SoundType.LILY_PAD).noOcclusion().pushReaction(PushReaction.DESTROY))
+    );
+    public static final DeferredBlock<EmberLilyPadBlock> EMBER_LILY_PAD = Krasyrum.BLOCKS.registerBlock(
+            "ember_lily_pad",
+            props -> new EmberLilyPadBlock(props.mapColor(MapColor.COLOR_ORANGE).instabreak().sound(SoundType.LILY_PAD).noOcclusion().lightLevel(state -> 7).pushReaction(PushReaction.DESTROY))
     );
 
     public static final DeferredBlock<LiquidBlock> BOILING_WATER_BLOCK = Krasyrum.BLOCKS.registerBlock("boiling_water_block",
@@ -160,5 +177,20 @@ public class ModBlocks {
         BlockRegisters.registerBlock("teal_mushroom", props -> new KrasyrumMushroomBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.FUNGUS).lightLevel(state -> 6).pushReaction(PushReaction.DESTROY)));
         BlockRegisters.registerBlock("fen_fern", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
         BlockRegisters.registerBlock("submerged_spore_bulb", props -> new SubmergedSporeBulbBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.WET_GRASS).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+
+        // Dark Forest loam, hanging lantern vines & undergrowth flora
+        BlockRegisters.registerBlock("crimson_forest_loam", props -> new Block(props.mapColor(MapColor.COLOR_BROWN).strength(0.65f, 1.0f).sound(SoundType.MOSS)));
+        Krasyrum.BLOCKMAP.put("crimson_lantern_vine", CRIMSON_LANTERN_VINE);
+        Krasyrum.BLOCKMAP.put("crimson_lantern_vine_plant", CRIMSON_LANTERN_VINE_PLANT);
+        BlockRegisters.registerBlockItem("crimson_lantern_vine", CRIMSON_LANTERN_VINE);
+        BlockRegisters.registerBlock("crimson_bracken", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_RED).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("dusk_cap", props -> new KrasyrumMushroomBlock(props.mapColor(MapColor.COLOR_ORANGE).instabreak().noOcclusion().noCollision().sound(SoundType.FUNGUS).lightLevel(state -> 5).pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("bark_shelf_fungus", props -> new BarkShelfFungusBlock(props.mapColor(MapColor.SAND).strength(0.35f).noOcclusion().sound(SoundType.FUNGUS).lightLevel(state -> 4).pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("dusk_kelp", props -> new AshKelpBlock(props.mapColor(MapColor.COLOR_BROWN).instabreak().sound(SoundType.WET_GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("sunken_lantern_bulb", props -> new SubmergedSporeBulbBlock(props.mapColor(MapColor.GOLD).instabreak().sound(SoundType.WET_GRASS).noOcclusion().noCollision().lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        Krasyrum.BLOCKMAP.put("dusk_lily_pad", DUSK_LILY_PAD);
+        Krasyrum.ITEMS.registerItem("dusk_lily_pad", props -> new PlaceOnWaterBlockItem(DUSK_LILY_PAD.get(), props.useBlockDescriptionPrefix()));
+        Krasyrum.BLOCKMAP.put("ember_lily_pad", EMBER_LILY_PAD);
+        Krasyrum.ITEMS.registerItem("ember_lily_pad", props -> new PlaceOnWaterBlockItem(EMBER_LILY_PAD.get(), props.useBlockDescriptionPrefix()));
     }
 }

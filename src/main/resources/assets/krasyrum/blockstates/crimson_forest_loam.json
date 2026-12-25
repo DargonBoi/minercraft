@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/crimson_forest_loam",
+      "alt_bases": [
+        "krasyrum:block/crimson_forest_loam_1"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

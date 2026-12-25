@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,waterlogged=false": {
+      "model": "krasyrum:block/bark_shelf_fungus"
+    },
+    "facing=east,waterlogged=false": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 90
+    },
+    "facing=south,waterlogged=false": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 180
+    },
+    "facing=west,waterlogged=false": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 270
+    },
+    "facing=north,waterlogged=true": {
+      "model": "krasyrum:block/bark_shelf_fungus"
+    },
+    "facing=east,waterlogged=true": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 90
+    },
+    "facing=south,waterlogged=true": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 180
+    },
+    "facing=west,waterlogged=true": {
+      "model": "krasyrum:block/bark_shelf_fungus",
+      "y": 270
+    }
+  }
+}

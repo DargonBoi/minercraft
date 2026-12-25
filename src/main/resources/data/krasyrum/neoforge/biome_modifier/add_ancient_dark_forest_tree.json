@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:krasyrum_dark_forest",
+  "features": "krasyrum:ancient_dark_forest_tree",
+  "step": "vegetal_decoration"
+}

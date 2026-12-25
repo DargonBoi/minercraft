@@ -7,8 +7,10 @@ import com.dargonboi.krasyrum.item.ModEffects;
 import com.dargonboi.krasyrum.item.ModPotions;
 import com.dargonboi.krasyrum.util.ModAttachments;
 import com.dargonboi.krasyrum.util.ModParticles;
+import com.dargonboi.krasyrum.world.dimension.ModDimensions;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -17,6 +19,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -31,6 +35,8 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import java.util.Optional;
@@ -59,6 +65,39 @@ public class CommonModEvents {
         builder.addMix(Potions.AWKWARD, ModBlocks.ORANGE_KRASYRUM_MUSHROOM_CLUMP.asItem(), ModPotions.RESISTANCE);
         builder.addMix(ModPotions.RESISTANCE, Items.REDSTONE, ModPotions.LONG_RESISTANCE);
         builder.addMix(ModPotions.RESISTANCE, Items.GLOWSTONE_DUST, ModPotions.STRONG_RESISTANCE);
+    }
+
+    private static boolean isVanillaEntity(EntityType<?> type) {
+        Identifier key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+        return "minecraft".equals(key.getNamespace());
+    }
+
+    private static boolean isAllowedManualSpawn(EntitySpawnReason reason) {
+        return reason == EntitySpawnReason.COMMAND
+                || reason == EntitySpawnReason.SPAWN_ITEM_USE
+                || reason == EntitySpawnReason.SPAWNER
+                || reason == EntitySpawnReason.TRIAL_SPAWNER;
+    }
+
+    @SubscribeEvent
+    public static void onSpawnPlacementCheck(MobSpawnEvent.SpawnPlacementCheck event) {
+        if (!event.getLevel().getLevel().dimension().equals(ModDimensions.KRASYRUM_KEY)) {
+            return;
+        }
+        if (isVanillaEntity(event.getEntityType()) && !isAllowedManualSpawn(event.getSpawnType())) {
+            event.setResult(MobSpawnEvent.SpawnPlacementCheck.Result.FAIL);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onFinalizeSpawn(FinalizeSpawnEvent event) {
+        if (!event.getLevel().getLevel().dimension().equals(ModDimensions.KRASYRUM_KEY)) {
+            return;
+        }
+        if (isVanillaEntity(event.getEntity().getType()) && !isAllowedManualSpawn(event.getSpawnType())) {
+            event.setSpawnCancelled(true);
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent

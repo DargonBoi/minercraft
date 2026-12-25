@@ -30,6 +30,12 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> KARST_MOTE =
             PARTICLE_TYPES.register("karst_mote", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FOREST_FIREFLY =
+            PARTICLE_TYPES.register("forest_firefly", () -> new SimpleParticleType(false));
+
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> POND_MIST =
+            PARTICLE_TYPES.register("pond_mist", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

@@ -14,19 +14,19 @@
         "particle": {
           "type": "krasyrum:karst_mote"
         },
-        "probability": 0.018
+        "probability": 0.0055
       },
       {
         "particle": {
           "type": "minecraft:white_ash"
         },
-        "probability": 0.016
+        "probability": 0.0045
       },
       {
         "particle": {
           "type": "minecraft:ash"
         },
-        "probability": 0.006
+        "probability": 0.002
       }
     ],
     "minecraft:audio/ambient_sounds": {
@@ -42,56 +42,11 @@
     "water_color": "#3b8696"
   },
   "spawners": {
-    "monster": [
-      {
-        "type": "minecraft:skeleton",
-        "weight": 85,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:zombie",
-        "weight": 60,
-        "minCount": 2,
-        "maxCount": 4
-      },
-      {
-        "type": "minecraft:spider",
-        "weight": 55,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "minecraft:cave_spider",
-        "weight": 20,
-        "minCount": 1,
-        "maxCount": 2
-      },
-      {
-        "type": "minecraft:enderman",
-        "weight": 8,
-        "minCount": 1,
-        "maxCount": 2
-      }
-    ],
+    "monster": [],
     "creature": [],
-    "ambient": [
-      {
-        "type": "minecraft:bat",
-        "weight": 14,
-        "minCount": 4,
-        "maxCount": 8
-      }
-    ],
+    "ambient": [],
     "axolotls": [],
-    "underground_water_creature": [
-      {
-        "type": "minecraft:glow_squid",
-        "weight": 16,
-        "minCount": 2,
-        "maxCount": 5
-      }
-    ],
+    "underground_water_creature": [],
     "water_creature": [],
     "water_ambient": [],
     "misc": []

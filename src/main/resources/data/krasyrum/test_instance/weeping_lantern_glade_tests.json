@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:function",
+  "environment": "minecraft:default",
+  "function": "krasyrum:weeping_lantern_glade_suite",
+  "max_ticks": 60,
+  "required": true,
+  "setup_ticks": 1,
+  "structure": "minecraft:empty"
+}
