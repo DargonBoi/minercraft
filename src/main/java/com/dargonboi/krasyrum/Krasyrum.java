@@ -19,8 +19,13 @@ import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
 import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.CoastalSeaStackFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.CoastalShorelineFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.FumaroleFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.HotspotMossPatchFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.HydrothermalVentFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.SubmergedMagmaFissureFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.UnderwaterFloraFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.WitheredOvergrownPatchFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MineralRibFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.RockOutcropFeature;
@@ -109,6 +114,21 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, WitheredOvergrownPatchFeature> WITHERED_OVERGROWN_PATCH = FEATURES.register("withered_overgrown_patch",
             () -> new WitheredOvergrownPatchFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CoastalSeaStackFeature> COASTAL_SEA_STACK = FEATURES.register("coastal_sea_stack",
+            () -> new CoastalSeaStackFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CoastalShorelineFeature> COASTAL_SHORELINE = FEATURES.register("coastal_shoreline",
+            () -> new CoastalShorelineFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, HydrothermalVentFeature> HYDROTHERMAL_VENT_CHIMNEY = FEATURES.register("hydrothermal_vent_chimney",
+            () -> new HydrothermalVentFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SubmergedMagmaFissureFeature> SUBMERGED_MAGMA_FISSURE = FEATURES.register("submerged_magma_fissure",
+            () -> new SubmergedMagmaFissureFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, UnderwaterFloraFeature> UNDERWATER_FLORA = FEATURES.register("underwater_flora",
+            () -> new UnderwaterFloraFeature(NoneFeatureConfiguration.CODEC));
 
     private static final DeferredHolder<Feature<?>, StratifiedCragFeature> STRATIFIED_CRAG = FEATURES.register("stratified_crag",
             () -> new StratifiedCragFeature(NoneFeatureConfiguration.CODEC));

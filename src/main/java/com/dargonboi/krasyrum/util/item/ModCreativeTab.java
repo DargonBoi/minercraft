@@ -36,6 +36,7 @@ public class ModCreativeTab {
             "overgrown_krasyrum_stone",
             "withered_overgrown_reibedite",
             "krasyrum_sand",
+            "thermal_silt",
             "obsidian_block",
             // 2. Mineral Stones & Crusts
             "marble",
@@ -45,12 +46,16 @@ public class ModCreativeTab {
             // 3. Hydrothermal & Functional Blocks
             "geyser",
             "fumarole",
+            "hydrothermal_vent",
             // 4. Wood & Vegetation
             "calcified_log",
             "darkwood_log",
             "darkwood_leaves",
             "steam_moss",
             "cinder_reeds",
+            "vent_tube_worms",
+            "thermal_seagrass",
+            "ash_kelp",
             "red_krasyrum_mushroom",
             "red_krasyrum_mushroom_clump",
             "orange_krasyrum_mushroom",

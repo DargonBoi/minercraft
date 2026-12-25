@@ -1,0 +1,24 @@
+{
+  "feature": "krasyrum:underwater_flora",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 3
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:constant",
+        "value": {
+          "absolute": 95
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

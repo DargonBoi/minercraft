@@ -1,5 +1,6 @@
 package com.dargonboi.krasyrum.fluid;
 
+import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.util.ModParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -73,14 +74,37 @@ public final class BoilingWaterFluid {
                         false
                 );
             }
-        } else if (random.nextInt(8) == 0) {
-            level.addParticle(
-                    ParticleTypes.BUBBLE,
-                    pos.getX() + random.nextDouble(),
-                    pos.getY() + random.nextDouble() * 0.85,
-                    pos.getZ() + random.nextDouble(),
-                    0.0, 0.05, 0.0
-            );
+        } else {
+            boolean overMagma = level.getBlockState(pos.below()).is(Krasyrum.BLOCKMAP.get("krasyrum_magma").get())
+                    || level.getBlockState(pos.below(2)).is(Krasyrum.BLOCKMAP.get("krasyrum_magma").get());
+            if (overMagma && random.nextInt(3) == 0) {
+                level.addParticle(
+                        ParticleTypes.BUBBLE_COLUMN_UP,
+                        pos.getX() + random.nextDouble(),
+                        pos.getY() + random.nextDouble() * 0.4,
+                        pos.getZ() + random.nextDouble(),
+                        0.0, 0.14 + random.nextDouble() * 0.08, 0.0
+                );
+                if (random.nextInt(3) == 0) {
+                    level.addParticle(
+                            ParticleTypes.BUBBLE,
+                            pos.getX() + random.nextDouble(),
+                            pos.getY() + random.nextDouble() * 0.6,
+                            pos.getZ() + random.nextDouble(),
+                            (random.nextDouble() - 0.5) * 0.02,
+                            0.10,
+                            (random.nextDouble() - 0.5) * 0.02
+                    );
+                }
+            } else if (random.nextInt(8) == 0) {
+                level.addParticle(
+                        ParticleTypes.BUBBLE,
+                        pos.getX() + random.nextDouble(),
+                        pos.getY() + random.nextDouble() * 0.85,
+                        pos.getZ() + random.nextDouble(),
+                        0.0, 0.05, 0.0
+                );
+            }
         }
     }
 

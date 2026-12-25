@@ -29,7 +29,7 @@ public class KrasyrumClient {
         event.registerFluidType(
                 BaseFluidType.createClientExtensions(
                         Identifier.fromNamespaceAndPath(Krasyrum.MODID, "textures/misc/in_boiling_water.png"),
-                        new Vector3f(29f / 255f, 121f / 255f, 219f / 255f)
+                        new Vector3f(0x0D / 255f, 0x35 / 255f, 0x3A / 255f)
                 ),
                 ModFluidTypes.BOILING_WATER_FLUID_TYPE.get()
         );
@@ -42,7 +42,7 @@ public class KrasyrumClient {
                         new Material(Identifier.withDefaultNamespace("block/water_still")),
                         new Material(Identifier.withDefaultNamespace("block/water_flow")),
                         new Material(Identifier.fromNamespaceAndPath(Krasyrum.MODID, "misc/in_boiling_water")),
-                        FluidTintSources.constant(0xA11d79db)
+                        FluidTintSources.constant(0x9A2E888A)
                 ),
                 ModFluids.SOURCE_BOILING_WATER,
                 ModFluids.FLOWING_BOILING_WATER
@@ -67,5 +67,7 @@ public class KrasyrumClient {
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.GEYSER_PLUME));
         event.registerSpriteSet(ModParticles.FUMAROLE_STEAM.get(),
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.FUMAROLE_STEAM));
+        event.registerSpriteSet(ModParticles.VENT_SMOKE.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.VENT_SMOKE));
     }
 }

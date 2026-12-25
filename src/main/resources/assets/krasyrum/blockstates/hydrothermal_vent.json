@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fluid=none": {
+      "model": "krasyrum:block/hydrothermal_vent"
+    },
+    "fluid=water": {
+      "model": "krasyrum:block/hydrothermal_vent"
+    },
+    "fluid=boiling_water": {
+      "model": "krasyrum:block/hydrothermal_vent"
+    }
+  }
+}

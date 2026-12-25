@@ -136,6 +136,7 @@ public class CinderReedsBlock extends Block {
 
     public static boolean isValidSubstrate(BlockState ground) {
         return ground.is(Krasyrum.BLOCKMAP.get("krasyrum_sand").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("thermal_silt").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("travertine").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("marble").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("ochre_microbial_crust").get())

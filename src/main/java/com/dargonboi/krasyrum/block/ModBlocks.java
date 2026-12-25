@@ -88,11 +88,12 @@ public class ModBlocks {
         BlockRegisters.registerBlock("krasyrum_cobblestone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("weathered_ashstone", props -> new Block(props.mapColor(MapColor.TERRACOTTA_GRAY).strength(14f, 1000f).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("volcanic_slate", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
-        BlockRegisters.registerBlock("krasyrum_magma", props -> new MagmaBlock(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 3)));
+        BlockRegisters.registerBlock("krasyrum_magma", props -> new MagmaBlock(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 5)));
         BlockRegisters.registerBlock("overgrown_krasyrum_stone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("withered_overgrown_reibedite", props -> new Block(props.mapColor(MapColor.COLOR_BROWN).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
 
         BlockRegisters.registerBlock("krasyrum_sand", props -> new ColoredFallingBlock(new ColorRGBA(0x6C6A64), props.mapColor(MapColor.COLOR_GRAY).strength(0.7f).sound(SoundType.SAND)));
+        BlockRegisters.registerBlock("thermal_silt", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(1.2f, 4.0f).sound(SoundType.MUD).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("marble", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(3.0f, 8.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("obsidian_block", props -> new Block(props.mapColor(MapColor.COLOR_BLACK).strength(25f, 1200f).sound(SoundType.STONE).requiresCorrectToolForDrops()));
 
@@ -103,11 +104,15 @@ public class ModBlocks {
         BlockRegisters.registerBlock("rust_microbial_crust", props -> new Block(props.mapColor(MapColor.TERRACOTTA_ORANGE).strength(2.0f, 5.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("fumarole", props -> new FumaroleBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 2)));
         BlockRegisters.registerBlock("geyser", props -> new GeyserBlock(props.mapColor(MapColor.COLOR_GRAY).strength(8.0f, 600f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(GeyserBlock.ERUPTING) ? 8 : 2)));
+        BlockRegisters.registerBlock("hydrothermal_vent", props -> new HydrothermalVentBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().noOcclusion().lightLevel(state -> 4)));
 
         // Geothermal flora & calcified wood
         BlockRegisters.registerBlock("calcified_log", props -> new RotatedPillarBlock(props.mapColor(MapColor.QUARTZ).strength(2.5f, 4.0f).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("steam_moss", props -> new SteamMossBlock(props.mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2f).sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
         BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("vent_tube_worms", props -> new VentTubeWormsBlock(props.mapColor(MapColor.TERRACOTTA_RED).strength(0.3f).sound(SoundType.CORAL_BLOCK).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("thermal_seagrass", props -> new ThermalSeagrassBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().sound(SoundType.WET_GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("ash_kelp", props -> new AshKelpBlock(props.mapColor(MapColor.COLOR_GRAY).instabreak().sound(SoundType.WET_GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
 
         BlockRegisters.registerBlock("dark_fungus", props -> new FungusBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));
         BlockRegisters.registerBlock("dark_fungus_clump", props -> new FungusGroupBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));

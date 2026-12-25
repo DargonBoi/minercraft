@@ -1,0 +1,24 @@
+{
+  "feature": "krasyrum:coastal_sea_stack",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 4
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:constant",
+        "value": {
+          "absolute": 95
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

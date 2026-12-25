@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fluid=none": {
+      "model": "krasyrum:block/thermal_seagrass"
+    },
+    "fluid=water": {
+      "model": "krasyrum:block/thermal_seagrass"
+    },
+    "fluid=boiling_water": {
+      "model": "krasyrum:block/thermal_seagrass"
+    }
+  }
+}

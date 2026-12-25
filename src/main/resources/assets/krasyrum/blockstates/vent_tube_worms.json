@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "fluid=none": {
+      "model": "krasyrum:block/vent_tube_worms"
+    },
+    "fluid=water": {
+      "model": "krasyrum:block/vent_tube_worms"
+    },
+    "fluid=boiling_water": {
+      "model": "krasyrum:block/vent_tube_worms"
+    }
+  }
+}

@@ -132,15 +132,16 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         GEYSER(1, 1, "geyser", false),
         VOLCANIC_SLATE(2, 2, "volcanic_slate", true),
         WEATHERED_ASHSTONE(3, 3, "weathered_ashstone", true),
-        KRASYRUM_SAND(4, 4, "krasyrum_sand", true),
-        SULFUR_REIBEDITE(5, 5, "sulfur_crusted_reibedite", true),
-        KRASYRUM_MAGMA(6, 6, "krasyrum_magma", true),
-        MARBLE(7, 7, "marble", true),
-        TRAVERTINE(8, 8, "travertine", true),
-        WITHERED_OVERGROWN_REIBEDITE(9, 9, "withered_overgrown_reibedite", true),
-        OCHRE_CRUST(10, 10, "ochre_microbial_crust", true),
-        RUST_CRUST(11, 11, "rust_microbial_crust", true),
-        OVERGROWN_REIBEDITE(12, 12, "overgrown_krasyrum_stone", true);
+        THERMAL_SILT(4, 4, "thermal_silt", true),
+        KRASYRUM_SAND(5, 5, "krasyrum_sand", true),
+        SULFUR_REIBEDITE(6, 6, "sulfur_crusted_reibedite", true),
+        KRASYRUM_MAGMA(7, 7, "krasyrum_magma", true),
+        MARBLE(8, 8, "marble", true),
+        TRAVERTINE(9, 9, "travertine", true),
+        WITHERED_OVERGROWN_REIBEDITE(10, 10, "withered_overgrown_reibedite", true),
+        OCHRE_CRUST(11, 11, "ochre_microbial_crust", true),
+        RUST_CRUST(12, 12, "rust_microbial_crust", true),
+        OVERGROWN_REIBEDITE(13, 13, "overgrown_krasyrum_stone", true);
 
         public static final int COUNT = values().length;
         public static final BlendMaterial[] VALUES = values();

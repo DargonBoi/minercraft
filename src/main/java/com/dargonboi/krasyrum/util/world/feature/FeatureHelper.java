@@ -2,6 +2,7 @@ package com.dargonboi.krasyrum.util.world.feature;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.CinderReedsBlock;
+import com.dargonboi.krasyrum.block.FluidLoggedSupport;
 import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.SteamMossBlock;
 import net.minecraft.core.BlockPos;
@@ -555,7 +556,7 @@ public class FeatureHelper {
     /**
      * Smooth 2D quintic value noise returning approximately [-1.0, 1.0] for large geological clumps.
      */
-    private static double smoothNoise2D(double x, double z, long seed) {
+    public static double smoothNoise2D(double x, double z, long seed) {
         int ix = Mth.floor(x);
         int iz = Mth.floor(z);
         double fx = x - ix;
@@ -794,6 +795,40 @@ public class FeatureHelper {
             }
         }
         return null;
+    }
+
+    /**
+     * Scans downward from {@code startY} (typically {@code sea_level - 1}) through open ocean
+     * fluid to find the top sturdy block of the submerged seabed.
+     */
+    public static @Nullable BlockPos findSeabedBelow(WorldGenLevel level, int x, int startY, int z, int maxDepth) {
+        BlockPos surfaceFluid = new BlockPos(x, startY, z);
+        if (!level.ensureCanWrite(surfaceFluid) || !FluidLoggedSupport.isFluidBlock(level.getFluidState(surfaceFluid))) {
+            return null;
+        }
+        for (int dy = 1; dy <= maxDepth; dy++) {
+            BlockPos pos = new BlockPos(x, startY - dy, z);
+            if (!level.ensureCanWrite(pos)) {
+                return null;
+            }
+            BlockState state = level.getBlockState(pos);
+            if (state.isFaceSturdy(level, pos, Direction.UP)
+                    && level.getFluidState(pos).isEmpty()
+                    && FluidLoggedSupport.isFluidBlock(level.getFluidState(pos.above()))) {
+                return pos;
+            }
+            if (!state.isAir() && !FluidLoggedSupport.isFluidBlock(level.getFluidState(pos))) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    public static BlockState withOceanFluid(WorldGenLevel level, BlockPos pos, BlockState baseState) {
+        return baseState.setValue(
+                FluidLoggedSupport.FLUID,
+                FluidLoggedSupport.fromFluidState(level.getFluidState(pos))
+        );
     }
 
     public static boolean blockCheck(BlockPos pos, WorldGenLevel level, int radius, BlockState blockState) {

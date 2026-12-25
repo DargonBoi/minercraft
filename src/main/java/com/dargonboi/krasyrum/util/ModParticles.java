@@ -24,6 +24,9 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FUMAROLE_STEAM =
             PARTICLE_TYPES.register("fumarole_steam", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> VENT_SMOKE =
+            PARTICLE_TYPES.register("vent_smoke", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

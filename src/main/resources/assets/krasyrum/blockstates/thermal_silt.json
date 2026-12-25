@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/thermal_silt",
+      "alt_bases": [
+        "krasyrum:block/thermal_silt_1"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

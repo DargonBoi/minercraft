@@ -148,6 +148,15 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.008, 0.025,
                 0.94F, 0.92F, 0.80F
         );
+
+        public static final Preset VENT_SMOKE = new Preset(
+                44, 30,
+                0.28F, 0.44F,
+                0.16F, 2.15F,
+                -0.0012F, false,
+                0.012, 0.042,
+                0.22F, 0.24F, 0.28F
+        );
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {
