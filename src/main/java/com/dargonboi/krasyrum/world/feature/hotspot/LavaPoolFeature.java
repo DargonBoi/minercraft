@@ -29,36 +29,22 @@ public class LavaPoolFeature extends Feature<NoneFeatureConfiguration> {
 
         HotspotSizeTier tier = HotspotSizeTier.roll(random);
         FeatureHelper.PoolStyle style = switch (tier) {
-            case SMALL -> new FeatureHelper.PoolStyle(
-                    Blocks.LAVA,
-                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
-                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
-                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
-                    null, null, null, 0.0F, false, 1, 2, 2.4
-            );
-            case MEDIUM -> new FeatureHelper.PoolStyle(
-                    Blocks.LAVA,
-                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
-                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
-                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
-                    null, null, null, 0.0F, false, 2, 3, 4.6
-            );
-            case LARGE -> new FeatureHelper.PoolStyle(
-                    Blocks.LAVA,
-                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
-                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
-                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
-                    null, null, null, 0.0F, false, 3, 4, 6.8
-            );
-            case EXTRA_LARGE -> new FeatureHelper.PoolStyle(
-                    Blocks.LAVA,
-                    Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
-                    Krasyrum.BLOCKMAP.get("obsidian_block").get(),
-                    Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
-                    null, null, null, 0.0F, false, 3, 5, 9.4
-            );
+            case SMALL -> lavaPool(2.4, 1, 2);
+            case MEDIUM -> lavaPool(4.6, 2, 3);
+            case LARGE -> lavaPool(6.8, 3, 4);
+            case EXTRA_LARGE -> lavaPool(9.4, 3, 5);
         };
 
         return FeatureHelper.placeContainedPool(level, origin, random, style);
+    }
+
+    private static FeatureHelper.PoolStyle lavaPool(double baseRadius, int minDepth, int maxDepth) {
+        return new FeatureHelper.PoolStyle(
+                Blocks.LAVA,
+                Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get(),
+                Blocks.OBSIDIAN,
+                Krasyrum.BLOCKMAP.get("krasyrum_magma").get(),
+                null, null, null, 0.0F, false, minDepth, maxDepth, baseRadius
+        );
     }
 }
