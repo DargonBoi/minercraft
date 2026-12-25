@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/orange_fungal_cap",
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

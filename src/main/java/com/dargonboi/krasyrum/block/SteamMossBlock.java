@@ -56,7 +56,10 @@ public class SteamMossBlock extends Block {
                 || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_stone").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("overgrown_krasyrum_stone").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("withered_overgrown_reibedite").get())
-                || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get());
+                || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("mycelial_peat").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("spore_crusted_slate").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("calcified_log").get());
     }
 
     @Override

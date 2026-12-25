@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "krasyrum:krasyrum_sand"
+    "krasyrum:krasyrum_sand",
+    "krasyrum:mycelial_peat"
   ]
 }

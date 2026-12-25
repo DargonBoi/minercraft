@@ -66,6 +66,18 @@
             "depth": 0,
             "offset": 0.14
           }
+        },
+        {
+          "biome": "krasyrum:sunken_sporefen",
+          "parameters": {
+            "temperature": 0.26,
+            "humidity": 0.72,
+            "continentalness": -0.18,
+            "erosion": 0.32,
+            "weirdness": -0.25,
+            "depth": 0,
+            "offset": 0.12
+          }
         }
       ]
     }

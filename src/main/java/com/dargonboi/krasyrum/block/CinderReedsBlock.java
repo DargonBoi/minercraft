@@ -144,6 +144,8 @@ public class CinderReedsBlock extends Block {
                 || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_stone").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("overgrown_krasyrum_stone").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("mycelial_peat").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("spore_crusted_slate").get())
                 || ground.is(Blocks.SAND)
                 || ground.is(Blocks.GRAVEL);
     }

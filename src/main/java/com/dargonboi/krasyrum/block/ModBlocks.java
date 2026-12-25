@@ -39,6 +39,15 @@ public class ModBlocks {
             .consumeSeconds(1.2F)
             .build();
 
+    public static final DeferredBlock<MycelialCurtainHeadBlock> MYCELIAL_CURTAIN = Krasyrum.BLOCKS.registerBlock(
+            "mycelial_curtain",
+            props -> new MycelialCurtainHeadBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.WEEPING_VINES).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ))
+    );
+    public static final DeferredBlock<MycelialCurtainBodyBlock> MYCELIAL_CURTAIN_PLANT = Krasyrum.BLOCKS.registerBlock(
+            "mycelial_curtain_plant",
+            props -> new MycelialCurtainBodyBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.WEEPING_VINES).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ))
+    );
+
     public static final DeferredBlock<LiquidBlock> BOILING_WATER_BLOCK = Krasyrum.BLOCKS.registerBlock("boiling_water_block",
             props -> new LiquidBlock(ModFluids.SOURCE_BOILING_WATER.get(), props),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
@@ -135,5 +144,21 @@ public class ModBlocks {
         BlockRegisters.registerBlock("karst_leaves", props -> new UntintedParticleLeavesBlock(0.015f, ParticleTypes.SPORE_BLOSSOM_AIR, props.mapColor(MapColor.COLOR_GREEN).strength(0.2f).sound(SoundType.GRASS).noOcclusion().ignitedByLava().pushReaction(PushReaction.DESTROY)));
         BlockRegisters.registerBlock("karst_blossom", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_YELLOW).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
         BlockRegisters.registerBlock("drip_root_vine", props -> new DripRootVineBlock(props.mapColor(MapColor.QUARTZ).instabreak().noOcclusion().noCollision().sound(SoundType.HANGING_ROOTS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+
+        // Sunken Sporefen wetland ground, fungal caps/stems & glowing flora
+        BlockRegisters.registerBlock("mycelial_peat", props -> new Block(props.mapColor(MapColor.COLOR_BROWN).strength(0.6f, 0.8f).sound(SoundType.MUD)));
+        BlockRegisters.registerBlock("spore_crusted_slate", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(3.5f, 6.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("fungal_stem", props -> new RotatedPillarBlock(props.mapColor(MapColor.SAND).strength(1.5f, 2.0f).sound(SoundType.STEM)));
+        BlockRegisters.registerBlock("red_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_RED).strength(0.35f).sound(SoundType.WART_BLOCK).ignitedByLava()));
+        BlockRegisters.registerBlock("orange_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_ORANGE).strength(0.35f).sound(SoundType.WART_BLOCK).ignitedByLava()));
+        BlockRegisters.registerBlock("teal_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(0.35f).sound(SoundType.WART_BLOCK).lightLevel(state -> 7).ignitedByLava()));
+        BlockRegisters.registerBlock("luminous_gills", props -> new Block(props.mapColor(MapColor.GLOW_LICHEN).strength(0.4f).sound(SoundType.SHROOMLIGHT).lightLevel(state -> 9)));
+        BlockRegisters.registerBlock("luminous_spore_pod", props -> new LuminousSporePodBlock(props.mapColor(MapColor.GOLD).strength(0.3f).noOcclusion().sound(SoundType.SHROOMLIGHT).lightLevel(state -> 13).pushReaction(PushReaction.DESTROY)));
+        Krasyrum.BLOCKMAP.put("mycelial_curtain", MYCELIAL_CURTAIN);
+        Krasyrum.BLOCKMAP.put("mycelial_curtain_plant", MYCELIAL_CURTAIN_PLANT);
+        BlockRegisters.registerBlockItem("mycelial_curtain", MYCELIAL_CURTAIN);
+        BlockRegisters.registerBlock("teal_mushroom", props -> new KrasyrumMushroomBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.FUNGUS).lightLevel(state -> 6).pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("fen_fern", props -> new KarstFernBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
+        BlockRegisters.registerBlock("submerged_spore_bulb", props -> new SubmergedSporeBulbBlock(props.mapColor(MapColor.COLOR_CYAN).instabreak().noOcclusion().noCollision().sound(SoundType.WET_GRASS).lightLevel(state -> 8).pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
     }
 }

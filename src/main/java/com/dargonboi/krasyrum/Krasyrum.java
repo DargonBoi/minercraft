@@ -38,6 +38,14 @@ import com.dargonboi.krasyrum.world.feature.hotspot.LavaPoolFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MagmaFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.MiniVolcanoFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.TravertineTerraceFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.GiantSporefenMushroomFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenBogFloraFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenBogPoolFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenCeilingCurtainFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenDriftwoodFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenMossPatchFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenShelfFungiFeature;
+import com.dargonboi.krasyrum.world.feature.sporefen.SporefenUnderwaterFloraFeature;
 import com.dargonboi.krasyrum.world.feature.karst.CavernLichenFeature;
 import com.dargonboi.krasyrum.world.feature.karst.CavernWaterfallFeature;
 import com.dargonboi.krasyrum.world.feature.karst.CeilingChandelierFeature;
@@ -199,6 +207,31 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, KarstOasisTreeFeature> KARST_OASIS_TREE = FEATURES.register("karst_oasis_tree",
             () -> new KarstOasisTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    // Sunken Sporefen landmarks & moss cushions
+    private static final DeferredHolder<Feature<?>, SporefenMossPatchFeature> SPOREFEN_MOSS_PATCH = FEATURES.register("sporefen_moss_patch",
+            () -> new SporefenMossPatchFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenBogPoolFeature> SPOREFEN_BOG_POOL = FEATURES.register("sporefen_bog_pool",
+            () -> new SporefenBogPoolFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenShelfFungiFeature> SPOREFEN_SHELF_FUNGI = FEATURES.register("sporefen_shelf_fungi",
+            () -> new SporefenShelfFungiFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenDriftwoodFeature> SPOREFEN_DRIFTWOOD = FEATURES.register("sporefen_driftwood",
+            () -> new SporefenDriftwoodFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, GiantSporefenMushroomFeature> GIANT_SPOREFEN_MUSHROOM = FEATURES.register("giant_sporefen_mushroom",
+            () -> new GiantSporefenMushroomFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenCeilingCurtainFeature> SPOREFEN_CEILING_CURTAIN = FEATURES.register("sporefen_ceiling_curtain",
+            () -> new SporefenCeilingCurtainFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenBogFloraFeature> SPOREFEN_BOG_FLORA = FEATURES.register("sporefen_bog_flora",
+            () -> new SporefenBogFloraFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, SporefenUnderwaterFloraFeature> SPOREFEN_UNDERWATER_FLORA = FEATURES.register("sporefen_underwater_flora",
+            () -> new SporefenUnderwaterFloraFeature(NoneFeatureConfiguration.CODEC));
 
     private static final Tree DARKWOOD = new Tree("darkwood");
     private static final DeferredHolder<Feature<?>, DarkwoodTreeFeature> DARKWOOD_TREE = FEATURES.register("darkwood_tree",

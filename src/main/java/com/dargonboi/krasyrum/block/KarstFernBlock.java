@@ -63,6 +63,8 @@ public class KarstFernBlock extends Block {
                 || ground.is(Krasyrum.BLOCKMAP.get("marble").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("karst_slate").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("karst_moss").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("mycelial_peat").get())
+                || ground.is(Krasyrum.BLOCKMAP.get("spore_crusted_slate").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("volcanic_slate").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("thermal_silt").get())
                 || ground.is(Krasyrum.BLOCKMAP.get("krasyrum_stone").get());

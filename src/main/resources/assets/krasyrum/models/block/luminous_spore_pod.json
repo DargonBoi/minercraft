@@ -1,0 +1,266 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "pod": "krasyrum:blocks/luminous_spore_pod",
+    "particle": "krasyrum:blocks/luminous_spore_pod"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        13,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            11,
+            0,
+            13,
+            3
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            12,
+            0,
+            14,
+            3
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            13,
+            0,
+            15,
+            3
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            11,
+            2,
+            13,
+            5
+          ],
+          "texture": "#pod"
+        },
+        "up": {
+          "uv": [
+            12,
+            1,
+            14,
+            3
+          ],
+          "texture": "#pod",
+          "cullface": "up"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        11,
+        5
+      ],
+      "to": [
+        11,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10,
+            4,
+            16,
+            6
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            10,
+            6,
+            16,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            10,
+            4,
+            16,
+            6
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            10,
+            6,
+            16,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "up": {
+          "uv": [
+            10,
+            8,
+            16,
+            14
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            10,
+            8,
+            16,
+            14
+          ],
+          "texture": "#pod"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        4,
+        4
+      ],
+      "to": [
+        12,
+        11,
+        12
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            1,
+            10,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            2,
+            1,
+            10,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            2,
+            1,
+            10,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            2,
+            1,
+            10,
+            8
+          ],
+          "texture": "#pod"
+        },
+        "up": {
+          "uv": [
+            2,
+            10,
+            10,
+            16
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            2,
+            10,
+            10,
+            16
+          ],
+          "texture": "#pod"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        2,
+        6
+      ],
+      "to": [
+        10,
+        4,
+        10
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "texture": "#pod"
+        },
+        "east": {
+          "uv": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "texture": "#pod"
+        },
+        "south": {
+          "uv": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "texture": "#pod"
+        },
+        "west": {
+          "uv": [
+            4,
+            7,
+            8,
+            9
+          ],
+          "texture": "#pod"
+        },
+        "down": {
+          "uv": [
+            4,
+            12,
+            8,
+            15
+          ],
+          "texture": "#pod"
+        }
+      }
+    }
+  ]
+}

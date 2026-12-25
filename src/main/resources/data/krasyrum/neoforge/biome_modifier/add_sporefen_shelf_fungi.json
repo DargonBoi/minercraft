@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:sunken_sporefen",
+  "features": "krasyrum:sporefen_shelf_fungi",
+  "step": "surface_structures"
+}

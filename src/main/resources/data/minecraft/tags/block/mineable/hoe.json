@@ -3,6 +3,13 @@
   "values": [
     "krasyrum:karst_moss",
     "krasyrum:karst_moss_carpet",
-    "krasyrum:karst_leaves"
+    "krasyrum:karst_leaves",
+    "krasyrum:red_fungal_cap",
+    "krasyrum:orange_fungal_cap",
+    "krasyrum:teal_fungal_cap",
+    "krasyrum:luminous_gills",
+    "krasyrum:luminous_spore_pod",
+    "krasyrum:mycelial_curtain",
+    "krasyrum:mycelial_curtain_plant"
   ]
 }

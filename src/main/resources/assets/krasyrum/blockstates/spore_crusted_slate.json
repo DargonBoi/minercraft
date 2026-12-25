@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/spore_crusted_slate",
+      "alt_bases": [
+        "krasyrum:block/spore_crusted_slate_1"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}
