@@ -8,7 +8,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -22,6 +24,54 @@ public class ModCreativeTab {
     public static final List<DeferredHolder<Item, ? extends Item>> MATERIAL_TAB_ITEMS = new ArrayList<>();
     public static final List<DeferredHolder<Item, ? extends Item>> FOOD_TAB_ITEMS = new ArrayList<>();
     public static final List<DeferredHolder<Item, ? extends Item>> TOOLS_ARMOR_TAB_ITEMS = new ArrayList<>();
+
+    private static final String[] KRASYRUM_BLOCKS_ORDER = {
+            // 1. Base & Volcanic Stones
+            "krasyrum_stone",
+            "krasyrum_cobblestone",
+            "weathered_ashstone",
+            "volcanic_slate",
+            "krasyrum_magma",
+            "sulfur_crusted_reibedite",
+            "overgrown_krasyrum_stone",
+            "withered_overgrown_reibedite",
+            "krasyrum_sand",
+            "obsidian_block",
+            // 2. Mineral Stones & Crusts
+            "marble",
+            "travertine",
+            "ochre_microbial_crust",
+            "rust_microbial_crust",
+            // 3. Hydrothermal & Functional Blocks
+            "geyser",
+            "fumarole",
+            // 4. Wood & Vegetation
+            "calcified_log",
+            "darkwood_log",
+            "darkwood_leaves",
+            "steam_moss",
+            "cinder_reeds",
+            "red_krasyrum_mushroom",
+            "red_krasyrum_mushroom_clump",
+            "orange_krasyrum_mushroom",
+            "orange_krasyrum_mushroom_clump",
+            "dark_fungus",
+            "dark_fungus_clump"
+    };
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KRASYRUM_BLOCKS = CREATIVE_MODE_TABS.register("krasyrum_blocks",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.krasyrum_blocks"))
+                    .icon(() -> new ItemStack(Krasyrum.BLOCKMAP.get("travertine").get()))
+                    .displayItems((parameters, output) -> {
+                        for (String blockId : KRASYRUM_BLOCKS_ORDER) {
+                            DeferredBlock<? extends Block> holder = Krasyrum.BLOCKMAP.get(blockId);
+                            if (holder != null && holder.isBound()) {
+                                output.accept(holder.get());
+                            }
+                        }
+                    })
+                    .build());
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KRASYRUM_MATERIALS = CREATIVE_MODE_TABS.register("krasyrum_materials",
             () -> CreativeModeTab.builder()

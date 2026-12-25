@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "krasyrum:blocks/krasyrum_stone",
+    "particle": "krasyrum:blocks/withered_overgrown_reibedite_top",
+    "side": "krasyrum:blocks/withered_overgrown_reibedite_side",
+    "top": "krasyrum:blocks/withered_overgrown_reibedite_top"
+  }
+}

@@ -130,14 +130,17 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         FUMAROLE(0, 0, "fumarole", false),
         COBBLED_REIBEDITE(1, 1, "krasyrum_cobblestone", true),
         GEYSER(1, 1, "geyser", false),
-        KRASYRUM_SAND(2, 2, "krasyrum_sand", true),
-        SULFUR_REIBEDITE(3, 3, "sulfur_crusted_reibedite", true),
-        KRASYRUM_MAGMA(4, 4, "krasyrum_magma", true),
-        MARBLE(5, 5, "marble", true),
-        TRAVERTINE(6, 6, "travertine", true),
-        OCHRE_CRUST(7, 7, "ochre_microbial_crust", true),
-        RUST_CRUST(8, 8, "rust_microbial_crust", true),
-        OVERGROWN_REIBEDITE(9, 9, "overgrown_krasyrum_stone", true);
+        VOLCANIC_SLATE(2, 2, "volcanic_slate", true),
+        WEATHERED_ASHSTONE(3, 3, "weathered_ashstone", true),
+        KRASYRUM_SAND(4, 4, "krasyrum_sand", true),
+        SULFUR_REIBEDITE(5, 5, "sulfur_crusted_reibedite", true),
+        KRASYRUM_MAGMA(6, 6, "krasyrum_magma", true),
+        MARBLE(7, 7, "marble", true),
+        TRAVERTINE(8, 8, "travertine", true),
+        WITHERED_OVERGROWN_REIBEDITE(9, 9, "withered_overgrown_reibedite", true),
+        OCHRE_CRUST(10, 10, "ochre_microbial_crust", true),
+        RUST_CRUST(11, 11, "rust_microbial_crust", true),
+        OVERGROWN_REIBEDITE(12, 12, "overgrown_krasyrum_stone", true);
 
         public static final int COUNT = values().length;
         public static final BlendMaterial[] VALUES = values();
@@ -282,7 +285,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         }
 
         GeometryKey key = computeGeometryKey(level, pos, state);
-        parts.add(this.baseVariants[this.randomTopRotation ? key.baseRot() : 0]);
+        parts.add(this.baseVariants[key.baseRot()]);
 
         if (this.selfMaterial == null || !state.canOcclude()) {
             return;
@@ -320,7 +323,7 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
     }
 
     private GeometryKey computeGeometryKey(BlockAndTintGetter level, BlockPos pos, BlockState state) {
-        int baseRot = this.randomTopRotation ? hashRotation(pos) : 0;
+        int baseRot = this.baseVariants.length > 1 ? hashVariant(pos, this.baseVariants.length) : 0;
         if (this.selfMaterial == null || !state.canOcclude()) {
             return new GeometryKey(baseRot, 0, 0, 0, 0, 0, 0);
         }
@@ -415,9 +418,9 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         return neighborMat;
     }
 
-    private static int hashRotation(BlockPos pos) {
+    private static int hashVariant(BlockPos pos, int variantCount) {
         long h = Mth.getSeed(pos.getX(), pos.getY(), pos.getZ());
-        return (int) ((h ^ (h >>> 16)) & 3L);
+        return Math.floorMod((int) (h ^ (h >>> 16) ^ (h >>> 32)), variantCount);
     }
 
     @Override
@@ -444,14 +447,18 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
 
     public record Unbaked(
             Identifier base,
+            List<Identifier> altBases,
             Optional<String> material,
-            boolean randomTopRotation
+            boolean randomTopRotation,
+            boolean randomFlip
     ) implements CustomUnbakedBlockStateModel {
 
         public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
                 Identifier.CODEC.fieldOf("base").forGetter(Unbaked::base),
+                Identifier.CODEC.listOf().optionalFieldOf("alt_bases", List.of()).forGetter(Unbaked::altBases),
                 Codec.STRING.optionalFieldOf("material").forGetter(Unbaked::material),
-                Codec.BOOL.optionalFieldOf("random_top_rotation", true).forGetter(Unbaked::randomTopRotation)
+                Codec.BOOL.optionalFieldOf("random_top_rotation", true).forGetter(Unbaked::randomTopRotation),
+                Codec.BOOL.optionalFieldOf("random_flip", false).forGetter(Unbaked::randomFlip)
         ).apply(instance, Unbaked::new));
 
         @Override
@@ -462,6 +469,9 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         @Override
         public void resolveDependencies(ResolvableModel.Resolver resolver) {
             resolver.markDependency(this.base);
+            for (Identifier alt : this.altBases) {
+                resolver.markDependency(alt);
+            }
             BlendMaterial selfMat = BlendMaterial.byIdOrBase(this.material, this.base);
             int selfReceive = selfMat != null ? selfMat.receiveTier : Integer.MAX_VALUE;
             for (BlendMaterial mat : BlendMaterial.VALUES) {
@@ -477,11 +487,22 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
             BlendMaterial selfMat = BlendMaterial.byIdOrBase(this.material, this.base);
             int selfReceive = selfMat != null ? selfMat.receiveTier : Integer.MAX_VALUE;
 
-            int baseCount = this.randomTopRotation ? 4 : 1;
-            BlockStateModelPart[] baseVariants = new BlockStateModelPart[baseCount];
-            for (int i = 0; i < baseCount; i++) {
-                ModelState rotState = Variant.SimpleModelState.DEFAULT.withY(Y_QUADRANTS[i]).asModelState();
-                baseVariants[i] = SimpleModelWrapper.bake(modelBakery, this.base, rotState);
+            List<Identifier> baseModels = new ArrayList<>(1 + this.altBases.size());
+            baseModels.add(this.base);
+            baseModels.addAll(this.altBases);
+
+            int yCount = this.randomTopRotation ? 4 : 1;
+            int flipCount = this.randomFlip ? 2 : 1;
+            BlockStateModelPart[] baseVariants = new BlockStateModelPart[baseModels.size() * yCount * flipCount];
+            int idx = 0;
+            for (Identifier modelId : baseModels) {
+                for (int f = 0; f < flipCount; f++) {
+                    Quadrant xRot = f == 0 ? Quadrant.R0 : Quadrant.R180;
+                    for (int i = 0; i < yCount; i++) {
+                        ModelState rotState = Variant.SimpleModelState.DEFAULT.withX(xRot).withY(Y_QUADRANTS[i]).asModelState();
+                        baseVariants[idx++] = SimpleModelWrapper.bake(modelBakery, modelId, rotState);
+                    }
+                }
             }
 
             BlockStateModelPart[][][] edgeParts = new BlockStateModelPart[BlendMaterial.COUNT][][];

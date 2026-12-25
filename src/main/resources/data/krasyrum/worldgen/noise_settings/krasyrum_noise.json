@@ -223,127 +223,355 @@
         "then_run": {
           "type": "minecraft:condition",
           "if_true": {
-            "type": "minecraft:stone_depth",
-            "offset": 0,
-            "surface_type": "floor",
-            "add_surface_depth": false,
-            "secondary_depth_range": 0
+            "type": "minecraft:y_above",
+            "anchor": {
+              "absolute": 94
+            },
+            "surface_depth_multiplier": 0,
+            "add_stone_depth": false
           },
           "then_run": {
             "type": "minecraft:condition",
             "if_true": {
-              "type": "minecraft:y_above",
-              "anchor": {
-                "absolute": 94
-              },
-              "surface_depth_multiplier": 0,
-              "add_stone_depth": false
+              "type": "minecraft:not",
+              "invert": {
+                "type": "minecraft:y_above",
+                "anchor": {
+                  "absolute": 175
+                },
+                "surface_depth_multiplier": 0,
+                "add_stone_depth": false
+              }
             },
             "then_run": {
-              "type": "minecraft:condition",
-              "if_true": {
-                "type": "minecraft:not",
-                "invert": {
-                  "type": "minecraft:y_above",
-                  "anchor": {
-                    "absolute": 175
+              "type": "minecraft:sequence",
+              "sequence": [
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:stone_depth",
+                    "offset": 0,
+                    "surface_type": "floor",
+                    "add_surface_depth": false,
+                    "secondary_depth_range": 0
                   },
-                  "surface_depth_multiplier": 0,
-                  "add_stone_depth": false
-                }
-              },
-              "then_run": {
-                "type": "minecraft:condition",
-                "if_true": {
-                  "type": "minecraft:noise_threshold",
-                  "noise": "krasyrum:thermal_patch",
-                  "min_threshold": 0.08,
-                  "max_threshold": 10.0
-                },
-                "then_run": {
-                  "type": "minecraft:sequence",
-                  "sequence": [
-                    {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "krasyrum:thermal_patch",
-                        "min_threshold": 0.24,
-                        "max_threshold": 10.0
-                      },
-                      "then_run": {
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
                         "type": "minecraft:condition",
                         "if_true": {
                           "type": "minecraft:noise_threshold",
-                          "noise": "krasyrum:thermal_vein",
-                          "min_threshold": 0.10,
+                          "noise": "krasyrum:thermal_patch",
+                          "min_threshold": 0.34,
+                          "max_threshold": 10.0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:thermal_vein",
+                            "min_threshold": 0.24,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "krasyrum:krasyrum_magma"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "anchor": {
+                              "absolute": 124
+                            },
+                            "surface_depth_multiplier": 0,
+                            "add_stone_depth": false
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:hotspot_basin_floor",
+                            "min_threshold": 0.1,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:condition",
+                            "if_true": {
+                              "type": "minecraft:noise_threshold",
+                              "noise": "krasyrum:thermal_vein",
+                              "min_threshold": -0.04,
+                              "max_threshold": 0.14
+                            },
+                            "then_run": {
+                              "type": "minecraft:block",
+                              "result_state": {
+                                "Name": "krasyrum:sulfur_crusted_reibedite"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "type": "minecraft:condition",
+                  "if_true": {
+                    "type": "minecraft:stone_depth",
+                    "offset": 0,
+                    "surface_type": "floor",
+                    "add_surface_depth": true,
+                    "secondary_depth_range": 2
+                  },
+                  "then_run": {
+                    "type": "minecraft:sequence",
+                    "sequence": [
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "krasyrum:mineral_seam_band",
+                          "min_threshold": 0.42,
+                          "max_threshold": 10.0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:hotspot_basin_floor",
+                            "min_threshold": 0.16,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "krasyrum:marble"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "krasyrum:mineral_seam_band",
+                          "min_threshold": 0.3,
+                          "max_threshold": 10.0
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:hotspot_basin_floor",
+                            "min_threshold": 0.08,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "krasyrum:travertine"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "krasyrum:geological_province",
+                          "min_threshold": -0.55,
+                          "max_threshold": -0.2
+                        },
+                        "then_run": {
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:ashstone_drift",
+                            "min_threshold": 0.22,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "krasyrum:weathered_ashstone"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:noise_threshold",
+                          "noise": "krasyrum:geological_province",
+                          "min_threshold": 0.24,
                           "max_threshold": 10.0
                         },
                         "then_run": {
                           "type": "minecraft:block",
                           "result_state": {
-                            "Name": "krasyrum:krasyrum_magma"
+                            "Name": "krasyrum:volcanic_slate"
                           }
                         }
-                      }
-                    },
-                    {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "krasyrum:thermal_vein",
-                        "min_threshold": 0.24,
-                        "max_threshold": 10.0
                       },
-                      "then_run": {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "krasyrum:krasyrum_magma"
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "anchor": {
+                              "absolute": 116
+                            },
+                            "surface_depth_multiplier": 0,
+                            "add_stone_depth": false
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:noise_threshold",
+                                "noise": "krasyrum:hotspot_basin_floor",
+                                "min_threshold": 0.22,
+                                "max_threshold": 10.0
+                              },
+                              "then_run": {
+                                "type": "minecraft:condition",
+                                "if_true": {
+                                  "type": "minecraft:noise_threshold",
+                                  "noise": "krasyrum:thermal_patch",
+                                  "min_threshold": 0.02,
+                                  "max_threshold": 10.0
+                                },
+                                "then_run": {
+                                  "type": "minecraft:block",
+                                  "result_state": {
+                                    "Name": "krasyrum:travertine"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:noise_threshold",
+                                "noise": "krasyrum:hotspot_basin_floor",
+                                "min_threshold": -0.1,
+                                "max_threshold": 10.0
+                              },
+                              "then_run": {
+                                "type": "minecraft:block",
+                                "result_state": {
+                                  "Name": "krasyrum:krasyrum_cobblestone"
+                                }
+                              }
+                            },
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:noise_threshold",
+                                "noise": "krasyrum:thermal_vein",
+                                "min_threshold": 0.06,
+                                "max_threshold": 10.0
+                              },
+                              "then_run": {
+                                "type": "minecraft:block",
+                                "result_state": {
+                                  "Name": "krasyrum:krasyrum_cobblestone"
+                                }
+                              }
+                            }
+                          ]
                         }
-                      }
-                    },
-                    {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "krasyrum:thermal_patch",
-                        "min_threshold": 0.16,
-                        "max_threshold": 10.0
                       },
-                      "then_run": {
+                      {
+                        "type": "minecraft:condition",
+                        "if_true": {
+                          "type": "minecraft:not",
+                          "invert": {
+                            "type": "minecraft:y_above",
+                            "anchor": {
+                              "absolute": 136
+                            },
+                            "surface_depth_multiplier": 0,
+                            "add_stone_depth": false
+                          }
+                        },
+                        "then_run": {
+                          "type": "minecraft:sequence",
+                          "sequence": [
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:noise_threshold",
+                                "noise": "krasyrum:hotspot_basin_floor",
+                                "min_threshold": 0.1,
+                                "max_threshold": 10.0
+                              },
+                              "then_run": {
+                                "type": "minecraft:block",
+                                "result_state": {
+                                  "Name": "krasyrum:krasyrum_cobblestone"
+                                }
+                              }
+                            },
+                            {
+                              "type": "minecraft:condition",
+                              "if_true": {
+                                "type": "minecraft:noise_threshold",
+                                "noise": "krasyrum:thermal_vein",
+                                "min_threshold": 0.04,
+                                "max_threshold": 10.0
+                              },
+                              "then_run": {
+                                "type": "minecraft:block",
+                                "result_state": {
+                                  "Name": "krasyrum:krasyrum_cobblestone"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
                         "type": "minecraft:condition",
                         "if_true": {
                           "type": "minecraft:noise_threshold",
-                          "noise": "krasyrum:thermal_vein",
-                          "min_threshold": 0.05,
-                          "max_threshold": 0.14
+                          "noise": "krasyrum:thermal_patch",
+                          "min_threshold": 0.14,
+                          "max_threshold": 10.0
                         },
                         "then_run": {
-                          "type": "minecraft:block",
-                          "result_state": {
-                            "Name": "krasyrum:sulfur_crusted_reibedite"
+                          "type": "minecraft:condition",
+                          "if_true": {
+                            "type": "minecraft:noise_threshold",
+                            "noise": "krasyrum:thermal_vein",
+                            "min_threshold": 0.1,
+                            "max_threshold": 10.0
+                          },
+                          "then_run": {
+                            "type": "minecraft:block",
+                            "result_state": {
+                              "Name": "krasyrum:krasyrum_cobblestone"
+                            }
                           }
                         }
                       }
-                    },
-                    {
-                      "type": "minecraft:condition",
-                      "if_true": {
-                        "type": "minecraft:noise_threshold",
-                        "noise": "krasyrum:thermal_vein",
-                        "min_threshold": -0.04,
-                        "max_threshold": 10.0
-                      },
-                      "then_run": {
-                        "type": "minecraft:block",
-                        "result_state": {
-                          "Name": "krasyrum:krasyrum_cobblestone"
-                        }
-                      }
-                    }
-                  ]
+                    ]
+                  }
                 }
-              }
+              ]
             }
           }
         }

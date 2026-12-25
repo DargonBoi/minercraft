@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/weathered_ashstone",
+      "alt_bases": [
+        "krasyrum:block/weathered_ashstone_1",
+        "krasyrum:block/weathered_ashstone_2"
+      ],
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

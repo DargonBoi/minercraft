@@ -6,10 +6,30 @@
   "attributes": {
     "minecraft:visual/sky_color": "#78a7ff",
     "minecraft:visual/fog_color": "#ff8800",
-    "minecraft:visual/water_fog_color": "#331a05"
+    "minecraft:visual/water_fog_color": "#0d353a",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.0085
+      },
+      {
+        "particle": {
+          "type": "minecraft:white_ash"
+        },
+        "probability": 0.0038
+      },
+      {
+        "particle": {
+          "type": "krasyrum:fumarole_steam"
+        },
+        "probability": 0.0011
+      }
+    ]
   },
   "effects": {
-    "water_color": "#a67136"
+    "water_color": "#2f8c8e"
   },
   "spawners": {},
   "spawn_costs": {},

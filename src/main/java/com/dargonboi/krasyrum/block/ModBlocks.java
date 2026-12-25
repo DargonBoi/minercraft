@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MagmaBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -85,8 +86,11 @@ public class ModBlocks {
     public static void register() {
         BlockRegisters.registerBlock("krasyrum_stone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("krasyrum_cobblestone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("weathered_ashstone", props -> new Block(props.mapColor(MapColor.TERRACOTTA_GRAY).strength(14f, 1000f).sound(SoundType.TUFF).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("volcanic_slate", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("krasyrum_magma", props -> new MagmaBlock(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 3)));
         BlockRegisters.registerBlock("overgrown_krasyrum_stone", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("withered_overgrown_reibedite", props -> new Block(props.mapColor(MapColor.COLOR_BROWN).strength(20f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
 
         BlockRegisters.registerBlock("krasyrum_sand", props -> new ColoredFallingBlock(new ColorRGBA(0x6C6A64), props.mapColor(MapColor.COLOR_GRAY).strength(0.7f).sound(SoundType.SAND)));
         BlockRegisters.registerBlock("marble", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(3.0f, 8.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
@@ -100,7 +104,8 @@ public class ModBlocks {
         BlockRegisters.registerBlock("fumarole", props -> new FumaroleBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> 2)));
         BlockRegisters.registerBlock("geyser", props -> new GeyserBlock(props.mapColor(MapColor.COLOR_GRAY).strength(8.0f, 600f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(GeyserBlock.ERUPTING) ? 8 : 2)));
 
-        // Geothermal flora
+        // Geothermal flora & calcified wood
+        BlockRegisters.registerBlock("calcified_log", props -> new RotatedPillarBlock(props.mapColor(MapColor.QUARTZ).strength(2.5f, 4.0f).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("steam_moss", props -> new SteamMossBlock(props.mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2f).sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
         BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
 

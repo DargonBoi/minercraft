@@ -18,7 +18,14 @@ import com.dargonboi.krasyrum.world.feature.darkforest.DarkFungusFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
+import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.FumaroleFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.HotspotMossPatchFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.WitheredOvergrownPatchFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.MineralRibFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.RockOutcropFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.StratifiedCragFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.VolcanicDikeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.GeyserVentFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.HotSpringFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.KrasyrumMushroomFeature;
@@ -90,6 +97,27 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, FumaroleFeature> FUMAROLE_VENT = FEATURES.register("fumarole_vent",
             () -> new FumaroleFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, RockOutcropFeature> ROCK_OUTCROP = FEATURES.register("rock_outcrop",
+            () -> new RockOutcropFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CalcifiedTreeFeature> CALCIFIED_TREE = FEATURES.register("calcified_tree",
+            () -> new CalcifiedTreeFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, HotspotMossPatchFeature> HOTSPOT_STEAM_MOSS = FEATURES.register("hotspot_steam_moss",
+            () -> new HotspotMossPatchFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, WitheredOvergrownPatchFeature> WITHERED_OVERGROWN_PATCH = FEATURES.register("withered_overgrown_patch",
+            () -> new WitheredOvergrownPatchFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, StratifiedCragFeature> STRATIFIED_CRAG = FEATURES.register("stratified_crag",
+            () -> new StratifiedCragFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, MineralRibFeature> MINERAL_RIB = FEATURES.register("mineral_rib",
+            () -> new MineralRibFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, VolcanicDikeFeature> VOLCANIC_DIKE = FEATURES.register("volcanic_dike",
+            () -> new VolcanicDikeFeature(NoneFeatureConfiguration.CODEC));
 
     private static final DeferredHolder<Feature<?>, TravertineTerraceFeature> TRAVERTINE_TERRACE = FEATURES.register("travertine_terrace",
             () -> new TravertineTerraceFeature(NoneFeatureConfiguration.CODEC));

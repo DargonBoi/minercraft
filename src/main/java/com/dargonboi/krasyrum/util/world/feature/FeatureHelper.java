@@ -433,7 +433,108 @@ public class FeatureHelper {
             placeZonedFlora(level, random, outerDampGround, surfaceCenter.getY(), style.baseRadius, steamMoss, cinderReeds);
         }
 
+        // 6. Trace 1-2 short winding downhill mineral runoff streaks from lowest rim edges
+        if (isBoilingPool && style.placeFlora && !outerDampGround.isEmpty()) {
+            Block ochreCrust = Krasyrum.BLOCKMAP.get("ochre_microbial_crust").get();
+            placeRunoffStreaks(level, random, surfaceCenter, outerDampGround, travertine, ochreCrust);
+        }
+
         return true;
+    }
+
+    private static void placeRunoffStreaks(
+            WorldGenLevel level,
+            RandomSource random,
+            BlockPos surfaceCenter,
+            List<DampSurfaceSpot> outerRimSpots,
+            Block travertine,
+            Block ochreCrust
+    ) {
+        List<DampSurfaceSpot> bankCandidates = new ArrayList<>();
+        for (DampSurfaceSpot spot : outerRimSpots) {
+            if (spot.distToWater() >= 1.0 && spot.distToWater() <= 2.3) {
+                bankCandidates.add(spot);
+            }
+        }
+        if (bankCandidates.isEmpty()) {
+            return;
+        }
+        // Prefer lowest rim elevations first so streaks drain down slopes
+        bankCandidates.sort((a, b) -> Integer.compare(a.groundPos().getY(), b.groundPos().getY()));
+
+        int streakCount = 1 + (random.nextFloat() < 0.55F ? 1 : 0);
+        List<BlockPos> starts = new ArrayList<>();
+        for (DampSurfaceSpot spot : bankCandidates) {
+            boolean wellSpaced = true;
+            for (BlockPos chosen : starts) {
+                if (spot.groundPos().distSqr(chosen) < 16.0) {
+                    wellSpaced = false;
+                    break;
+                }
+            }
+            if (wellSpaced) {
+                starts.add(spot.groundPos());
+                if (starts.size() >= streakCount) {
+                    break;
+                }
+            }
+        }
+
+        for (BlockPos start : starts) {
+            BlockPos cur = start;
+            double dirX = cur.getX() - surfaceCenter.getX();
+            double dirZ = cur.getZ() - surfaceCenter.getZ();
+            double len = Math.hypot(dirX, dirZ);
+            if (len < 0.1) {
+                continue;
+            }
+            dirX /= len;
+            dirZ /= len;
+
+            int streakSteps = 4 + random.nextInt(5); // 4 - 8 blocks
+            for (int step = 0; step < streakSteps; step++) {
+                // Gently curve drainage direction
+                double wobble = (random.nextDouble() - 0.5) * 0.45;
+                double nextDirX = dirX * Math.cos(wobble) - dirZ * Math.sin(wobble);
+                double nextDirZ = dirX * Math.sin(wobble) + dirZ * Math.cos(wobble);
+                dirX = nextDirX;
+                dirZ = nextDirZ;
+
+                int nx = cur.getX() + (int) Math.round(dirX);
+                int nz = cur.getZ() + (int) Math.round(dirZ);
+                if (nx == cur.getX() && nz == cur.getZ()) {
+                    nx += dirX >= 0 ? 1 : -1;
+                }
+                BlockPos nextSurface = findSurfaceNear(level, nx, cur.getY() - 1, nz, 2);
+                if (nextSurface == null || nextSurface.getY() > cur.getY()) {
+                    break;
+                }
+                if (!level.ensureCanWrite(nextSurface)
+                        || !canReplacePoolBlock(level.getBlockState(nextSurface))
+                        || isOpenSpace(nextSurface, level)) {
+                    break;
+                }
+
+                // Core of runoff streak: travertine near rim tapering into ochre crust tail
+                boolean tipTail = step >= streakSteps - 2;
+                setBlockSafe(level, nextSurface, (tipTail ? ochreCrust : travertine).defaultBlockState());
+
+                // Widen start/middle of streak organically to 2 blocks wide on one side
+                if (!tipTail && step < streakSteps - 2) {
+                    int sideX = nextSurface.getX() + (Math.abs(dirZ) >= Math.abs(dirX) ? 1 : 0);
+                    int sideZ = nextSurface.getZ() + (Math.abs(dirX) > Math.abs(dirZ) ? 1 : 0);
+                    BlockPos sideGround = findSurfaceNear(level, sideX, nextSurface.getY(), sideZ, 1);
+                    if (sideGround != null && level.ensureCanWrite(sideGround)
+                            && canReplacePoolBlock(level.getBlockState(sideGround))
+                            && !isOpenSpace(sideGround, level)
+                            && sideGround.getY() <= nextSurface.getY()) {
+                        Block sideBlock = step <= 1 && random.nextBoolean() ? travertine : ochreCrust;
+                        setBlockSafe(level, sideGround, sideBlock.defaultBlockState());
+                    }
+                }
+                cur = nextSurface;
+            }
+        }
     }
 
     private record DampSurfaceSpot(BlockPos groundPos, double distToWater, double radialFrac, double mossNoise) {}

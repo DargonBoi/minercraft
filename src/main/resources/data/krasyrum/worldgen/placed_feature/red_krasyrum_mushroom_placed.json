@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 6
+      "count": 8
     },
     {
       "type": "minecraft:in_square"
@@ -27,7 +27,7 @@
         "tag": "minecraft:air"
       },
       "direction_of_search": "down",
-      "max_steps": 24,
+      "max_steps": 32,
       "target_condition": {
         "type": "minecraft:solid"
       }

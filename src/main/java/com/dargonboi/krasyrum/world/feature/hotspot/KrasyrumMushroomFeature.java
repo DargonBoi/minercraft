@@ -51,9 +51,13 @@ public class KrasyrumMushroomFeature extends Feature<NoneFeatureConfiguration> {
         for (int i = 0; i < targetCount; i++) {
             int dx = i == 0 ? 0 : random.nextInt(7) - 3;
             int dz = i == 0 ? 0 : random.nextInt(7) - 3;
-            BlockPos ground = i == 0
-                    ? origin.below()
-                    : FeatureHelper.findSurfaceNear(level, origin.getX() + dx, origin.getY() - 1, origin.getZ() + dz, 3);
+            BlockPos ground = FeatureHelper.findSurfaceNear(
+                    level,
+                    origin.getX() + dx,
+                    i == 0 ? origin.getY() : origin.getY() - 1,
+                    origin.getZ() + dz,
+                    3
+            );
             if (ground == null) {
                 continue;
             }

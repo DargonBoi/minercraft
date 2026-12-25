@@ -2,10 +2,6 @@
   "feature": "krasyrum:fumarole_vent",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 2
-    },
-    {
       "type": "minecraft:count",
       "count": 3
     },
@@ -20,7 +16,7 @@
           "absolute": 97
         },
         "max_inclusive": {
-          "absolute": 164
+          "absolute": 168
         }
       }
     },
