@@ -139,11 +139,11 @@ public class FeatureHelper {
             return false;
         }
 
-        final int halfXZ = (int) Math.ceil(style.baseRadius * 1.35) + 5;
-        final int sizeXZ = halfXZ * 2;
+        final int poolHalfXZ = (int) Math.ceil(style.baseRadius * 1.35) + 3;
+        final int poolSizeXZ = poolHalfXZ * 2;
         final int surfaceY = Math.max(5, style.maxDepth + 2);
         final int sizeY = surfaceY + 5; // surfaceY is carved air above top fluid at surfaceY - 1
-        BlockPos boxOrigin = surfaceCenter.offset(-halfXZ, -surfaceY + 1, -halfXZ);
+        BlockPos boxOrigin = surfaceCenter.offset(-poolHalfXZ, -surfaceY + 1, -poolHalfXZ);
 
         int deepDepth = style.minDepth + (style.maxDepth > style.minDepth ? random.nextInt(style.maxDepth - style.minDepth + 1) : 0);
         deepDepth = Mth.clamp(deepDepth, 1, 5);
@@ -154,18 +154,19 @@ public class FeatureHelper {
         double aspect = 0.82 + random.nextDouble() * 0.36;
         double p1 = random.nextDouble() * Mth.TWO_PI;
         double p2 = random.nextDouble() * Mth.TWO_PI;
+        long poolSeed = Mth.getSeed(surfaceCenter) ^ random.nextLong();
 
-        boolean[] fluidGrid = new boolean[sizeXZ * sizeXZ * sizeY];
-        boolean[] airGrid = new boolean[sizeXZ * sizeXZ * sizeY];
-        boolean[][] isWaterCol = new boolean[sizeXZ][sizeXZ];
-        double[][] colFrac = new double[sizeXZ][sizeXZ];
+        boolean[] fluidGrid = new boolean[poolSizeXZ * poolSizeXZ * sizeY];
+        boolean[] airGrid = new boolean[poolSizeXZ * poolSizeXZ * sizeY];
+        boolean[][] isWaterCol = new boolean[poolSizeXZ][poolSizeXZ];
+        double[][] colFrac = new double[poolSizeXZ][poolSizeXZ];
 
         // Build organic noise-warped elliptical basin:
         // outer shelf (0.58 < frac <= 1.0) = 1 block deep; inner pocket (frac <= 0.58) = deepDepth blocks deep
-        for (int xx = 1; xx < sizeXZ - 1; xx++) {
-            for (int zz = 1; zz < sizeXZ - 1; zz++) {
-                double dx = xx - halfXZ;
-                double dz = zz - halfXZ;
+        for (int xx = 1; xx < poolSizeXZ - 1; xx++) {
+            for (int zz = 1; zz < poolSizeXZ - 1; zz++) {
+                double dx = xx - poolHalfXZ;
+                double dz = zz - poolHalfXZ;
                 double rx = dx * cosRot - dz * sinRot;
                 double rz = (dx * sinRot + dz * cosRot) * aspect;
                 double dist = Math.sqrt(rx * rx + rz * rz);
@@ -190,23 +191,22 @@ public class FeatureHelper {
                     int minFluidY = surfaceY - colDepth;
 
                     for (int yy = minFluidY; yy < surfaceY; yy++) {
-                        fluidGrid[(xx * sizeXZ + zz) * sizeY + yy] = true;
+                        fluidGrid[(xx * poolSizeXZ + zz) * sizeY + yy] = true;
                     }
                     for (int yy = surfaceY; yy < sizeY - 1; yy++) {
-                        // Taper air carving slightly above higher edges
                         if (yy <= surfaceY + 1 || frac <= 0.85) {
-                            airGrid[(xx * sizeXZ + zz) * sizeY + yy] = true;
+                            airGrid[(xx * poolSizeXZ + zz) * sizeY + yy] = true;
                         }
                     }
                 }
             }
         }
 
-        // Also ensure no steep cliff wall rises right along the 1-2 block shoreline
-        for (int xx = 1; xx < sizeXZ - 1; xx++) {
-            for (int zz = 1; zz < sizeXZ - 1; zz++) {
-                if (!isWaterCol[xx][zz] && colFrac[xx][zz] <= 1.35) {
-                    BlockPos edgePos = surfaceCenter.offset(xx - halfXZ, 0, zz - halfXZ);
+        // Also ensure no steep cliff wall rises right along the immediate shoreline
+        for (int xx = 1; xx < poolSizeXZ - 1; xx++) {
+            for (int zz = 1; zz < poolSizeXZ - 1; zz++) {
+                if (!isWaterCol[xx][zz] && colFrac[xx][zz] <= 1.30) {
+                    BlockPos edgePos = surfaceCenter.offset(xx - poolHalfXZ, 0, zz - poolHalfXZ);
                     if (!level.ensureCanWrite(edgePos.above(2)) || !isOpenSpace(edgePos.above(2), level)) {
                         return false;
                     }
@@ -216,10 +216,10 @@ public class FeatureHelper {
 
         // Pass 1: Strict LakeFeature-style containment check across every boundary cell
         boolean anyFluidCell = false;
-        for (int xx = 0; xx < sizeXZ; xx++) {
-            for (int zz = 0; zz < sizeXZ; zz++) {
+        for (int xx = 0; xx < poolSizeXZ; xx++) {
+            for (int zz = 0; zz < poolSizeXZ; zz++) {
                 for (int yy = 0; yy < sizeY; yy++) {
-                    int idx = (xx * sizeXZ + zz) * sizeY + yy;
+                    int idx = (xx * poolSizeXZ + zz) * sizeY + yy;
                     if (fluidGrid[idx]) {
                         anyFluidCell = true;
                         if (!level.ensureCanWrite(boxOrigin.offset(xx, yy, zz))) {
@@ -234,19 +234,19 @@ public class FeatureHelper {
                         continue;
                     }
 
-                    boolean touchesFluid = (xx < sizeXZ - 1 && fluidGrid[((xx + 1) * sizeXZ + zz) * sizeY + yy])
-                            || (xx > 0 && fluidGrid[((xx - 1) * sizeXZ + zz) * sizeY + yy])
-                            || (zz < sizeXZ - 1 && fluidGrid[(xx * sizeXZ + zz + 1) * sizeY + yy])
-                            || (zz > 0 && fluidGrid[(xx * sizeXZ + (zz - 1)) * sizeY + yy])
-                            || (yy < sizeY - 1 && fluidGrid[(xx * sizeXZ + zz) * sizeY + yy + 1])
-                            || (yy > 0 && fluidGrid[(xx * sizeXZ + zz) * sizeY + (yy - 1)]);
+                    boolean touchesFluid = (xx < poolSizeXZ - 1 && fluidGrid[((xx + 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (xx > 0 && fluidGrid[((xx - 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (zz < poolSizeXZ - 1 && fluidGrid[(xx * poolSizeXZ + zz + 1) * sizeY + yy])
+                            || (zz > 0 && fluidGrid[(xx * poolSizeXZ + (zz - 1)) * sizeY + yy])
+                            || (yy < sizeY - 1 && fluidGrid[(xx * poolSizeXZ + zz) * sizeY + yy + 1])
+                            || (yy > 0 && fluidGrid[(xx * poolSizeXZ + zz) * sizeY + (yy - 1)]);
 
-                    boolean touchesAir = (xx < sizeXZ - 1 && airGrid[((xx + 1) * sizeXZ + zz) * sizeY + yy])
-                            || (xx > 0 && airGrid[((xx - 1) * sizeXZ + zz) * sizeY + yy])
-                            || (zz < sizeXZ - 1 && airGrid[(xx * sizeXZ + zz + 1) * sizeY + yy])
-                            || (zz > 0 && airGrid[(xx * sizeXZ + (zz - 1)) * sizeY + yy])
-                            || (yy < sizeY - 1 && airGrid[(xx * sizeXZ + zz) * sizeY + yy + 1])
-                            || (yy > 0 && airGrid[(xx * sizeXZ + zz) * sizeY + (yy - 1)]);
+                    boolean touchesAir = (xx < poolSizeXZ - 1 && airGrid[((xx + 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (xx > 0 && airGrid[((xx - 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (zz < poolSizeXZ - 1 && airGrid[(xx * poolSizeXZ + zz + 1) * sizeY + yy])
+                            || (zz > 0 && airGrid[(xx * poolSizeXZ + (zz - 1)) * sizeY + yy])
+                            || (yy < sizeY - 1 && airGrid[(xx * poolSizeXZ + zz) * sizeY + yy + 1])
+                            || (yy > 0 && airGrid[(xx * poolSizeXZ + zz) * sizeY + (yy - 1)]);
 
                     if (touchesFluid || touchesAir) {
                         BlockPos checkPos = boxOrigin.offset(xx, yy, zz);
@@ -269,36 +269,23 @@ public class FeatureHelper {
             return false;
         }
 
-        // Compute horizontal Euclidean distance to the nearest fluid column for clean concentric zoning
-        double[][] distToWater = new double[sizeXZ][sizeXZ];
-        for (int xx = 0; xx < sizeXZ; xx++) {
-            for (int zz = 0; zz < sizeXZ; zz++) {
+        // Collect all water column offsets so the wider outer halo can measure distance accurately
+        List<int[]> waterOffsets = new ArrayList<>();
+        for (int xx = 1; xx < poolSizeXZ - 1; xx++) {
+            for (int zz = 1; zz < poolSizeXZ - 1; zz++) {
                 if (isWaterCol[xx][zz]) {
-                    distToWater[xx][zz] = 0.0;
-                    continue;
+                    waterOffsets.add(new int[]{xx - poolHalfXZ, zz - poolHalfXZ});
                 }
-                double best = 999.0;
-                for (int wx = 1; wx < sizeXZ - 1; wx++) {
-                    for (int wz = 1; wz < sizeXZ - 1; wz++) {
-                        if (isWaterCol[wx][wz]) {
-                            double d = Math.hypot(xx - wx, zz - wz);
-                            if (d < best) {
-                                best = d;
-                            }
-                        }
-                    }
-                }
-                distToWater[xx][zz] = best;
             }
         }
 
         // Pass 2: Carve air pocket above and fill fluid inside basin
         BlockState fluidState = style.fluidBlock.defaultBlockState();
         BlockState airState = Blocks.AIR.defaultBlockState();
-        for (int xx = 0; xx < sizeXZ; xx++) {
-            for (int zz = 0; zz < sizeXZ; zz++) {
+        for (int xx = 0; xx < poolSizeXZ; xx++) {
+            for (int zz = 0; zz < poolSizeXZ; zz++) {
                 for (int yy = 0; yy < sizeY; yy++) {
-                    int idx = (xx * sizeXZ + zz) * sizeY + yy;
+                    int idx = (xx * poolSizeXZ + zz) * sizeY + yy;
                     if (fluidGrid[idx] || airGrid[idx]) {
                         BlockPos placePos = boxOrigin.offset(xx, yy, zz);
                         BlockState existing = level.getBlockState(placePos);
@@ -310,7 +297,7 @@ public class FeatureHelper {
             }
         }
 
-        // Pass 3: Concentric rim zoning + submerged basin lining
+        // Pass 3a: Submerged basin floor & inner walls
         Block cobble = Krasyrum.BLOCKMAP.get("krasyrum_cobblestone").get();
         Block marble = Krasyrum.BLOCKMAP.get("marble").get();
         Block travertine = Krasyrum.BLOCKMAP.get("travertine").get();
@@ -319,69 +306,119 @@ public class FeatureHelper {
         Block cinderReeds = Krasyrum.BLOCKMAP.get("cinder_reeds").get();
         boolean isBoilingPool = style.fluidBlock == ModBlocks.BOILING_WATER_BLOCK.get();
 
-        List<BlockPos> outerDampGround = new ArrayList<>();
-
-        for (int xx = 1; xx < sizeXZ - 1; xx++) {
-            for (int zz = 1; zz < sizeXZ - 1; zz++) {
-                // 3a. Submerged floor & inner basin walls
+        for (int xx = 1; xx < poolSizeXZ - 1; xx++) {
+            for (int zz = 1; zz < poolSizeXZ - 1; zz++) {
                 for (int yy = 0; yy < surfaceY; yy++) {
-                    int idx = (xx * sizeXZ + zz) * sizeY + yy;
+                    int idx = (xx * poolSizeXZ + zz) * sizeY + yy;
                     if (fluidGrid[idx]) {
                         continue;
                     }
-                    boolean bordersFluid = (xx < sizeXZ - 1 && fluidGrid[((xx + 1) * sizeXZ + zz) * sizeY + yy])
-                            || (xx > 0 && fluidGrid[((xx - 1) * sizeXZ + zz) * sizeY + yy])
-                            || (zz < sizeXZ - 1 && fluidGrid[(xx * sizeXZ + zz + 1) * sizeY + yy])
-                            || (zz > 0 && fluidGrid[(xx * sizeXZ + (zz - 1)) * sizeY + yy])
-                            || (yy < surfaceY - 1 && fluidGrid[(xx * sizeXZ + zz) * sizeY + yy + 1]);
+                    boolean bordersFluid = (xx < poolSizeXZ - 1 && fluidGrid[((xx + 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (xx > 0 && fluidGrid[((xx - 1) * poolSizeXZ + zz) * sizeY + yy])
+                            || (zz < poolSizeXZ - 1 && fluidGrid[(xx * poolSizeXZ + zz + 1) * sizeY + yy])
+                            || (zz > 0 && fluidGrid[(xx * poolSizeXZ + (zz - 1)) * sizeY + yy])
+                            || (yy < surfaceY - 1 && fluidGrid[(xx * poolSizeXZ + zz) * sizeY + yy + 1]);
                     if (bordersFluid) {
                         BlockPos wallPos = boxOrigin.offset(xx, yy, zz);
                         BlockState current = level.getBlockState(wallPos);
                         if (current.isSolid() && canReplacePoolBlock(current)) {
-                            Block basinBlock = chooseSubmergedBlock(xx, yy, zz, p1, p2, isBoilingPool, cobble, travertine, marble, style);
+                            Block basinBlock = chooseSubmergedBlock(
+                                    wallPos.getX(), yy, wallPos.getZ(), poolSeed, isBoilingPool, cobble, travertine, marble, style
+                            );
                             setBlockSafe(level, wallPos, basinBlock.defaultBlockState());
-                        }
-                    }
-                }
-
-                // 3b. Concentric shoreline & outer damp ring
-                double dWater = distToWater[xx][zz];
-                if (dWater > 0.0 && dWater <= 3.6) {
-                    BlockPos topGround = findSurfaceNear(level, surfaceCenter.getX() + xx - halfXZ, surfaceCenter.getY(), surfaceCenter.getZ() + zz - halfXZ, 2);
-                    if (topGround == null || !canReplacePoolBlock(level.getBlockState(topGround))) {
-                        continue;
-                    }
-                    double cluster = Math.sin(xx * 0.55 + p1) + Math.cos(zz * 0.55 + p2);
-
-                    if (dWater <= 1.55) {
-                        // Immediate shoreline: clustered microbial crusts + travertine/marble
-                        if (style.microbialRimA != null && style.microbialRimB != null && cluster > -0.2) {
-                            Block crust = cluster > 0.45 ? style.microbialRimA : style.microbialRimB;
-                            setBlockSafe(level, topGround, crust.defaultBlockState());
-                        } else {
-                            Block inner = ((xx + zz) & 1) == 0 ? style.primaryRim : style.secondaryRim;
-                            setBlockSafe(level, topGround, inner.defaultBlockState());
-                        }
-                        if (style.placeFlora && level.isEmptyBlock(topGround.above())) {
-                            outerDampGround.add(topGround);
-                        }
-                    } else {
-                        // Outer damp ring (1.55 - 3.6 blocks): sand/travertine patches blending into stone
-                        if (cluster > 0.35) {
-                            Block outerBlock = isBoilingPool ? (cluster > 0.9 ? sand : style.primaryRim) : style.primaryRim;
-                            setBlockSafe(level, topGround, outerBlock.defaultBlockState());
-                        }
-                        if (style.placeFlora && level.isEmptyBlock(topGround.above())) {
-                            outerDampGround.add(topGround);
                         }
                     }
                 }
             }
         }
 
+        // Pass 3b: Expanded, low-frequency noise-clumped outer thermal halo (+2 to +5 blocks scaled by tier)
+        double baseHaloReach = isBoilingPool
+                ? Mth.clamp(3.6 + style.baseRadius * 0.42, 4.6, 8.0)
+                : Mth.clamp(2.4 + style.baseRadius * 0.25, 3.0, 4.8);
+        int haloMaxDelta = poolHalfXZ + (int) Math.ceil(baseHaloReach) + 3;
+        double outflowAngle1 = rot + (random.nextDouble() - 0.5) * 0.8;
+        double outflowAngle2 = outflowAngle1 + Math.PI * (0.75 + random.nextDouble() * 0.45);
+
+        List<DampSurfaceSpot> outerDampGround = new ArrayList<>();
+
+        for (int dx = -haloMaxDelta; dx <= haloMaxDelta; dx++) {
+            for (int dz = -haloMaxDelta; dz <= haloMaxDelta; dz++) {
+                // Skip columns inside the pool footprint itself
+                int gx = dx + poolHalfXZ;
+                int gz = dz + poolHalfXZ;
+                if (gx >= 0 && gx < poolSizeXZ && gz >= 0 && gz < poolSizeXZ && isWaterCol[gx][gz]) {
+                    continue;
+                }
+
+                double dWater = nearestWaterDistance(dx, dz, waterOffsets);
+                if (dWater <= 0.0 || dWater > baseHaloReach + 3.0) {
+                    continue;
+                }
+
+                int wx = surfaceCenter.getX() + dx;
+                int wz = surfaceCenter.getZ() + dz;
+                double theta = Math.atan2(dz, dx);
+                double fan1 = Math.pow(Math.max(0.0, Math.cos(theta - outflowAngle1)), 3.0);
+                double fan2 = Math.pow(Math.max(0.0, Math.cos(theta - outflowAngle2)), 3.0);
+                double fanStrength = Math.max(fan1, fan2 * 0.8);
+
+                double lobeNoise = smoothNoise2D(wx * 0.14, wz * 0.14, poolSeed + 101L);
+                double effectiveHalo = baseHaloReach * (0.74 + 0.36 * lobeNoise)
+                        + (isBoilingPool ? fan1 * 2.2 + fan2 * 1.4 : fan1 * 0.9);
+                if (dWater > effectiveHalo) {
+                    continue;
+                }
+
+                BlockPos topGround = findSurfaceNear(level, wx, surfaceCenter.getY(), wz, 3);
+                if (topGround == null || !level.ensureCanWrite(topGround) || !canReplacePoolBlock(level.getBlockState(topGround))) {
+                    continue;
+                }
+
+                double zoneNoise = smoothNoise2D(wx * 0.16, wz * 0.16, poolSeed + 211L);
+                double bandNoise = smoothNoise2D(wx * 0.21 + 11.3, wz * 0.21 - 7.1, poolSeed + 313L);
+                double mossNoise = smoothNoise2D(wx * 0.20 - 5.7, wz * 0.20 + 13.4, poolSeed + 419L);
+                double rFrac = dWater / Math.max(1.5, effectiveHalo);
+
+                if (style.microbialRimA != null && style.microbialRimB != null) {
+                    boolean inInnerOrFan = dWater <= 1.55 + 0.40 * zoneNoise
+                            || (fanStrength > 0.34 && rFrac < 0.72 + 0.12 * zoneNoise);
+                    if (inInnerOrFan) {
+                        Block rimBlock = bandNoise > 0.46 ? style.secondaryRim : style.primaryRim;
+                        setBlockSafe(level, topGround, rimBlock.defaultBlockState());
+                    } else if (rFrac < 0.78 + 0.12 * zoneNoise) {
+                        // Sweeping 4-14 block crescent bands of Ochre shifting into Rust microbial crust
+                        double crescent = bandNoise + 0.45 * (0.44 - rFrac);
+                        if (crescent >= 0.02) {
+                            setBlockSafe(level, topGround, style.microbialRimA.defaultBlockState());
+                        } else if (crescent >= -0.45 || mossNoise < 0.05) {
+                            setBlockSafe(level, topGround, style.microbialRimB.defaultBlockState());
+                        } else {
+                            setBlockSafe(level, topGround, sand.defaultBlockState());
+                        }
+                    } else if (mossNoise > 0.28 || bandNoise > 0.30) {
+                        // Cooler outer apron tapers cleanly into ash sand and cobbled pockets
+                        Block outerBlock = (mossNoise > 0.28 && rFrac > 0.62) ? sand : style.primaryRim;
+                        setBlockSafe(level, topGround, outerBlock.defaultBlockState());
+                    }
+                } else {
+                    // Scorched basalt/magma apron around lava pools using cohesive noise fields
+                    if (dWater <= 1.6 || (zoneNoise > 0.15 && rFrac < 0.75)) {
+                        Block scorched = bandNoise > 0.38 ? style.accentRim
+                                : (bandNoise < -0.45 ? style.secondaryRim : style.primaryRim);
+                        setBlockSafe(level, topGround, scorched.defaultBlockState());
+                    }
+                }
+
+                if (style.placeFlora && level.isEmptyBlock(topGround.above())) {
+                    outerDampGround.add(new DampSurfaceSpot(topGround, dWater, rFrac, mossNoise));
+                }
+            }
+        }
+
         // 4. Place geyser(s) in the deepest central pocket (spaced cleanly apart for XL pools)
         if (style.geyserBlock != null && style.geyserCount > 0 && random.nextFloat() < style.geyserChance) {
-            List<BlockPos> geyserSpots = findDeepestGeyserSpots(boxOrigin, fluidGrid, sizeXZ, sizeY, surfaceY, style.geyserCount);
+            List<BlockPos> geyserSpots = findDeepestGeyserSpots(boxOrigin, fluidGrid, poolSizeXZ, sizeY, surfaceY, style.geyserCount);
             Block collar = Krasyrum.BLOCKMAP.get("sulfur_crusted_reibedite").get();
             for (BlockPos geyserPos : geyserSpots) {
                 if (level.ensureCanWrite(geyserPos) && level.ensureCanWrite(geyserPos.below())) {
@@ -391,64 +428,198 @@ public class FeatureHelper {
             }
         }
 
-        // 5. Place clustered steam moss patches & cinder reeds in the outer damp ring
+        // 5. Place cohesive outer Steam Moss patches and tight 2-5 reed marsh clusters
         if (style.placeFlora && !outerDampGround.isEmpty()) {
-            placeZonedFlora(level, random, outerDampGround, steamMoss, cinderReeds, p1, p2);
+            placeZonedFlora(level, random, outerDampGround, surfaceCenter.getY(), style.baseRadius, steamMoss, cinderReeds);
         }
 
         return true;
     }
 
+    private record DampSurfaceSpot(BlockPos groundPos, double distToWater, double radialFrac, double mossNoise) {}
+
+    private static double nearestWaterDistance(int dx, int dz, List<int[]> waterOffsets) {
+        double bestSq = Double.MAX_VALUE;
+        for (int[] w : waterOffsets) {
+            double ddx = dx - w[0];
+            double ddz = dz - w[1];
+            double sq = ddx * ddx + ddz * ddz;
+            if (sq < bestSq) {
+                bestSq = sq;
+            }
+        }
+        return bestSq < Double.MAX_VALUE ? Math.sqrt(bestSq) : 999.0;
+    }
+
+    /**
+     * Smooth 2D quintic value noise returning approximately [-1.0, 1.0] for large geological clumps.
+     */
+    private static double smoothNoise2D(double x, double z, long seed) {
+        int ix = Mth.floor(x);
+        int iz = Mth.floor(z);
+        double fx = x - ix;
+        double fz = z - iz;
+        double u = fx * fx * fx * (fx * (fx * 6.0 - 15.0) + 10.0);
+        double v = fz * fz * fz * (fz * (fz * 6.0 - 15.0) + 10.0);
+
+        double n00 = hashCorner(ix, iz, seed);
+        double n10 = hashCorner(ix + 1, iz, seed);
+        double n01 = hashCorner(ix, iz + 1, seed);
+        double n11 = hashCorner(ix + 1, iz + 1, seed);
+
+        double nx0 = Mth.lerp(u, n00, n10);
+        double nx1 = Mth.lerp(u, n01, n11);
+        return Mth.lerp(v, nx0, nx1);
+    }
+
+    private static double hashCorner(int ix, int iz, long seed) {
+        long h = Mth.getSeed(ix, 0, iz) ^ seed * 6364136223846793005L;
+        h ^= (h >>> 30);
+        h *= 0xBF58476D1CE4E5B9L;
+        h ^= (h >>> 27);
+        return ((h & 0xFFFFL) / 32767.5) - 1.0;
+    }
+
     private static Block chooseSubmergedBlock(
-            int xx, int yy, int zz, double p1, double p2,
+            int wx, int yy, int wz, long seed,
             boolean isBoilingPool, Block cobble, Block travertine, Block marble, PoolStyle style
     ) {
+        double vein = smoothNoise2D(wx * 0.24, wz * 0.24, seed + 503L);
         if (!isBoilingPool) {
-            int h = Math.abs(xx * 31 + yy * 17 + zz * 53);
-            if (h % 4 == 0) return style.secondaryRim;
-            if (h % 3 == 0) return style.accentRim;
+            if (vein > 0.38) return style.secondaryRim;
+            if (vein < -0.25) return style.accentRim;
             return style.primaryRim;
         }
-        double vein = Math.sin(xx * 0.7 + p1) + Math.cos(zz * 0.7 + p2);
         if (yy <= 2) {
-            return vein > 0.2 ? cobble : style.primaryRim;
+            return vein > 0.22 ? cobble : style.primaryRim;
         }
-        return vein > 0.4 ? travertine : (vein < -0.4 ? marble : cobble);
+        return vein > 0.18 ? travertine : (vein < -0.35 ? marble : cobble);
     }
 
     private static void placeZonedFlora(
-            WorldGenLevel level, RandomSource random, List<BlockPos> candidates,
-            Block steamMoss, Block cinderReeds, double p1, double p2
+            WorldGenLevel level,
+            RandomSource random,
+            List<DampSurfaceSpot> candidates,
+            int poolSurfaceY,
+            double baseRadius,
+            Block steamMoss,
+            Block cinderReeds
     ) {
-        for (BlockPos groundPos : candidates) {
+        List<DampSurfaceSpot> reedCandidates = new ArrayList<>();
+
+        // 1) Place cohesive multi-block Steam Moss pockets along the cooler outer lobes
+        for (DampSurfaceSpot spot : candidates) {
+            BlockPos groundPos = spot.groundPos();
             BlockPos above = groundPos.above();
-            if (!level.ensureCanWrite(above) || !level.isEmptyBlock(above)) {
+            if (!level.ensureCanWrite(above)
+                    || !level.getBlockState(above).isAir()
+                    || !level.getFluidState(above).isEmpty()
+                    || groundPos.getY() < poolSurfaceY) {
                 continue;
             }
-            BlockState ground = level.getBlockState(groundPos);
-            double patch = Math.sin(groundPos.getX() * 0.65 + p1) + Math.cos(groundPos.getZ() * 0.65 + p2);
 
-            boolean adjacentWater = false;
+            boolean touchesWaterHoriz = false;
+            boolean waterBesideAir = false;
             for (Direction dir : Direction.Plane.HORIZONTAL) {
-                BlockState side = level.getBlockState(groundPos.relative(dir));
-                if (side.is(ModBlocks.BOILING_WATER_BLOCK.get()) || side.is(Blocks.WATER)) {
-                    adjacentWater = true;
-                    break;
+                BlockState sideGround = level.getBlockState(groundPos.relative(dir));
+                if (sideGround.is(ModBlocks.BOILING_WATER_BLOCK.get()) || sideGround.is(Blocks.WATER)) {
+                    touchesWaterHoriz = true;
+                }
+                if (!level.getFluidState(above.relative(dir)).isEmpty()) {
+                    waterBesideAir = true;
                 }
             }
 
-            if (adjacentWater && CinderReedsBlock.isValidSubstrate(ground) && patch > 0.35 && random.nextFloat() < 0.45F) {
-                int reedHeight = 1 + random.nextInt(3);
+            BlockState ground = level.getBlockState(groundPos);
+            if (!touchesWaterHoriz && spot.distToWater() >= 1.35 && SteamMossBlock.isValidSubstrate(ground)) {
+                boolean mainPatch = spot.mossNoise() > 0.16 && spot.radialFrac() >= 0.38;
+                boolean edgeAccent = spot.mossNoise() > 0.04 && spot.radialFrac() >= 0.50 && ((groundPos.getX() + groundPos.getZ() * 3) & 3) == 0;
+                if (mainPatch || edgeAccent) {
+                    setBlockSafe(level, above, steamMoss.defaultBlockState());
+                }
+            }
+
+            if (!waterBesideAir
+                    && spot.distToWater() >= 1.15
+                    && spot.distToWater() <= 3.1
+                    && CinderReedsBlock.isValidSubstrate(ground)
+                    && spot.mossNoise() > -0.05) {
+                reedCandidates.add(spot);
+            }
+        }
+
+        if (reedCandidates.isEmpty()) {
+            return;
+        }
+
+        // 2) Spawn 1-3 tight marsh reed clusters (2-5 reeds per clump) anchored on damp outer/moss lobes
+        reedCandidates.sort((a, b) -> Double.compare(b.mossNoise(), a.mossNoise()));
+        int targetClusters = baseRadius >= 8.0 ? 3 : (baseRadius >= 4.0 ? 2 : 1);
+        List<BlockPos> clusterCenters = new ArrayList<>();
+        for (DampSurfaceSpot spot : reedCandidates) {
+            boolean spaced = true;
+            for (BlockPos chosen : clusterCenters) {
+                if (spot.groundPos().distSqr(chosen) < 25.0) { // >= 5 blocks between distinct clumps
+                    spaced = false;
+                    break;
+                }
+            }
+            if (spaced) {
+                clusterCenters.add(spot.groundPos());
+                if (clusterCenters.size() >= targetClusters) {
+                    break;
+                }
+            }
+        }
+
+        boolean allowRareTall = baseRadius >= 6.0;
+        for (BlockPos center : clusterCenters) {
+            int clumpTarget = 2 + random.nextInt(4); // 2-5 reeds per marsh clump
+            List<DampSurfaceSpot> nearby = new ArrayList<>();
+            for (DampSurfaceSpot spot : reedCandidates) {
+                if (spot.groundPos().distSqr(center) <= 6.25) { // tight <= 2.5 block cluster radius
+                    nearby.add(spot);
+                }
+            }
+            nearby.sort((a, b) -> Double.compare(a.groundPos().distSqr(center), b.groundPos().distSqr(center)));
+
+            int placedInClump = 0;
+            for (DampSurfaceSpot member : nearby) {
+                if (placedInClump >= clumpTarget) {
+                    break;
+                }
+                if (placedInClump > 0 && member.mossNoise() < -0.08 && random.nextFloat() < 0.4F) {
+                    continue;
+                }
+                BlockPos rootAir = member.groundPos().above();
+                BlockState existingAbove = level.getBlockState(rootAir);
+                if (!level.ensureCanWrite(rootAir)
+                        || !(existingAbove.isAir() || existingAbove.is(steamMoss))
+                        || !level.getFluidState(rootAir).isEmpty()) {
+                    continue;
+                }
+
+                // Cap height at 1-2 blocks (occasionally 3 blocks on Large / Extra Large springs)
+                int reedHeight = 1 + random.nextInt(2);
+                if (allowRareTall && random.nextFloat() < 0.22F) {
+                    reedHeight = 3;
+                }
                 for (int h = 0; h < reedHeight; h++) {
-                    BlockPos reedPos = above.above(h);
-                    if (level.ensureCanWrite(reedPos) && level.isEmptyBlock(reedPos)) {
-                        setBlockSafe(level, reedPos, cinderReeds.defaultBlockState());
+                    BlockPos reedPos = rootAir.above(h);
+                    BlockState cur = level.getBlockState(reedPos);
+                    if (level.ensureCanWrite(reedPos)
+                            && (cur.isAir() || (h == 0 && cur.is(steamMoss)))
+                            && level.getFluidState(reedPos).isEmpty()) {
+                        boolean isTip = (h == reedHeight - 1)
+                                || !level.ensureCanWrite(reedPos.above())
+                                || !level.getBlockState(reedPos.above()).isAir()
+                                || !level.getFluidState(reedPos.above()).isEmpty();
+                        setBlockSafe(level, reedPos, cinderReeds.defaultBlockState().setValue(CinderReedsBlock.TIP, isTip));
                     } else {
                         break;
                     }
                 }
-            } else if (!adjacentWater && SteamMossBlock.isValidSubstrate(ground) && patch > 0.15 && random.nextFloat() < 0.55F) {
-                setBlockSafe(level, above, steamMoss.defaultBlockState());
+                placedInClump++;
             }
         }
     }

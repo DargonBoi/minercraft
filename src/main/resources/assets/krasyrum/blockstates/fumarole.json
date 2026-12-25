@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "krasyrum:block/fumarole"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/fumarole",
+      "random_top_rotation": false
     }
   }
 }

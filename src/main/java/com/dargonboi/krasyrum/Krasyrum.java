@@ -98,10 +98,10 @@ public class Krasyrum {
             () -> new MagmaFeature(NoneFeatureConfiguration.CODEC));
 
     private static final DeferredHolder<Feature<?>, KrasyrumMushroomFeature> RED_KRASYRUM_MUSHROOM_FEATURE = FEATURES.register("red_krasyrum_mushroom",
-            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.RED_KRASYRUM_MUSHROOM, 3));
+            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.RED_KRASYRUM_MUSHROOM, ModBlocks.RED_KRASYRUM_MUSHROOM_CLUMP, 4));
 
     private static final DeferredHolder<Feature<?>, KrasyrumMushroomFeature> ORANGE_KRASYRUM_MUSHROOM_FEATURE = FEATURES.register("orange_krasyrum_mushroom",
-            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.ORANGE_KRASYRUM_MUSHROOM, 2));
+            () -> new KrasyrumMushroomFeature(NoneFeatureConfiguration.CODEC, ModBlocks.ORANGE_KRASYRUM_MUSHROOM, ModBlocks.ORANGE_KRASYRUM_MUSHROOM_CLUMP, 3));
 
     private static final Tree DARKWOOD = new Tree("darkwood");
     private static final DeferredHolder<Feature<?>, DarkwoodTreeFeature> DARKWOOD_TREE = FEATURES.register("darkwood_tree",

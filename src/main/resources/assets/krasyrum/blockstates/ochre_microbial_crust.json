@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "krasyrum:block/ochre_microbial_crust"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/ochre_microbial_crust",
+      "random_top_rotation": true
     }
   }
 }

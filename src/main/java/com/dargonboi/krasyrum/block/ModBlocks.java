@@ -40,12 +40,32 @@ public class ModBlocks {
     public static final DeferredBlock<KrasyrumMushroomBlock> RED_KRASYRUM_MUSHROOM =
             registerMushroom("red_krasyrum_mushroom", MapColor.COLOR_RED, true);
 
+    public static final DeferredBlock<KrasyrumMushroomClumpBlock> RED_KRASYRUM_MUSHROOM_CLUMP =
+            registerMushroomClump("red_krasyrum_mushroom_clump", RED_KRASYRUM_MUSHROOM, MapColor.COLOR_RED, true);
+
     public static final DeferredBlock<KrasyrumMushroomBlock> ORANGE_KRASYRUM_MUSHROOM =
             registerMushroom("orange_krasyrum_mushroom", MapColor.COLOR_ORANGE, false);
+
+    public static final DeferredBlock<KrasyrumMushroomClumpBlock> ORANGE_KRASYRUM_MUSHROOM_CLUMP =
+            registerMushroomClump("orange_krasyrum_mushroom_clump", ORANGE_KRASYRUM_MUSHROOM, MapColor.COLOR_ORANGE, false);
 
     private static DeferredBlock<KrasyrumMushroomBlock> registerMushroom(String name, MapColor color, boolean edible) {
         DeferredBlock<KrasyrumMushroomBlock> block = Krasyrum.BLOCKS.registerBlock(name,
                 props -> new KrasyrumMushroomBlock(props.mapColor(color).strength(0.3F).sound(SoundType.FUNGUS).noOcclusion()));
+        registerMushroomItem(name, block, edible);
+        return block;
+    }
+
+    private static DeferredBlock<KrasyrumMushroomClumpBlock> registerMushroomClump(
+            String name, DeferredBlock<KrasyrumMushroomBlock> singleBlock, MapColor color, boolean edible
+    ) {
+        DeferredBlock<KrasyrumMushroomClumpBlock> block = Krasyrum.BLOCKS.registerBlock(name,
+                props -> new KrasyrumMushroomClumpBlock(props.mapColor(color).strength(0.45F).sound(SoundType.FUNGUS).noOcclusion(), singleBlock));
+        registerMushroomItem(name, block, edible);
+        return block;
+    }
+
+    private static void registerMushroomItem(String name, DeferredBlock<? extends Block> block, boolean edible) {
         Krasyrum.BLOCKMAP.put(name, block);
 
         DeferredItem<BlockItem> item = Krasyrum.ITEMS.registerItem(name, props -> {
@@ -60,7 +80,6 @@ public class ModBlocks {
         } else {
             Krasyrum.OREITEMMAP.put(name, item);
         }
-        return block;
     }
 
     public static void register() {
@@ -83,7 +102,7 @@ public class ModBlocks {
 
         // Geothermal flora
         BlockRegisters.registerBlock("steam_moss", props -> new SteamMossBlock(props.mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2f).sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
-        BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
 
         BlockRegisters.registerBlock("dark_fungus", props -> new FungusBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));
         BlockRegisters.registerBlock("dark_fungus_clump", props -> new FungusGroupBlock(props.mapColor(MapColor.COLOR_BLACK).strength(1, 5).sound(SoundType.FUNGUS).requiresCorrectToolForDrops().noOcclusion()));

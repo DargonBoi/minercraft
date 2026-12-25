@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/overlay_quad_template",
+  "textures": {
+    "overlay": "krasyrum:blocks/ochre_microbial_crust_overlay_drape",
+    "particle": "krasyrum:blocks/ochre_microbial_crust_top"
+  }
+}

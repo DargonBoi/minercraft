@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "krasyrum:block/krasyrum_cobblestone"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/krasyrum_cobblestone",
+      "random_top_rotation": true
     }
   }
 }

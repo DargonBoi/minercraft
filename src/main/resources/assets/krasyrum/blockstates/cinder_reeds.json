@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
-      "model": "krasyrum:block/cinder_reeds"
+    "tip=false": {
+      "model": "krasyrum:block/cinder_reeds_stem"
+    },
+    "tip=true": {
+      "model": "krasyrum:block/cinder_reeds_top"
     }
   }
 }

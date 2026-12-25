@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/overlay_quad_template",
+  "textures": {
+    "overlay": "krasyrum:blocks/travertine_overlay_drape",
+    "particle": "krasyrum:blocks/travertine_top"
+  }
+}

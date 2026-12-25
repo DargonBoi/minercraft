@@ -56,6 +56,7 @@ public class CommonModEvents {
         builder.addMix(ModPotions.THERMAL_INSULATION, Items.REDSTONE, ModPotions.LONG_THERMAL_INSULATION);
 
         builder.addMix(Potions.AWKWARD, ModBlocks.ORANGE_KRASYRUM_MUSHROOM.asItem(), ModPotions.RESISTANCE);
+        builder.addMix(Potions.AWKWARD, ModBlocks.ORANGE_KRASYRUM_MUSHROOM_CLUMP.asItem(), ModPotions.RESISTANCE);
         builder.addMix(ModPotions.RESISTANCE, Items.REDSTONE, ModPotions.LONG_RESISTANCE);
         builder.addMix(ModPotions.RESISTANCE, Items.GLOWSTONE_DUST, ModPotions.STRONG_RESISTANCE);
     }

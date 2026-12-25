@@ -1,0 +1,7 @@
+{
+  "parent": "krasyrum:block/overlay_quad_template",
+  "textures": {
+    "overlay": "krasyrum:blocks/overgrown_krasyrum_stone_overlay_corner",
+    "particle": "krasyrum:blocks/overgrown_krasyrum_stone_top"
+  }
+}

@@ -1,6 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "all": "krasyrum:blocks/rust_microbial_crust"
+    "bottom": "krasyrum:blocks/rust_microbial_crust_top",
+    "side": "krasyrum:blocks/rust_microbial_crust_side",
+    "top": "krasyrum:blocks/rust_microbial_crust_top"
   }
 }

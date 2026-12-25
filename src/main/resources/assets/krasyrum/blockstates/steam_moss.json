@@ -1,7 +1,21 @@
 {
   "variants": {
-    "": {
-      "model": "krasyrum:block/steam_moss"
-    }
+    "": [
+      {
+        "model": "krasyrum:block/steam_moss"
+      },
+      {
+        "model": "krasyrum:block/steam_moss",
+        "y": 90
+      },
+      {
+        "model": "krasyrum:block/steam_moss",
+        "y": 180
+      },
+      {
+        "model": "krasyrum:block/steam_moss",
+        "y": 270
+      }
+    ]
   }
 }

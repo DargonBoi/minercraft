@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "krasyrum:block/marble"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/marble",
+      "random_top_rotation": true
     }
   }
 }

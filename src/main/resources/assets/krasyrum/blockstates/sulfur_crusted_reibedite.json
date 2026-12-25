@@ -1,7 +1,9 @@
 {
   "variants": {
     "": {
-      "model": "krasyrum:block/sulfur_crusted_reibedite"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/sulfur_crusted_reibedite",
+      "random_top_rotation": true
     }
   }
 }

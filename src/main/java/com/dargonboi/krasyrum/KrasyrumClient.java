@@ -1,5 +1,6 @@
 package com.dargonboi.krasyrum;
 
+import com.dargonboi.krasyrum.client.model.HotspotOverlayBlockStateModel;
 import com.dargonboi.krasyrum.client.particle.SteamMistParticle;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
@@ -12,6 +13,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -44,6 +46,14 @@ public class KrasyrumClient {
                 ),
                 ModFluids.SOURCE_BOILING_WATER,
                 ModFluids.FLOWING_BOILING_WATER
+        );
+    }
+
+    @SubscribeEvent
+    public static void onRegisterBlockStateModels(RegisterBlockStateModels event) {
+        event.registerModel(
+                Identifier.fromNamespaceAndPath(Krasyrum.MODID, "hotspot_overlay"),
+                HotspotOverlayBlockStateModel.Unbaked.MAP_CODEC
         );
     }
 

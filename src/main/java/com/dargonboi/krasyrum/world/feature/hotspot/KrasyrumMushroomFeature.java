@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
@@ -17,21 +18,24 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import java.util.function.Supplier;
 
 /**
- * Generates small clusters of benign Krasyrum mushrooms across cave tunnels and
- * upper cavern/hotspot surfaces.
+ * Generates small clusters of benign Krasyrum mushrooms (mixing single caps and
+ * multi-mushroom clumps) in the hotspot biome.
  */
 public class KrasyrumMushroomFeature extends Feature<NoneFeatureConfiguration> {
 
-    private final Supplier<? extends Block> mushroomBlock;
+    private final Supplier<? extends Block> singleBlock;
+    private final Supplier<? extends Block> clumpBlock;
     private final int maxClusterSize;
 
     public KrasyrumMushroomFeature(
             Codec<NoneFeatureConfiguration> codec,
-            Supplier<? extends Block> mushroomBlock,
+            Supplier<? extends Block> singleBlock,
+            Supplier<? extends Block> clumpBlock,
             int maxClusterSize
     ) {
         super(codec);
-        this.mushroomBlock = mushroomBlock;
+        this.singleBlock = singleBlock;
+        this.clumpBlock = clumpBlock;
         this.maxClusterSize = maxClusterSize;
     }
 
@@ -65,7 +69,14 @@ public class KrasyrumMushroomFeature extends Feature<NoneFeatureConfiguration> {
             }
 
             Direction facing = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-            BlockState state = this.mushroomBlock.get().defaultBlockState().setValue(KrasyrumMushroomBlock.FACING, facing);
+            boolean useClump = (i == 0 && random.nextFloat() < 0.65F) || random.nextFloat() < 0.45F;
+            Block chosen = (useClump ? this.clumpBlock : this.singleBlock).get();
+            BlockState state = chosen.defaultBlockState();
+            if (state.hasProperty(HorizontalDirectionalBlock.FACING)) {
+                state = state.setValue(HorizontalDirectionalBlock.FACING, facing);
+            } else if (state.hasProperty(KrasyrumMushroomBlock.FACING)) {
+                state = state.setValue(KrasyrumMushroomBlock.FACING, facing);
+            }
             FeatureHelper.setBlockSafe(level, placePos, state);
             placedAny = true;
         }

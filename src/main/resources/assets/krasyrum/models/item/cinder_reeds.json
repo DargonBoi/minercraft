@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "krasyrum:blocks/cinder_reeds"
+    "layer0": "krasyrum:blocks/cinder_reeds_top"
   }
 }

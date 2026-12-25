@@ -1,10 +1,14 @@
 {
   "variants": {
     "erupting=false": {
-      "model": "krasyrum:block/geyser"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/geyser",
+      "random_top_rotation": false
     },
     "erupting=true": {
-      "model": "krasyrum:block/geyser"
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/geyser",
+      "random_top_rotation": false
     }
   }
 }

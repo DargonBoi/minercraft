@@ -56,7 +56,7 @@ public class FungusGroupBlock extends HorizontalDirectionalBlock {
         return InteractionResult.SUCCESS;
     }
 
-    private static final VoxelShape SHAPE_N =
+    public static final VoxelShape SHAPE_N =
             Stream.of(
                     Block.box(9, 6, 3, 12, 7, 6),
                     Block.box(10, 0, 4, 11, 5, 5),
@@ -82,7 +82,7 @@ public class FungusGroupBlock extends HorizontalDirectionalBlock {
                     Block.box(5, 0, 9, 7, 8, 11)
             ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
-    private static final VoxelShape SHAPE_E = Stream.of(
+    public static final VoxelShape SHAPE_E = Stream.of(
             Block.box(10, 6, 9, 13, 7, 12),
             Block.box(11, 0, 10, 12, 5, 11),
             Block.box(9, 5, 8, 14, 6, 13),
@@ -107,7 +107,7 @@ public class FungusGroupBlock extends HorizontalDirectionalBlock {
             Block.box(5, 0, 5, 7, 8, 7)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
-    private static final VoxelShape SHAPE_S = Stream.of(
+    public static final VoxelShape SHAPE_S = Stream.of(
             Block.box(4, 6, 10, 7, 7, 13),
             Block.box(5, 0, 11, 6, 5, 12),
             Block.box(3, 5, 9, 8, 6, 14),
@@ -132,7 +132,7 @@ public class FungusGroupBlock extends HorizontalDirectionalBlock {
             Block.box(9, 0, 5, 11, 8, 7)
     ).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
-    private static final VoxelShape SHAPE_W = Stream.of(
+    public static final VoxelShape SHAPE_W = Stream.of(
             Block.box(3, 6, 4, 6, 7, 7),
             Block.box(4, 0, 5, 5, 5, 6),
             Block.box(2, 5, 3, 7, 6, 8),
