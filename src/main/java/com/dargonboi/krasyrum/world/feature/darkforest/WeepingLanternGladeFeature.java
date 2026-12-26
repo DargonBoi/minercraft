@@ -151,7 +151,7 @@ public class WeepingLanternGladeFeature extends Feature<NoneFeatureConfiguration
         if (surfaceCenter == null || surfaceCenter.getY() < 103 || surfaceCenter.getY() > 142) {
             return false;
         }
-        if (!level.getBiome(surfaceCenter).is(DARK_FOREST_BIOME)) {
+        if (!FeatureHelper.isSafeBiomeRead(level, surfaceCenter) || !level.getBiome(surfaceCenter).is(DARK_FOREST_BIOME)) {
             return false;
         }
         if (hasNearbyFluid(level, surfaceCenter, 23)) {
@@ -263,7 +263,8 @@ public class WeepingLanternGladeFeature extends Feature<NoneFeatureConfiguration
                     continue;
                 }
 
-                if (((dx & 3) == 0 && (dz & 3) == 0) && !level.getBiome(probe).is(DARK_FOREST_BIOME)) {
+                if (((dx & 3) == 0 && (dz & 3) == 0)
+                        && (!FeatureHelper.isSafeBiomeRead(level, probe) || !level.getBiome(probe).is(DARK_FOREST_BIOME))) {
                     return null;
                 }
 

@@ -48,7 +48,8 @@ public class DarkForestUndergrowthFeature extends Feature<NoneFeatureConfigurati
         Block darkFungus = Krasyrum.BLOCKMAP.get("dark_fungus").get();
         Block darkClump = Krasyrum.BLOCKMAP.get("dark_fungus_clump").get();
 
-        boolean inThicket = level.getBiome(center).unwrapKey()
+        boolean inThicket = com.dargonboi.krasyrum.util.world.feature.FeatureHelper.isSafeBiomeRead(level, center)
+                && level.getBiome(center).unwrapKey()
                 .map(k -> "sporewood_thicket".equals(k.identifier().getPath()))
                 .orElse(false);
 

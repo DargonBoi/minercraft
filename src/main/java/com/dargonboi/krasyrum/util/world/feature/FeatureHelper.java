@@ -7,6 +7,8 @@ import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.SteamMossBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.SectionPos;
+import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -55,8 +57,39 @@ public class FeatureHelper {
         }
     }
 
+    /**
+     * Checks whether {@code pos} lies safely within the 3x3 {@link WorldGenRegion} write window
+     * and build height without triggering {@code WorldGenRegion.ensureCanWrite}'s noisy IDE error log.
+     */
+    public static boolean isInsideWriteBounds(WorldGenLevel level, BlockPos pos) {
+        int y = pos.getY();
+        if (y < level.getMinY() || y >= level.getMaxY()) {
+            return false;
+        }
+        if (level instanceof WorldGenRegion region) {
+            int centerX = region.getCenter().x();
+            int centerZ = region.getCenter().z();
+            int chunkX = SectionPos.blockToSectionCoord(pos.getX());
+            int chunkZ = SectionPos.blockToSectionCoord(pos.getZ());
+            return Math.abs(centerX - chunkX) <= 1 && Math.abs(centerZ - chunkZ) <= 1;
+        }
+        return level.ensureCanWrite(pos);
+    }
+
+    /**
+     * Checks {@code pos} and its four horizontal {@code ±4} corners against {@link #isInsideWriteBounds}
+     * so {@code BiomeManager.getBiome} jitter cannot spill into distance-2 chunks during worldgen.
+     */
+    public static boolean isSafeBiomeRead(WorldGenLevel level, BlockPos pos) {
+        return isInsideWriteBounds(level, pos)
+                && isInsideWriteBounds(level, pos.offset(-4, 0, -4))
+                && isInsideWriteBounds(level, pos.offset(4, 0, -4))
+                && isInsideWriteBounds(level, pos.offset(-4, 0, 4))
+                && isInsideWriteBounds(level, pos.offset(4, 0, 4));
+    }
+
     public static void setBlockSafe(WorldGenLevel level, BlockPos pos, BlockState state) {
-        if (level.ensureCanWrite(pos)) {
+        if (isInsideWriteBounds(level, pos)) {
             level.setBlock(pos, state, 2);
         }
     }
@@ -789,7 +822,7 @@ public class FeatureHelper {
     public static @Nullable BlockPos findSurfaceNear(WorldGenLevel level, int x, int refY, int z, int searchRange) {
         for (int dy = searchRange; dy >= -searchRange; dy--) {
             BlockPos pos = new BlockPos(x, refY + dy, z);
-            if (!level.ensureCanWrite(pos)) {
+            if (!isInsideWriteBounds(level, pos)) {
                 continue;
             }
             BlockState state = level.getBlockState(pos);
@@ -797,6 +830,9 @@ public class FeatureHelper {
                 continue;
             }
             BlockPos above = pos.above();
+            if (!isInsideWriteBounds(level, above)) {
+                continue;
+            }
             BlockState aboveState = level.getBlockState(above);
             if (aboveState.isAir() || aboveState.is(BlockTags.LEAVES)) {
                 return pos;
@@ -942,6 +978,9 @@ public class FeatureHelper {
     }
 
     public static boolean isOpenSpace(BlockPos pos, WorldGenLevel level) {
+        if (!isInsideWriteBounds(level, pos)) {
+            return false;
+        }
         BlockState state = level.getBlockState(pos);
         return state.isAir()
                 || state.is(Blocks.WATER)

@@ -81,7 +81,9 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
                 BlockPos col = new BlockPos(surface.getX() + dx, waterY, surface.getZ() + dz);
-                if (!level.ensureCanWrite(col)) {
+                if (!FeatureHelper.isInsideWriteBounds(level, col)
+                        || !FeatureHelper.isInsideWriteBounds(level, col.above())
+                        || !FeatureHelper.isInsideWriteBounds(level, col.below(maxDepth + 1))) {
                     return false;
                 }
                 // Fluid interior must have open air above waterY and solid rock beneath rim/basin
@@ -114,6 +116,9 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
             for (int dz = -apronBound; dz <= apronBound; dz++) {
                 int wx = surface.getX() + dx;
                 int wz = surface.getZ() + dz;
+                if (!FeatureHelper.isInsideWriteBounds(level, new BlockPos(wx, waterY, wz))) {
+                    continue;
+                }
                 double nd = warpedNormDist(dx, dz, radX, radZ, cosR, sinR, p1, p2);
                 double n = FeatureHelper.smoothNoise2D(wx * 0.22, wz * 0.22, seed);
 
@@ -142,7 +147,7 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                     FeatureHelper.setBlockSafe(level, floorPos, floorBlock.defaultBlockState());
                     // Seal solid foundation underneath to stop cave leaks
                     BlockPos subPos = floorPos.below();
-                    if (FeatureHelper.isOpenSpace(subPos, level)) {
+                    if (FeatureHelper.isInsideWriteBounds(level, subPos) && FeatureHelper.isOpenSpace(subPos, level)) {
                         FeatureHelper.setBlockSafe(level, subPos, reibedite.defaultBlockState());
                     }
                 } else {
@@ -201,7 +206,9 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private static boolean hasSolidBase(WorldGenLevel level, BlockPos pos) {
-        return level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP);
+        BlockPos below = pos.below();
+        return FeatureHelper.isInsideWriteBounds(level, below)
+                && level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
     }
 
     private static double warpedNormDist(

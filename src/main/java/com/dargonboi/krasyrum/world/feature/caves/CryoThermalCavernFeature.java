@@ -2,6 +2,7 @@ package com.dargonboi.krasyrum.world.feature.caves;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.ModBlocks;
+import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +35,7 @@ public class CryoThermalCavernFeature extends Feature<NoneFeatureConfiguration> 
     }
 
     private static boolean isInCryoCavern(WorldGenLevel level, BlockPos pos) {
-        return level.ensureCanWrite(pos) && level.getBiome(pos).is(CRYO_THERMAL_CAVERNS);
+        return FeatureHelper.isSafeBiomeRead(level, pos) && level.getBiome(pos).is(CRYO_THERMAL_CAVERNS);
     }
 
     /**

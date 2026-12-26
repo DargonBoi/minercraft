@@ -3,9 +3,18 @@
   "criteria": {
     "cryo_thermal_caverns": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:cryo_thermal_caverns"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:cryo_thermal_caverns",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

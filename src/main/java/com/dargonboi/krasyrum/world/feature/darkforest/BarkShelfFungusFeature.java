@@ -34,7 +34,8 @@ public class BarkShelfFungusFeature extends Feature<NoneFeatureConfiguration> {
         Block shelf = Krasyrum.BLOCKMAP.get("bark_shelf_fungus").get();
 
         // Richer shelf colonization inside Sporewood Thicket vs Dark Forest
-        boolean inThicket = level.getBiome(origin).unwrapKey()
+        boolean inThicket = com.dargonboi.krasyrum.util.world.feature.FeatureHelper.isSafeBiomeRead(level, origin)
+                && level.getBiome(origin).unwrapKey()
                 .map(k -> "sporewood_thicket".equals(k.identifier().getPath()))
                 .orElse(false);
 

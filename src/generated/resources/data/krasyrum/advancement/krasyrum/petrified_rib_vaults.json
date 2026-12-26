@@ -3,9 +3,18 @@
   "criteria": {
     "petrified_rib_vaults": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:petrified_rib_vaults"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:petrified_rib_vaults",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

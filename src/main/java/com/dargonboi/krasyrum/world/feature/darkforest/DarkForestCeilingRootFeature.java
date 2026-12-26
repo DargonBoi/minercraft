@@ -103,7 +103,8 @@ public class DarkForestCeilingRootFeature extends Feature<NoneFeatureConfigurati
             tip = pos;
         }
 
-        boolean inThicket = level.getBiome(origin).unwrapKey()
+        boolean inThicket = FeatureHelper.isSafeBiomeRead(level, origin)
+                && level.getBiome(origin).unwrapKey()
                 .map(k -> "sporewood_thicket".equals(k.identifier().getPath()))
                 .orElse(false);
 

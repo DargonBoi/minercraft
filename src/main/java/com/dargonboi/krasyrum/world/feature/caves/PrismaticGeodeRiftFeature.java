@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum.world.feature.caves;
 
 import com.dargonboi.krasyrum.Krasyrum;
+import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,7 +35,7 @@ public class PrismaticGeodeRiftFeature extends Feature<NoneFeatureConfiguration>
     }
 
     private static boolean isInGeodeRift(WorldGenLevel level, BlockPos pos) {
-        return level.ensureCanWrite(pos) && level.getBiome(pos).is(PRISMATIC_GEODE_RIFTS);
+        return FeatureHelper.isSafeBiomeRead(level, pos) && level.getBiome(pos).is(PRISMATIC_GEODE_RIFTS);
     }
 
     private static void sproutSideClusters(

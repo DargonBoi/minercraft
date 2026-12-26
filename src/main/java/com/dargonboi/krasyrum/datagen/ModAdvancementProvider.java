@@ -127,10 +127,24 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
         for (String b : biomeIds) {
             JsonObject crit = new JsonObject();
             crit.addProperty("trigger", "minecraft:location");
+
+            JsonObject location = new JsonObject();
+            location.addProperty("biomes", Krasyrum.MODID + ":" + b);
+            location.addProperty("dimension", ModDimensions.KRASYRUM_KEY.identifier().toString());
+
+            JsonObject predicate = new JsonObject();
+            predicate.add("location", location);
+
+            JsonObject entityCheck = new JsonObject();
+            entityCheck.addProperty("condition", "minecraft:entity_properties");
+            entityCheck.addProperty("entity", "this");
+            entityCheck.add("predicate", predicate);
+
+            JsonArray playerArr = new JsonArray();
+            playerArr.add(entityCheck);
+
             JsonObject cond = new JsonObject();
-            JsonObject loc = new JsonObject();
-            loc.addProperty("biomes", Krasyrum.MODID + ":" + b);
-            cond.add("player", loc);
+            cond.add("player", playerArr);
             crit.add("conditions", cond);
             criteria.add(b, crit);
 

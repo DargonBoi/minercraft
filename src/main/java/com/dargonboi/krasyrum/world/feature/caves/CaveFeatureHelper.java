@@ -2,6 +2,7 @@ package com.dargonboi.krasyrum.world.feature.caves;
 
 import com.dargonboi.krasyrum.block.CaveSpikeBlock;
 import com.dargonboi.krasyrum.block.FluidLoggedSupport;
+import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -27,7 +28,7 @@ public final class CaveFeatureHelper {
 
     public static @Nullable BlockPos findCaveFloor(WorldGenLevel level, int x, int startY, int z, int maxSteps) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, startY, z);
-        if (!level.ensureCanWrite(p) || !level.getBlockState(p).isAir()) {
+        if (!FeatureHelper.isInsideWriteBounds(level, p) || !level.getBlockState(p).isAir()) {
             return null;
         }
         for (int dy = 1; dy <= maxSteps; dy++) {
@@ -36,7 +37,7 @@ public final class CaveFeatureHelper {
                 return null;
             }
             p.set(x, y, z);
-            if (!level.ensureCanWrite(p)) {
+            if (!FeatureHelper.isInsideWriteBounds(level, p)) {
                 return null;
             }
             BlockState st = level.getBlockState(p);
@@ -49,7 +50,7 @@ public final class CaveFeatureHelper {
 
     public static @Nullable BlockPos findCaveCeiling(WorldGenLevel level, int x, int startY, int z, int maxSteps) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, startY, z);
-        if (!level.ensureCanWrite(p) || !level.getBlockState(p).isAir()) {
+        if (!FeatureHelper.isInsideWriteBounds(level, p) || !level.getBlockState(p).isAir()) {
             return null;
         }
         for (int dy = 1; dy <= maxSteps; dy++) {
@@ -58,7 +59,7 @@ public final class CaveFeatureHelper {
                 return null;
             }
             p.set(x, y, z);
-            if (!level.ensureCanWrite(p)) {
+            if (!FeatureHelper.isInsideWriteBounds(level, p)) {
                 return null;
             }
             BlockState st = level.getBlockState(p);
@@ -70,13 +71,13 @@ public final class CaveFeatureHelper {
     }
 
     public static void setSafe(WorldGenLevel level, BlockPos pos, BlockState state) {
-        if (pos.getY() >= CAVE_MIN_Y - 12 && pos.getY() <= CAVE_MAX_Y + 8 && level.ensureCanWrite(pos)) {
+        if (pos.getY() >= CAVE_MIN_Y - 12 && pos.getY() <= CAVE_MAX_Y + 8 && FeatureHelper.isInsideWriteBounds(level, pos)) {
             level.setBlock(pos, state, 2);
         }
     }
 
     public static boolean isContainedForFluid(WorldGenLevel level, BlockPos pos) {
-        if (!level.ensureCanWrite(pos) || !level.ensureCanWrite(pos.below())) {
+        if (!FeatureHelper.isInsideWriteBounds(level, pos) || !FeatureHelper.isInsideWriteBounds(level, pos.below())) {
             return false;
         }
         BlockState below = level.getBlockState(pos.below());
@@ -85,7 +86,7 @@ public final class CaveFeatureHelper {
         }
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BlockPos side = pos.relative(d);
-            if (!level.ensureCanWrite(side)) {
+            if (!FeatureHelper.isInsideWriteBounds(level, side)) {
                 return false;
             }
         }

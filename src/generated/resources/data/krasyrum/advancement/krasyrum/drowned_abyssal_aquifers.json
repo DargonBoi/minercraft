@@ -3,9 +3,18 @@
   "criteria": {
     "drowned_abyssal_aquifers": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:drowned_abyssal_aquifers"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:drowned_abyssal_aquifers",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

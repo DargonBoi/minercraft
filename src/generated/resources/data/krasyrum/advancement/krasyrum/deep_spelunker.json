@@ -3,65 +3,137 @@
   "criteria": {
     "abyssal_mycelium_grottoes": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:abyssal_mycelium_grottoes"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:abyssal_mycelium_grottoes",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "alabaster_crystal_vaults": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:alabaster_crystal_vaults"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:alabaster_crystal_vaults",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "cryo_thermal_caverns": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:cryo_thermal_caverns"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:cryo_thermal_caverns",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "drowned_abyssal_aquifers": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:drowned_abyssal_aquifers"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:drowned_abyssal_aquifers",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "magma_vein_caldera": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:magma_vein_caldera"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:magma_vein_caldera",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "petrified_rib_vaults": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:petrified_rib_vaults"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:petrified_rib_vaults",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "prismatic_geode_rifts": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:prismatic_geode_rifts"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:prismatic_geode_rifts",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "root_bound_hollows": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:root_bound_hollows"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:root_bound_hollows",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

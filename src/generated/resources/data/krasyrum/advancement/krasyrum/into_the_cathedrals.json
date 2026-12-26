@@ -3,33 +3,69 @@
   "criteria": {
     "abyssal_mycelium_grottoes": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:abyssal_mycelium_grottoes"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:abyssal_mycelium_grottoes",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "alabaster_crystal_vaults": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:alabaster_crystal_vaults"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:alabaster_crystal_vaults",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "magma_vein_caldera": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:magma_vein_caldera"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:magma_vein_caldera",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "root_bound_hollows": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:root_bound_hollows"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:root_bound_hollows",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

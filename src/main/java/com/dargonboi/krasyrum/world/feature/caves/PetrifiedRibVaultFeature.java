@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum.world.feature.caves;
 
 import com.dargonboi.krasyrum.Krasyrum;
+import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +38,7 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
     }
 
     private static boolean isInRibVault(WorldGenLevel level, BlockPos pos) {
-        return level.ensureCanWrite(pos) && level.getBiome(pos).is(PETRIFIED_RIB_VAULTS);
+        return FeatureHelper.isSafeBiomeRead(level, pos) && level.getBiome(pos).is(PETRIFIED_RIB_VAULTS);
     }
 
     /**
@@ -52,7 +53,9 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
             int y = refY + dy;
             if (y < CaveFeatureHelper.CAVE_MIN_Y - 4 || y > -24) continue;
             BlockPos candidate = new BlockPos(x, y, z);
-            if (!level.ensureCanWrite(candidate) || !level.ensureCanWrite(candidate.above())) continue;
+            if (!FeatureHelper.isInsideWriteBounds(level, candidate)
+                    || !FeatureHelper.isInsideWriteBounds(level, candidate.above())
+                    || !FeatureHelper.isInsideWriteBounds(level, candidate.below())) continue;
             BlockState st = level.getBlockState(candidate);
             if (st.is(calcifiedLog) || st.is(Blocks.BEDROCK)) continue;
             if (!CaveFeatureHelper.isSolidNonFluidRock(level, candidate)) continue;
@@ -62,10 +65,11 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
             int supportedNeighbors = 0;
             for (Direction d : Direction.Plane.HORIZONTAL) {
                 BlockPos side = candidate.relative(d);
-                if (!level.ensureCanWrite(side)) return null;
+                if (!FeatureHelper.isInsideWriteBounds(level, side)) return null;
                 boolean ok = false;
                 for (int sy = 1; sy >= -2; sy--) {
-                    if (CaveFeatureHelper.isSolidNonFluidRock(level, side.offset(0, sy, 0))) {
+                    BlockPos sp = side.offset(0, sy, 0);
+                    if (FeatureHelper.isInsideWriteBounds(level, sp) && CaveFeatureHelper.isSolidNonFluidRock(level, sp)) {
                         ok = true;
                         break;
                     }
@@ -141,7 +145,7 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
             WorldGenLevel level, BlockPos p, BlockState state,
             Block calcified, Block alabaster, boolean allowReplaceRock
     ) {
-        if (!level.ensureCanWrite(p)) return;
+        if (!FeatureHelper.isInsideWriteBounds(level, p)) return;
         BlockState cur = level.getBlockState(p);
         if (cur.is(Blocks.BEDROCK) || !cur.getFluidState().isEmpty()) return;
         if (allowReplaceRock || cur.isAir() || cur.is(calcified) || cur.is(alabaster)) {
@@ -224,7 +228,7 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
         for (BlockPos anchor : new BlockPos[]{startFloor, endFloor}) {
             for (int down = 0; down <= rootDepth; down++) {
                 BlockPos root = anchor.below(down);
-                if (!level.ensureCanWrite(root)) break;
+                if (!FeatureHelper.isInsideWriteBounds(level, root)) break;
                 BlockState cur = level.getBlockState(root);
                 if (cur.is(Blocks.BEDROCK) || !cur.getFluidState().isEmpty()) break;
                 stampRibSegment(level, root, Direction.Axis.Y, down <= 1 ? 3 : 2, down >= 1, calcified, alabaster);
@@ -265,7 +269,7 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
             Direction.Axis axis = dominantAxis(tx, ty, tz);
 
             BlockPos cur = new BlockPos((int) Math.round(x), (int) Math.round(y), (int) Math.round(z));
-            if (!level.ensureCanWrite(cur)) {
+            if (!FeatureHelper.isInsideWriteBounds(level, cur)) {
                 prev = null;
                 continue;
             }
@@ -308,7 +312,7 @@ public class PetrifiedRibVaultFeature extends Feature<NoneFeatureConfiguration> 
 
         // Sparse ceiling stalactites (dramatically reduced clutter)
         if (ceiling != null && isInRibVault(level, ceiling) && random.nextFloat() < 0.25F
-                && level.ensureCanWrite(ceiling.above())
+                && FeatureHelper.isInsideWriteBounds(level, ceiling.above())
                 && level.getBlockState(ceiling).isFaceSturdy(level, ceiling, Direction.DOWN)
                 && level.getBlockState(ceiling.above()).isFaceSturdy(level, ceiling.above(), Direction.DOWN)) {
             CaveFeatureHelper.placeTaperedStalactite(level, ceiling, 5 + random.nextInt(9), 2.1,

@@ -3,9 +3,18 @@
   "criteria": {
     "prismatic_geode_rifts": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:prismatic_geode_rifts"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:prismatic_geode_rifts",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }

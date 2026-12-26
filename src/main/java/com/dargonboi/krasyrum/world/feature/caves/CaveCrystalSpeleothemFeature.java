@@ -2,6 +2,7 @@ package com.dargonboi.krasyrum.world.feature.caves;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.DripRootVineBlock;
+import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,7 +38,7 @@ public class CaveCrystalSpeleothemFeature extends Feature<NoneFeatureConfigurati
     }
 
     private static boolean isInCrystalVault(WorldGenLevel level, BlockPos pos) {
-        return level.ensureCanWrite(pos) && level.getBiome(pos).is(ALABASTER_CRYSTAL_VAULTS);
+        return FeatureHelper.isSafeBiomeRead(level, pos) && level.getBiome(pos).is(ALABASTER_CRYSTAL_VAULTS);
     }
 
     private static BlockState choosePaleStone(int step, RandomSource random, Block alabaster, Block travertine, Block marble) {

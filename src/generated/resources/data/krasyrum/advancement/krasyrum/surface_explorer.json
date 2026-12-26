@@ -3,57 +3,120 @@
   "criteria": {
     "alabaster_karst": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:alabaster_karst"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:alabaster_karst",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "krasyrum": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:krasyrum"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:krasyrum",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "krasyrum_dark_forest": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:krasyrum_dark_forest"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:krasyrum_dark_forest",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "krasyrum_hot_spot": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:krasyrum_hot_spot"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:krasyrum_hot_spot",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "sporewood_thicket": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:sporewood_thicket"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:sporewood_thicket",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "sunken_sporefen": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:sunken_sporefen"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:sunken_sporefen",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     },
     "verdant_karst_spires": {
       "conditions": {
-        "player": {
-          "biomes": "krasyrum:verdant_karst_spires"
-        }
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "krasyrum:verdant_karst_spires",
+                "dimension": "krasyrum:krasyrum"
+              }
+            }
+          }
+        ]
       },
       "trigger": "minecraft:location"
     }
