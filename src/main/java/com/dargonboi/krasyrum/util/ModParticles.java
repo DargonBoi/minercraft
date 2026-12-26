@@ -39,6 +39,12 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_MIST =
             PARTICLE_TYPES.register("acid_mist", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_BUBBLE =
+            PARTICLE_TYPES.register("acid_bubble", () -> new SimpleParticleType(false));
+
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_DROPLET =
+            PARTICLE_TYPES.register("acid_droplet", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

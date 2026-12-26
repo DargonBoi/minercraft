@@ -2,7 +2,6 @@ package com.dargonboi.krasyrum.fluid;
 
 import com.dargonboi.krasyrum.util.ModParticles;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -11,8 +10,8 @@ import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
 /**
- * Custom flowing/source fluid for Sulfuric Acid with restrained surface popping
- * bubbles and soft translucent chartreuse-lime caustic mist wisps.
+ * Custom flowing/source fluid for Sulfuric Acid with layered caustic mist,
+ * frequent popping lime-yellow bubbles, occasional sputter droplets, and ambient sizzle.
  */
 public final class SulfuricAcidFluid {
 
@@ -24,30 +23,44 @@ public final class SulfuricAcidFluid {
             return;
         }
         double x = pos.getX() + random.nextDouble();
-        double y = pos.getY() + fluidState.getHeight(level, pos);
+        double surfaceH = fluidState.isSource()
+                ? (0.85 + random.nextDouble() * 0.10)
+                : fluidState.getHeight(level, pos);
+        double y = pos.getY() + surfaceH;
         double z = pos.getZ() + random.nextDouble();
 
-        // Restrained popping acid bubbles
-        if (random.nextInt(16) == 0) {
-            level.addParticle(ParticleTypes.BUBBLE_POP, x, y + 0.02, z, 0.0, 0.04 + random.nextDouble() * 0.03, 0.0);
-        }
-
-        // Gentle translucent caustic mist wisps (peak alpha 0.16..0.26, scale 0.18..0.32)
-        if (random.nextInt(26) == 0) {
+        // Layer 1: Visible translucent caustic mist drifting upward 1.5..2.5 blocks
+        if (random.nextInt(7) == 0) {
             level.addParticle(ModParticles.ACID_MIST.get(),
-                    x, y + 0.05, z,
-                    (random.nextDouble() - 0.5) * 0.010,
-                    0.014 + random.nextDouble() * 0.010,
-                    (random.nextDouble() - 0.5) * 0.010);
+                    x, y + 0.04, z,
+                    (random.nextDouble() - 0.5) * 0.012,
+                    0.018 + random.nextDouble() * 0.012,
+                    (random.nextDouble() - 0.5) * 0.012);
         }
 
-        if (random.nextInt(90) == 0) {
+        // Layer 2: Frequent small bright lime-yellow popping acid bubbles at the surface
+        if (random.nextInt(4) == 0) {
+            level.addParticle(ModParticles.ACID_BUBBLE.get(),
+                    x, y + 0.01, z,
+                    0.0, 0.012 + random.nextDouble() * 0.010, 0.0);
+        }
+
+        // Layer 3: Occasional caustic sputter droplets + subtle ambient sizzling/bubbling audio
+        if (random.nextInt(28) == 0) {
+            level.addParticle(ModParticles.ACID_DROPLET.get(),
+                    x, y + 0.03, z,
+                    (random.nextDouble() - 0.5) * 0.04,
+                    0.07 + random.nextDouble() * 0.05,
+                    (random.nextDouble() - 0.5) * 0.04);
+        }
+
+        if (random.nextInt(45) == 0) {
             level.playLocalSound(
                     x, y, z,
-                    SoundEvents.LAVA_POP,
+                    random.nextBoolean() ? SoundEvents.LAVA_POP : SoundEvents.BUBBLE_COLUMN_UPWARDS_AMBIENT,
                     SoundSource.AMBIENT,
-                    0.12F + random.nextFloat() * 0.08F,
-                    1.65F + random.nextFloat() * 0.30F,
+                    0.15F + random.nextFloat() * 0.10F,
+                    1.20F + random.nextFloat() * 0.30F,
                     false
             );
         }

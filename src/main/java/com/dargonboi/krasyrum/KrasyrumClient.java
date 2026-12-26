@@ -196,7 +196,11 @@ public class KrasyrumClient {
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.POND_MIST));
         event.registerSpriteSet(ModParticles.ACID_MIST.get(),
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.ACID_MIST));
-        LOGGER.info("[KrasyrumClient] Registered 9 custom particle providers.");
+        event.registerSpriteSet(ModParticles.ACID_BUBBLE.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.ACID_BUBBLE));
+        event.registerSpriteSet(ModParticles.ACID_DROPLET.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.ACID_DROPLET));
+        LOGGER.info("[KrasyrumClient] Registered 11 custom particle providers.");
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {

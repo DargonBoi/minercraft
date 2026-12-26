@@ -201,15 +201,37 @@ public class SteamMistParticle extends SingleQuadParticle {
                 false
         );
 
-        // Soft chartreuse-lime caustic mist (peak alpha 0.16..0.26, moderate size ~0.18..0.32)
+        // Layer 1: Visible translucent chartreuse-yellow caustic mist drifting 1.5..2.5 blocks upward
         public static final Preset ACID_MIST = new Preset(
-                38, 22,
-                0.16F, 0.26F,
-                0.18F, 1.30F,
-                -0.0004F, false,
-                0.010, 0.014,
-                0.76F, 0.88F, 0.30F,
+                56, 30,
+                0.20F, 0.28F,
+                0.20F, 1.45F,
+                -0.0005F, false,
+                0.012, 0.022,
+                0.78F, 0.92F, 0.28F,
                 false
+        );
+
+        // Layer 2: Crisp bright lime-yellow popping bubbles right at the acid surface
+        public static final Preset ACID_BUBBLE = new Preset(
+                10, 8,
+                0.74F, 0.94F,
+                0.10F, 1.45F,
+                0.0002F, false,
+                0.004, 0.010,
+                0.82F, 0.96F, 0.32F,
+                true
+        );
+
+        // Layer 3: Tiny upward-hopping caustic sputter droplets
+        public static final Preset ACID_DROPLET = new Preset(
+                12, 8,
+                0.82F, 0.96F,
+                0.075F, 0.90F,
+                0.014F, true,
+                0.032, 0.095,
+                0.88F, 0.96F, 0.38F,
+                true
         );
     }
 
