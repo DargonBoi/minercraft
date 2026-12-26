@@ -153,6 +153,36 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(karstLeaves, createLeavesDrops(karstLeaves, ModBlocks.KARST_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
         silkOnly(Krasyrum.BLOCKMAP.get("thermal_ice_spike").get());
+        silkOnly(Krasyrum.BLOCKMAP.get("packed_thermal_ice").get());
+        silkOnly(Krasyrum.BLOCKMAP.get("pressurized_thermal_ice").get());
+        silkOnly(Krasyrum.BLOCKMAP.get("small_thermal_ice_crystal").get());
+
+        Block thermalIceCrystal = Krasyrum.BLOCKMAP.get("thermal_ice_crystal").get();
+        track(thermalIceCrystal);
+        add(thermalIceCrystal, createSingleItemTableWithSilkTouch(
+                thermalIceCrystal,
+                Krasyrum.BLOCKMAP.get("thermal_ice").get()
+        ));
+
+        // Drowned Abyssal Aquifers signature blocks
+        self(Krasyrum.BLOCKMAP.get("mineral_tufa").get());
+        self(Krasyrum.BLOCKMAP.get("bioluminescent_fan").get());
+        self(ModBlocks.ABYSSAL_GLOW_VINE.get());
+        track(ModBlocks.ABYSSAL_GLOW_VINE_PLANT.get());
+        dropOther(ModBlocks.ABYSSAL_GLOW_VINE_PLANT.get(), ModBlocks.ABYSSAL_GLOW_VINE.get());
+        self(ModBlocks.ABYSSAL_KELP.get());
+        track(ModBlocks.ABYSSAL_KELP_PLANT.get());
+        dropOther(ModBlocks.ABYSSAL_KELP_PLANT.get(), ModBlocks.ABYSSAL_KELP.get());
+
+        // Root-Bound Hollows signature blocks
+        self(Krasyrum.BLOCKMAP.get("amber_sap_root").get());
+        self(Krasyrum.BLOCKMAP.get("mycelial_root_soil").get());
+        self(Krasyrum.BLOCKMAP.get("hollow_root_bush").get());
+        self(Krasyrum.BLOCKMAP.get("amber_polypore_cap").get());
+        self(Krasyrum.BLOCKMAP.get("amber_polypore_gills").get());
+        self(ModBlocks.AMBER_SAP_TENDRIL.get());
+        track(ModBlocks.AMBER_SAP_TENDRIL_PLANT.get());
+        dropOther(ModBlocks.AMBER_SAP_TENDRIL_PLANT.get(), ModBlocks.AMBER_SAP_TENDRIL.get());
 
         // 7. Checkpoint A2 Storage Blocks & Deep Ores (Fortune + Silk Touch)
         self(Krasyrum.BLOCKMAP.get("acid_sinter").get());

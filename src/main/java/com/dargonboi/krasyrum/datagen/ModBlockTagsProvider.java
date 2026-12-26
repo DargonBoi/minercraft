@@ -21,6 +21,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     public static final TagKey<Block> DARKWOOD_LOGS = blockTag("darkwood_logs");
     public static final TagKey<Block> CALCIFIED_LOGS = blockTag("calcified_logs");
     public static final TagKey<Block> FUNGAL_STEMS = blockTag("fungal_stems");
+    public static final TagKey<Block> THERMAL_ICE = blockTag("thermal_ice");
+    public static final TagKey<Block> ROOT_BLOCKS = blockTag("root_blocks");
     public static final TagKey<Block> NEOFORGE_NEEDS_NETHERITE_TOOL =
             TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("neoforge", "needs_netherite_tool"));
 
@@ -165,9 +167,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("selenite_block"),
                 block("selenite_cluster"),
                 block("waterfall_mist_travertine"),
+                block("mineral_tufa"),
                 block("spore_crusted_slate"),
                 block("frost_crusted_slate"),
                 block("thermal_ice"),
+                block("packed_thermal_ice"),
+                block("pressurized_thermal_ice"),
+                block("thermal_ice_crystal"),
+                block("small_thermal_ice_crystal"),
                 block("amber_veined_slate"),
                 block("mirror_slate"),
                 block("prismatic_crystal_block"),
@@ -208,6 +215,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("krasyrum_sand"),
                 block("thermal_silt"),
                 block("mycelial_peat"),
+                block("mycelial_root_soil"),
                 block("crimson_forest_loam"),
                 ModBuildingBlocks.PACKED_MYCELIAL_PEAT.get()
         );
@@ -227,6 +235,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("luminous_spore_pod"),
                 block("mycelial_curtain"),
                 block("mycelial_curtain_plant"),
+                block("abyssal_glow_vine"),
+                block("abyssal_glow_vine_plant"),
+                block("abyssal_kelp"),
+                block("abyssal_kelp_plant"),
+                block("bioluminescent_fan"),
+                block("hollow_root_bush"),
+                block("amber_sap_tendril"),
+                block("amber_sap_tendril_plant"),
                 block("crimson_lantern_vine"),
                 block("crimson_lantern_vine_plant"),
                 block("bark_shelf_fungus"),
@@ -334,5 +350,33 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("mirror_slate_therium_ore")
         );
         tag(cOres).addTags(cOresTitanium, cOresRuby, cOresRedNan, cOresBlueNan, cOresTungsten, cOresVeranium, cOresTherium);
+
+        // #krasyrum:thermal_ice (High-pressure Hot Ice tiers accepted by Stage 1 Thermal Shock & spikes)
+        tag(THERMAL_ICE).add(
+                block("thermal_ice"),
+                block("packed_thermal_ice"),
+                block("pressurized_thermal_ice")
+        );
+
+        // Climbable hanging glow vines
+        tag(BlockTags.CLIMBABLE).add(
+                ModBlocks.ABYSSAL_GLOW_VINE.get(),
+                ModBlocks.ABYSSAL_GLOW_VINE_PLANT.get(),
+                ModBlocks.AMBER_SAP_TENDRIL.get(),
+                ModBlocks.AMBER_SAP_TENDRIL_PLANT.get()
+        );
+
+        // #krasyrum:root_blocks (Living root blocks accepting hollow_root_bush & bark_shelf_fungus)
+        tag(ROOT_BLOCKS).add(
+                block("darkwood_log"),
+                block("darkwood_wood"),
+                block("amber_sap_root")
+        );
+
+        tag(BlockTags.MINEABLE_WITH_AXE).add(
+                block("amber_sap_root"),
+                block("amber_polypore_cap"),
+                block("amber_polypore_gills")
+        );
     }
 }

@@ -4,6 +4,7 @@ import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.charm.CharmHelper;
 import com.dargonboi.krasyrum.command.KrasyrumCommands;
+import com.dargonboi.krasyrum.datagen.ModBlockTagsProvider;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.item.ModEffects;
 import com.dargonboi.krasyrum.item.ModPotions;
@@ -76,6 +77,8 @@ public class CommonModEvents {
     private static final int SUPERHEAT_THRESHOLD_TICKS = 40;
     private static final int SUPERHEATED_DURATION_TICKS = 200;
     private static final int AUTO_QUENCH_TICKS = 50;
+    private static final int AUTO_QUENCH_TICKS_PACKED = 38;       // ~25% faster on packed_thermal_ice
+    private static final int AUTO_QUENCH_TICKS_PRESSURIZED = 30;  // ~40% faster on pressurized_thermal_ice
     private static final int ACID_WASH_THRESHOLD_TICKS = 60;
 
     private static final Map<String, String> RAW_TO_CRUSHED = Map.of(
@@ -269,6 +272,23 @@ public class CommonModEvents {
                 || state.getFluidState().is(FluidTags.LAVA);
     }
 
+    private static boolean isThermalIce(BlockState state) {
+        return state.is(ModBlockTagsProvider.THERMAL_ICE);
+    }
+
+    private static int autoQuenchThresholdFor(BlockState here, BlockState below) {
+        BlockState iceState = isThermalIce(below) ? below : (isThermalIce(here) ? here : null);
+        if (iceState != null) {
+            if (iceState.is(Krasyrum.BLOCKMAP.get("pressurized_thermal_ice").get())) {
+                return AUTO_QUENCH_TICKS_PRESSURIZED;
+            }
+            if (iceState.is(Krasyrum.BLOCKMAP.get("packed_thermal_ice").get())) {
+                return AUTO_QUENCH_TICKS_PACKED;
+            }
+        }
+        return AUTO_QUENCH_TICKS;
+    }
+
     private static boolean isVanillaIce(BlockState state) {
         return state.is(Blocks.ICE) || state.is(Blocks.PACKED_ICE) || state.is(Blocks.BLUE_ICE);
     }
@@ -308,13 +328,13 @@ public class CommonModEvents {
         BlockState below = level.getBlockState(belowPos);
         if (!below.canOcclude() && !isVanillaIce(below) && !isHeatSourceBlock(below)) {
             BlockState further = level.getBlockState(belowPos.below());
-            if (isVanillaIce(further) || isHeatSourceBlock(further) || further.is(Krasyrum.BLOCKMAP.get("thermal_ice").get())) {
+            if (isVanillaIce(further) || isHeatSourceBlock(further) || isThermalIce(further)) {
                 belowPos = belowPos.below();
                 below = further;
             }
         }
 
-        boolean onThermalIce = below.is(Krasyrum.BLOCKMAP.get("thermal_ice").get()) || here.is(Krasyrum.BLOCKMAP.get("thermal_ice").get());
+        boolean onThermalIce = isThermalIce(below) || isThermalIce(here);
         boolean onVanillaIce = isVanillaIce(below) || isVanillaIce(here);
         boolean inVanillaWater = here.getFluidState().is(FluidTags.WATER)
                 && !itemEntity.isInFluidType(ModFluidTypes.BOILING_WATER_FLUID_TYPE.get());
@@ -352,12 +372,13 @@ public class CommonModEvents {
             itemEntity.setData(ModAttachments.SUPERHEATED_REMAINING.get(), superRemain);
         }
 
-        // Auto-quench if sitting on ice/thermal_ice right next to lava/magma
+        // Auto-quench if sitting on #krasyrum:thermal_ice / vanilla ice right next to lava/magma
         boolean autoQuenchReady = false;
         if ((onThermalIce || onVanillaIce) && isAdjacentToHeat(level, belowPos)) {
+            int threshold = onThermalIce ? autoQuenchThresholdFor(here, below) : AUTO_QUENCH_TICKS;
             quenchTicks++;
             itemEntity.setData(ModAttachments.QUENCH_TICKS.get(), quenchTicks);
-            if (quenchTicks >= AUTO_QUENCH_TICKS) {
+            if (quenchTicks >= threshold) {
                 autoQuenchReady = true;
             }
         } else {
@@ -380,8 +401,8 @@ public class CommonModEvents {
             itemEntity.setData(ModAttachments.QUENCH_TICKS.get(), 0);
             level.sendParticles(ModParticles.STEAM_MIST.get(),
                     itemEntity.getX(), itemEntity.getY() + 0.25, itemEntity.getZ(),
-                    8, 0.20, 0.18, 0.20, 0.03);
-            level.sendParticles(ParticleTypes.SNOWFLAKE,
+                    10, 0.22, 0.20, 0.22, 0.03);
+            level.sendParticles(ParticleTypes.SPLASH,
                     itemEntity.getX(), itemEntity.getY() + 0.22, itemEntity.getZ(),
                     6, 0.18, 0.15, 0.18, 0.04);
             level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.6F, 1.35F);

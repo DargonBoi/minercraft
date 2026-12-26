@@ -38,6 +38,9 @@
     "krasyrum:fungal_door",
     "krasyrum:fungal_trapdoor",
     "krasyrum:fungal_button",
-    "krasyrum:fungal_pressure_plate"
+    "krasyrum:fungal_pressure_plate",
+    "krasyrum:amber_sap_root",
+    "krasyrum:amber_polypore_cap",
+    "krasyrum:amber_polypore_gills"
   ]
 }

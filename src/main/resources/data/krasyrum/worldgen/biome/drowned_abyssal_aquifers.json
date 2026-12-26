@@ -1,35 +1,41 @@
 {
-  "temperature": -0.1,
-  "downfall": 0.9,
+  "temperature": -0.05,
+  "downfall": 0.92,
   "has_precipitation": false,
   "temperature_modifier": "none",
   "attributes": {
-    "minecraft:visual/sky_color": "#132a33",
-    "minecraft:visual/fog_color": "#132a33",
+    "minecraft:visual/sky_color": "#245a6b",
+    "minecraft:visual/fog_color": "#245a6b",
     "minecraft:visual/fog_start_distance": 18.0,
-    "minecraft:visual/fog_end_distance": 124.0,
-    "minecraft:visual/water_fog_color": "#0a2630",
+    "minecraft:visual/fog_end_distance": 136.0,
+    "minecraft:visual/water_fog_color": "#134d5c",
     "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "krasyrum:pond_mist"
+        },
+        "probability": 0.0036
+      },
       {
         "particle": {
           "type": "krasyrum:karst_mote"
         },
-        "probability": 0.003
+        "probability": 0.0055
       }
     ],
     "minecraft:audio/ambient_sounds": {
       "mood": {
         "sound": "minecraft:ambient.cave",
-        "tick_delay": 3400,
+        "tick_delay": 3200,
         "block_search_extent": 8,
         "offset": 2.0
       }
     }
   },
   "effects": {
-    "water_color": "#185060",
-    "foliage_color": "#346969",
-    "grass_color": "#346969"
+    "water_color": "#248a9c",
+    "foliage_color": "#3c8587",
+    "grass_color": "#3c8587"
   },
   "spawners": {
     "monster": [],

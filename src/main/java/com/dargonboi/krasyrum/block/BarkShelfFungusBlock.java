@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum.block;
 
 import com.dargonboi.krasyrum.Krasyrum;
+import com.dargonboi.krasyrum.datagen.ModBlockTagsProvider;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -69,7 +70,9 @@ public class BarkShelfFungusBlock extends HorizontalDirectionalBlock implements 
         Direction facing = state.getValue(FACING);
         BlockPos supportPos = pos.relative(facing.getOpposite());
         BlockState support = level.getBlockState(supportPos);
-        boolean isWoodOrStem = support.is(BlockTags.LOGS) || support.is(Krasyrum.BLOCKMAP.get("fungal_stem").get());
+        boolean isWoodOrStem = support.is(BlockTags.LOGS)
+                || support.is(ModBlockTagsProvider.ROOT_BLOCKS)
+                || support.is(Krasyrum.BLOCKMAP.get("fungal_stem").get());
         return isWoodOrStem && support.isFaceSturdy(level, supportPos, facing);
     }
 

@@ -201,8 +201,24 @@ public class ModRecipeProvider extends RecipeProvider {
             }
         }
 
-        // 3. Thermal Ice Masonry
+        // 3. Thermal Ice High-Pressure Tiers & Masonry
         Block thermalIce = blk("thermal_ice");
+        Block packedThermalIce = blk("packed_thermal_ice");
+        Block pressurizedThermalIce = blk("pressurized_thermal_ice");
+        shaped(RecipeCategory.BUILDING_BLOCKS, packedThermalIce, 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', thermalIce)
+                .unlockedBy("has_thermal_ice", has(thermalIce))
+                .save(this.output);
+        shaped(RecipeCategory.BUILDING_BLOCKS, pressurizedThermalIce, 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', packedThermalIce)
+                .unlockedBy("has_packed_thermal_ice", has(packedThermalIce))
+                .save(this.output);
         Block iceBricks = ModBuildingBlocks.THERMAL_ICE_BRICKS.get();
         twoByTwo(iceBricks, thermalIce, 4);
         stonecut(iceBricks, thermalIce, 1);

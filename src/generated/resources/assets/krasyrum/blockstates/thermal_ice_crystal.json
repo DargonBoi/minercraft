@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "krasyrum:block/thermal_ice_crystal",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "krasyrum:block/thermal_ice_crystal",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "krasyrum:block/thermal_ice_crystal",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "krasyrum:block/thermal_ice_crystal",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "krasyrum:block/thermal_ice_crystal"
+    },
+    "facing=west": {
+      "model": "krasyrum:block/thermal_ice_crystal",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

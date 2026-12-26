@@ -32,14 +32,46 @@ public class FumaroleBlock extends Block {
         if (!level.getBlockState(pos.above()).isAir()) {
             return;
         }
-        if (random.nextInt(3) == 0) {
+        if (random.nextInt(2) == 0) {
             double x = pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.28;
             double y = pos.getY() + 1.02;
             double z = pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.28;
             level.addParticle(ModParticles.FUMAROLE_STEAM.get(), x, y, z,
                     (random.nextDouble() - 0.5) * 0.008,
-                    0.03 + random.nextDouble() * 0.02,
+                    0.042 + random.nextDouble() * 0.024,
                     (random.nextDouble() - 0.5) * 0.008);
+
+            // Detect enclosed hollow chimney bore above fumarole and vent a secondary plume at the rim
+            int mouthY = -1;
+            int enclosedWalls = 0;
+            for (int dy = 1; dy <= 9; dy++) {
+                BlockPos bore = pos.above(dy);
+                if (!level.getBlockState(bore).isAir()) {
+                    break;
+                }
+                int solidSides = 0;
+                for (net.minecraft.core.Direction d : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                    if (level.getBlockState(bore.relative(d)).isSolid()) {
+                        solidSides++;
+                    }
+                }
+                if (solidSides >= 3) {
+                    enclosedWalls++;
+                    mouthY = dy + 1;
+                } else if (enclosedWalls >= 2) {
+                    mouthY = dy;
+                    break;
+                }
+            }
+            if (enclosedWalls >= 2 && mouthY > 2) {
+                level.addParticle(ModParticles.STEAM_MIST.get(),
+                        pos.getX() + 0.5 + (random.nextDouble() - 0.5) * 0.35,
+                        pos.getY() + mouthY + 0.1,
+                        pos.getZ() + 0.5 + (random.nextDouble() - 0.5) * 0.35,
+                        (random.nextDouble() - 0.5) * 0.012,
+                        0.038 + random.nextDouble() * 0.022,
+                        (random.nextDouble() - 0.5) * 0.012);
+            }
         }
         if (random.nextInt(90) == 0) {
             level.playLocalSound(

@@ -147,8 +147,20 @@
             "continentalness": -0.15,
             "erosion": -0.35,
             "weirdness": 0.72,
-            "depth": 0.72,
-            "offset": 0.06
+            "depth": [1.08, 1.32],
+            "offset": 0.04
+          }
+        },
+        {
+          "biome": "krasyrum:prismatic_geode_rifts",
+          "parameters": {
+            "temperature": -0.35,
+            "humidity": 0.10,
+            "continentalness": -0.15,
+            "erosion": -0.35,
+            "weirdness": 0.72,
+            "depth": [0.50, 0.96],
+            "offset": 0.05
           }
         },
         {

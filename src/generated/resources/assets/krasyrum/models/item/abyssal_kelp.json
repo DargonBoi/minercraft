@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "krasyrum:blocks/abyssal_kelp_tip"
+  }
+}

@@ -1,32 +1,26 @@
 {
-  "temperature": -0.35,
+  "temperature": 1.2,
   "downfall": 0.45,
   "has_precipitation": false,
   "temperature_modifier": "none",
   "attributes": {
-    "minecraft:visual/sky_color": "#7ba6b8",
-    "minecraft:visual/fog_color": "#7ba6b8",
-    "minecraft:visual/fog_start_distance": 20.0,
-    "minecraft:visual/fog_end_distance": 136.0,
+    "minecraft:visual/sky_color": "#6a9eb0",
+    "minecraft:visual/fog_color": "#6a9eb0",
+    "minecraft:visual/fog_start_distance": 14.0,
+    "minecraft:visual/fog_end_distance": 112.0,
     "minecraft:visual/water_fog_color": "#13444f",
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
           "type": "krasyrum:steam_mist"
         },
-        "probability": 0.0012
+        "probability": 0.0028
       },
       {
         "particle": {
           "type": "krasyrum:karst_mote"
         },
-        "probability": 0.005
-      },
-      {
-        "particle": {
-          "type": "minecraft:ash"
-        },
-        "probability": 0.002
+        "probability": 0.0045
       }
     ],
     "minecraft:audio/ambient_sounds": {

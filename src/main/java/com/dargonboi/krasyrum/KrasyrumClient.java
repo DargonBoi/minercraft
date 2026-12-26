@@ -23,6 +23,8 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
@@ -54,6 +56,10 @@ public class KrasyrumClient {
             Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum_hot_spot"));
     private static final ResourceKey<Biome> DARK_FOREST_BIOME = ResourceKey.create(
             Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum_dark_forest"));
+    private static final ResourceKey<Biome> AQUIFER_BIOME = ResourceKey.create(
+            Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "drowned_abyssal_aquifers"));
+    private static final ResourceKey<Biome> ROOT_HOLLOW_BIOME = ResourceKey.create(
+            Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "root_bound_hollows"));
 
     public static final KeyMapping.Category KRASYRUM_KEY_CATEGORY = KeyMapping.Category.register(
             Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum"));
@@ -233,11 +239,11 @@ public class KrasyrumClient {
                     double px = x + random.nextDouble();
                     double py = y + fluid.getHeight(level, cursor);
                     double pz = z + random.nextDouble();
-                    if (random.nextFloat() < 0.14F) {
+                    if (random.nextFloat() < 0.28F) {
                         level.addParticle(ModParticles.STEAM_MIST.get(),
                                 px, py + 0.06, pz,
                                 (random.nextDouble() - 0.5) * 0.012,
-                                0.020 + random.nextDouble() * 0.014,
+                                0.032 + random.nextDouble() * 0.018,
                                 (random.nextDouble() - 0.5) * 0.012);
                     }
                     if (random.nextFloat() < 0.14F) {
@@ -256,6 +262,24 @@ public class KrasyrumClient {
                                 (random.nextDouble() - 0.5) * 0.04,
                                 0.09 + random.nextDouble() * 0.04,
                                 (random.nextDouble() - 0.5) * 0.04);
+                    }
+                } else if (level.getBlockState(cursor).is(Blocks.WATER) && level.getBiome(cursor).is(AQUIFER_BIOME)) {
+                    double px = x + random.nextDouble();
+                    double py = y + fluid.getHeight(level, cursor);
+                    double pz = z + random.nextDouble();
+                    if (random.nextFloat() < 0.16F) {
+                        level.addParticle(ModParticles.POND_MIST.get(),
+                                px, py + 0.08, pz,
+                                (random.nextDouble() - 0.5) * 0.010,
+                                0.008 + random.nextDouble() * 0.006,
+                                (random.nextDouble() - 0.5) * 0.010);
+                    }
+                    if (random.nextFloat() < 0.07F) {
+                        level.addParticle(ModParticles.KARST_MOTE.get(),
+                                px, py + 0.18 + random.nextDouble() * 0.65, pz,
+                                (random.nextDouble() - 0.5) * 0.005,
+                                0.004 + random.nextDouble() * 0.004,
+                                (random.nextDouble() - 0.5) * 0.005);
                     }
                 } else if (level.getBlockState(cursor).is(Blocks.WATER) && level.getBiome(cursor).is(DARK_FOREST_BIOME)) {
                     double px = x + random.nextDouble();
@@ -280,6 +304,38 @@ public class KrasyrumClient {
             }
 
             BlockState state = level.getBlockState(cursor);
+            if (state.isAir() && level.getBlockState(cursor.above()).isSolid()
+                    && level.getBiome(cursor).is(AQUIFER_BIOME)) {
+                if (random.nextFloat() < 0.12F) {
+                    level.addParticle(ParticleTypes.DRIPPING_WATER,
+                            x + 0.2 + random.nextDouble() * 0.6,
+                            y + 0.96,
+                            z + 0.2 + random.nextDouble() * 0.6,
+                            0.0, 0.0, 0.0);
+                }
+                if (random.nextFloat() < 0.018F) {
+                    level.playLocalSound(
+                            x + 0.5, y + 0.8, z + 0.5,
+                            SoundEvents.POINTED_DRIPSTONE_DRIP_WATER,
+                            SoundSource.AMBIENT,
+                            0.09F + random.nextFloat() * 0.05F,
+                            0.78F + random.nextFloat() * 0.20F,
+                            false
+                    );
+                }
+            }
+            if (state.isAir() && level.getBiome(cursor).is(ROOT_HOLLOW_BIOME)) {
+                if (random.nextFloat() < 0.008F) {
+                    level.playLocalSound(
+                            x + 0.5, y + 0.5, z + 0.5,
+                            random.nextBoolean() ? SoundEvents.WOOD_HIT : SoundEvents.POINTED_DRIPSTONE_DRIP_WATER,
+                            SoundSource.AMBIENT,
+                            0.07F + random.nextFloat() * 0.04F,
+                            0.45F + random.nextFloat() * 0.18F,
+                            false
+                    );
+                }
+            }
             if (state.getBlock() instanceof EmberLilyPadBlock) {
                 double px = x + 0.5 + (random.nextDouble() - 0.5) * 0.7;
                 double pz = z + 0.5 + (random.nextDouble() - 0.5) * 0.7;

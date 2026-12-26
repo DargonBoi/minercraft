@@ -38,7 +38,30 @@ public class ModModelProvider extends ModelProvider {
             "tungsten_ore", "volcanic_slate_tungsten_ore", "frost_slate_tungsten_ore",
             "mirror_slate_veranium_ore", "alabaster_veranium_ore", "volcanic_slate_veranium_ore",
             "spore_slate_therium_ore", "volcanic_slate_therium_ore", "mirror_slate_therium_ore",
-            "krasyrum_portal_frame"
+            "krasyrum_portal_frame",
+            "packed_thermal_ice",
+            "pressurized_thermal_ice",
+            "mineral_tufa",
+            "amber_sap_root",
+            "mycelial_root_soil",
+            "amber_polypore_cap",
+            "amber_polypore_gills"
+    };
+
+    private static final String[] CRYSTAL_BLOCKS = {
+            "thermal_ice_crystal",
+            "small_thermal_ice_crystal",
+            "bioluminescent_fan"
+    };
+
+    private static final String[] AQUIFER_SEGMENT_BLOCKS = {
+            "abyssal_glow_vine",
+            "abyssal_glow_vine_plant",
+            "abyssal_kelp",
+            "abyssal_kelp_plant",
+            "amber_sap_tendril",
+            "amber_sap_tendril_plant",
+            "hollow_root_bush"
     };
 
     private static final String[] A2_ITEMS = {
@@ -57,13 +80,19 @@ public class ModModelProvider extends ModelProvider {
                         ModBuildingBlocks.ALL_NEW_BLOCKS.stream(),
                         Stream.of(ModBlocks.DARKWOOD_SAPLING, ModBlocks.KARST_SAPLING)
                 ),
-                Stream.of(A2_BLOCKS).map(Krasyrum.BLOCKMAP::get)
+                Stream.concat(
+                        Stream.concat(Stream.of(A2_BLOCKS), Stream.of(CRYSTAL_BLOCKS)),
+                        Stream.of(AQUIFER_SEGMENT_BLOCKS)
+                ).map(Krasyrum.BLOCKMAP::get)
         ).map(holder -> holder.get().builtInRegistryHolder());
     }
 
     @Override
     protected Stream<? extends Holder<Item>> getKnownItems() {
-        Stream<Item> a2BlockItems = Stream.of(A2_BLOCKS).map(id -> Krasyrum.BLOCKMAP.get(id).get().asItem());
+        Stream<Item> a2BlockItems = Stream.concat(
+                        Stream.concat(Stream.of(A2_BLOCKS), Stream.of(CRYSTAL_BLOCKS)),
+                        Stream.of("abyssal_glow_vine", "abyssal_kelp", "amber_sap_tendril", "hollow_root_bush")
+                ).map(id -> Krasyrum.BLOCKMAP.get(id).get().asItem());
         Stream<Item> a2FlatItems = Stream.of(A2_ITEMS).map(id -> switch (id) {
             case "tungsten_shard" -> ModIngots.TUNGSTEN_SHARD.get();
             case "caldera_armor_trim_smithing_template" -> ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get();
@@ -170,6 +199,19 @@ public class ModModelProvider extends ModelProvider {
         for (String id : A2_BLOCKS) {
             cubeAllBlock(blockModels, Krasyrum.BLOCKMAP.get(id).get(), blockTex(id));
         }
+        // 6-directional Thermal Ice Crystal Clusters & Bioluminescent Sea Fan
+        for (String id : CRYSTAL_BLOCKS) {
+            crystalClusterBlock(blockModels, Krasyrum.BLOCKMAP.get(id).get(), id);
+        }
+        // Waitomo-style glowing vines & luminous aquifer kelp
+        crossBlockWithTex(blockModels, ModBlocks.ABYSSAL_GLOW_VINE.get(), "abyssal_glow_vine_tip", true);
+        crossBlockWithTex(blockModels, ModBlocks.ABYSSAL_GLOW_VINE_PLANT.get(), "abyssal_glow_vine_body", false);
+        crossBlockWithTex(blockModels, ModBlocks.ABYSSAL_KELP.get(), "abyssal_kelp_tip", true);
+        crossBlockWithTex(blockModels, ModBlocks.ABYSSAL_KELP_PLANT.get(), "abyssal_kelp_body", false);
+        // Root-Bound Hollows glowing tendrils & root bush
+        crossBlockWithTex(blockModels, ModBlocks.AMBER_SAP_TENDRIL.get(), "amber_sap_tendril_tip", true);
+        crossBlockWithTex(blockModels, ModBlocks.AMBER_SAP_TENDRIL_PLANT.get(), "amber_sap_tendril_body", false);
+        crossBlock(blockModels, Krasyrum.BLOCKMAP.get("hollow_root_bush").get(), "hollow_root_bush");
         for (String id : A2_ITEMS) {
             Item item = switch (id) {
                 case "tungsten_shard" -> ModIngots.TUNGSTEN_SHARD.get();
@@ -456,9 +498,23 @@ public class ModModelProvider extends ModelProvider {
     }
 
     private void crossBlock(BlockModelGenerators bmg, Block block, String name) {
-        Material tex = blockTex(name);
+        crossBlockWithTex(bmg, block, name, true);
+    }
+
+    private void crossBlockWithTex(BlockModelGenerators bmg, Block block, String texName, boolean withItem) {
+        Material tex = blockTex(texName);
         Identifier model = ModelTemplates.CROSS.create(block, TextureMapping.cross(tex), bmg.modelOutput);
         bmg.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(model)));
+        if (withItem) {
+            registerFlatItem(bmg, block.asItem(), tex);
+        }
+    }
+
+    private void crystalClusterBlock(BlockModelGenerators bmg, Block block, String name) {
+        Material tex = blockTex(name);
+        Identifier model = ModelTemplates.CROSS.create(block, TextureMapping.cross(tex), bmg.modelOutput);
+        bmg.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.plainVariant(model))
+                .with(BlockModelGenerators.ROTATIONS_COLUMN_WITH_FACING));
         registerFlatItem(bmg, block.asItem(), tex);
     }
 

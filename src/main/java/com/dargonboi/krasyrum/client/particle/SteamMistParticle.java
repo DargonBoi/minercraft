@@ -122,11 +122,11 @@ public class SteamMistParticle extends SingleQuadParticle {
             boolean fullbright
     ) {
         public static final Preset STEAM_MIST = new Preset(
-                36, 24,
-                0.18F, 0.28F,
-                0.22F, 1.55F,
-                -0.0005F, false,
-                0.012, 0.018,
+                52, 26,
+                0.18F, 0.26F,
+                0.24F, 1.65F,
+                -0.0007F, false,
+                0.012, 0.028,
                 0.93F, 0.95F, 0.98F,
                 false
         );
@@ -152,12 +152,12 @@ public class SteamMistParticle extends SingleQuadParticle {
         );
 
         public static final Preset FUMAROLE_STEAM = new Preset(
-                36, 24,
-                0.18F, 0.28F,
-                0.18F, 1.65F,
-                -0.0007F, false,
-                0.008, 0.024,
-                0.94F, 0.92F, 0.80F,
+                58, 28,
+                0.18F, 0.26F,
+                0.20F, 1.75F,
+                -0.0009F, false,
+                0.009, 0.036,
+                0.94F, 0.93F, 0.86F,
                 false
         );
 

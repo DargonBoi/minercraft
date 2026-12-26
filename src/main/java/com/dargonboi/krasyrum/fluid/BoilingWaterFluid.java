@@ -37,13 +37,13 @@ public final class BoilingWaterFluid {
                 level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, x, Math.max(pos.getY() + 0.1, y - 0.18), z, 0.0, 0.06, 0.0);
             }
 
-            // Delicate translucent rising steam wisps
-            if (random.nextInt(14) == 0) {
+            // Rich translucent rising steam plumes over active boiling pools
+            if (random.nextInt(7) == 0) {
                 level.addParticle(ModParticles.STEAM_MIST.get(),
                         x, y + 0.06, z,
-                        (random.nextDouble() - 0.5) * 0.012,
-                        0.022 + random.nextDouble() * 0.014,
-                        (random.nextDouble() - 0.5) * 0.012);
+                        (random.nextDouble() - 0.5) * 0.010,
+                        0.032 + random.nextDouble() * 0.018,
+                        (random.nextDouble() - 0.5) * 0.010);
             }
 
             // Occasional popping water-droplet splashes + simmering sound
