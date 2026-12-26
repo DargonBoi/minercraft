@@ -149,6 +149,19 @@
     "krasyrum:frost_slate_red_nanitarium_ore",
     "krasyrum:volcanic_slate_blue_nanitarium_ore",
     "krasyrum:frost_slate_blue_nanitarium_ore",
-    "krasyrum:spore_slate_blue_nanitarium_ore"
+    "krasyrum:spore_slate_blue_nanitarium_ore",
+    "krasyrum:tungsten_block",
+    "krasyrum:raw_tungsten_block",
+    "krasyrum:therium_block",
+    "krasyrum:raw_therium_block",
+    "krasyrum:tungsten_ore",
+    "krasyrum:volcanic_slate_tungsten_ore",
+    "krasyrum:frost_slate_tungsten_ore",
+    "krasyrum:mirror_slate_veranium_ore",
+    "krasyrum:alabaster_veranium_ore",
+    "krasyrum:volcanic_slate_veranium_ore",
+    "krasyrum:spore_slate_therium_ore",
+    "krasyrum:volcanic_slate_therium_ore",
+    "krasyrum:mirror_slate_therium_ore"
   ]
 }

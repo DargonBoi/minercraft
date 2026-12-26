@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "krasyrum:prismatic_geode_rifts",
+    "krasyrum:drowned_abyssal_aquifers",
+    "krasyrum:alabaster_crystal_vaults"
+  ],
+  "features": "krasyrum:krasyrum_veranium_ore_placed",
+  "step": "underground_ores"
+}

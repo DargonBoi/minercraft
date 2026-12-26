@@ -333,6 +333,46 @@ public class ModRecipeProvider extends RecipeProvider {
         rareToolSet("red_nanitarium", itm("red_nanitarium_ingot"), blk("red_nanitarium_block"), darkwoodHandle);
         // Veranium tools (using darkwood_handle; standard pickaxe head)
         rareToolSet("veranium", itm("veranium_ingot"), null, darkwoodHandle);
+
+        // 9. Checkpoint A2: Titanium base ore smelting/blasting + crushed_titanium blasting
+        for (String tiOre : new String[]{"titanium_ore", "deepslate_titanium_ore"}) {
+            smelt(blk(tiOre), itm("titanium_ingot"), 0.7F, 200, Krasyrum.MODID + ":" + tiOre + "_smelting", CookingBookCategory.MISC);
+            blast(blk(tiOre), itm("titanium_ingot"), 0.7F, 100, Krasyrum.MODID + ":" + tiOre + "_blasting", CookingBookCategory.MISC);
+        }
+        blast(itm("crushed_titanium"), itm("titanium_ingot"), 0.7F, 100, Krasyrum.MODID + ":crushed_titanium_blasting", CookingBookCategory.MISC);
+
+        // 10. Tungsten & Therium 9<->1 storage blocks (NO direct raw/ore smelting or blasting!)
+        storageBlockPair("tungsten_ingot", "tungsten_block");
+        storageBlockPair("raw_tungsten", "raw_tungsten_block");
+        storageBlockPair("therium_ingot", "therium_block");
+        storageBlockPair("raw_therium", "raw_therium_block");
+
+        // 11. Kyranium Handle (darkwood_handle + refined_obsidian_ingot + tungsten_ingot)
+        shaped(RecipeCategory.MISC, itm("kyranium_handle"), 1)
+                .pattern("T")
+                .pattern("O")
+                .pattern("H")
+                .define('T', itm("tungsten_ingot"))
+                .define('O', itm("refined_obsidian_ingot"))
+                .define('H', darkwoodHandle)
+                .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
+                .save(this.output);
+    }
+
+    private void storageBlockPair(String itemId, String blockId) {
+        Item item = itm(itemId);
+        Block block = blk(blockId);
+        shaped(RecipeCategory.BUILDING_BLOCKS, block, 1)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .define('#', item)
+                .unlockedBy("has_" + itemId, has(item))
+                .save(this.output);
+        shapeless(RecipeCategory.MISC, item, 9)
+                .requires(block)
+                .unlockedBy("has_" + blockId, has(block))
+                .save(this.output, Krasyrum.MODID + ":" + itemId + "_from_" + blockId);
     }
 
     private void rareToolSet(String mat, Item ingot, Block pickCenterBlock, Item handle) {
@@ -451,6 +491,12 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void smelt(ItemLike input, ItemLike output, float xp, int time, String id, CookingBookCategory bookCategory) {
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(input), bookCategory == CookingBookCategory.FOOD ? RecipeCategory.FOOD : RecipeCategory.BUILDING_BLOCKS, bookCategory, output, xp, time)
+                .unlockedBy("has_input", has(input))
+                .save(this.output, id);
+    }
+
+    private void blast(ItemLike input, ItemLike output, float xp, int time, String id, CookingBookCategory bookCategory) {
+        SimpleCookingRecipeBuilder.blasting(Ingredient.of(input), RecipeCategory.MISC, bookCategory, output, xp, time)
                 .unlockedBy("has_input", has(input))
                 .save(this.output, id);
     }

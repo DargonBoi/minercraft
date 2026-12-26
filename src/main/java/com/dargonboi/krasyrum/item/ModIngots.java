@@ -29,6 +29,8 @@ public class ModIngots {
 
     public static final DeferredItem<Item> THERIUM_SHARD = ItemRegisters.registerItem("therium_shard", Item.Properties::fireResistant);
 
+    public static final DeferredItem<Item> TUNGSTEN_SHARD = ItemRegisters.registerItem("tungsten_shard", Item.Properties::fireResistant);
+
     public static void register() {
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");

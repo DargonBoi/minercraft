@@ -243,6 +243,17 @@ public class ModBlocks {
         BlockRegisters.registerBlock("frost_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("spore_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(4.5f, 8.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
 
+        BlockRegisters.registerBlock("volcanic_slate_tungsten_ore", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(24f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("frost_slate_tungsten_ore", props -> new Block(props.mapColor(MapColor.COLOR_GRAY).strength(24f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("mirror_slate_veranium_ore", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(24f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("alabaster_veranium_ore", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(5.0f, 10.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("volcanic_slate_veranium_ore", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("spore_slate_therium_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(5.0f, 10.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("volcanic_slate_therium_ore", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("mirror_slate_therium_ore", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(24f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+
         DARKWOOD_SAPLING = BlockRegisters.registerBlock("darkwood_sapling",
                 props -> new SaplingBlock(DARKWOOD_GROWER, props.mapColor(MapColor.COLOR_BLUE).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
         KARST_SAPLING = BlockRegisters.registerBlock("karst_sapling",

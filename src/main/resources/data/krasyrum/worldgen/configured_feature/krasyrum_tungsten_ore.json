@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:ore",
+  "config": {
+    "discard_chance_on_air_exposure": 0.0,
+    "size": 4,
+    "targets": [
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:krasyrum_stone"
+        },
+        "state": {
+          "Name": "krasyrum:tungsten_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:volcanic_slate"
+        },
+        "state": {
+          "Name": "krasyrum:volcanic_slate_tungsten_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:frost_crusted_slate"
+        },
+        "state": {
+          "Name": "krasyrum:frost_slate_tungsten_ore"
+        }
+      }
+    ]
+  }
+}

@@ -32,35 +32,56 @@ public class ModModelProvider extends ModelProvider {
         super(output, Krasyrum.MODID);
     }
 
+    private static final String[] A2_BLOCKS = {
+            "tungsten_block", "raw_tungsten_block",
+            "therium_block", "raw_therium_block",
+            "tungsten_ore", "volcanic_slate_tungsten_ore", "frost_slate_tungsten_ore",
+            "mirror_slate_veranium_ore", "alabaster_veranium_ore", "volcanic_slate_veranium_ore",
+            "spore_slate_therium_ore", "volcanic_slate_therium_ore", "mirror_slate_therium_ore"
+    };
+
+    private static final String[] A2_ITEMS = {
+            "raw_tungsten", "crushed_tungsten", "purified_tungsten", "tungsten_shard"
+    };
+
     @Override
     protected Stream<? extends Holder<Block>> getKnownBlocks() {
         return Stream.concat(
-                ModBuildingBlocks.ALL_NEW_BLOCKS.stream(),
-                Stream.of(ModBlocks.DARKWOOD_SAPLING, ModBlocks.KARST_SAPLING)
+                Stream.concat(
+                        ModBuildingBlocks.ALL_NEW_BLOCKS.stream(),
+                        Stream.of(ModBlocks.DARKWOOD_SAPLING, ModBlocks.KARST_SAPLING)
+                ),
+                Stream.of(A2_BLOCKS).map(Krasyrum.BLOCKMAP::get)
         ).map(holder -> holder.get().builtInRegistryHolder());
     }
 
     @Override
     protected Stream<? extends Holder<Item>> getKnownItems() {
+        Stream<Item> a2BlockItems = Stream.of(A2_BLOCKS).map(id -> Krasyrum.BLOCKMAP.get(id).get().asItem());
+        Stream<Item> a2FlatItems = Stream.of(A2_ITEMS).map(id ->
+                "tungsten_shard".equals(id) ? ModIngots.TUNGSTEN_SHARD.get() : Krasyrum.ITEMMAP.get(id).get());
         return Stream.concat(
-                ModBuildingBlocks.ALL_NEW_ITEMS.stream().map(holder -> holder.get()),
-                Stream.of(
-                        ModBlocks.DARKWOOD_SAPLING.get().asItem(),
-                        ModBlocks.KARST_SAPLING.get().asItem(),
-                        ModIngots.DARKWOOD_HANDLE.get(),
-                        ModIngots.BLUE_NANITARIUM_SHARD.get(),
-                        ModIngots.RED_NANITARIUM_SHARD.get(),
-                        ModIngots.VERANIUM_SHARD.get(),
-                        ModIngots.THERIUM_SHARD.get(),
-                        Krasyrum.ITEMMAP.get("purified_blue_nanitarium").get(),
-                        Krasyrum.ITEMMAP.get("purified_red_nanitarium").get(),
-                        Krasyrum.ITEMMAP.get("purified_veranium").get(),
-                        Krasyrum.ITEMMAP.get("purified_therium").get(),
-                        ModFoods.MUSHROOM_SKEWER.get(),
-                        ModFoods.CHARRED_MUSHROOM_SKEWER.get(),
-                        ModFoods.SPOREFEN_MEDLEY_STEW.get(),
-                        ModFoods.GLOWING_FUNGAL_BROTH.get()
-                )
+                Stream.concat(
+                        ModBuildingBlocks.ALL_NEW_ITEMS.stream().map(holder -> holder.get()),
+                        Stream.of(
+                                ModBlocks.DARKWOOD_SAPLING.get().asItem(),
+                                ModBlocks.KARST_SAPLING.get().asItem(),
+                                ModIngots.DARKWOOD_HANDLE.get(),
+                                ModIngots.BLUE_NANITARIUM_SHARD.get(),
+                                ModIngots.RED_NANITARIUM_SHARD.get(),
+                                ModIngots.VERANIUM_SHARD.get(),
+                                ModIngots.THERIUM_SHARD.get(),
+                                Krasyrum.ITEMMAP.get("purified_blue_nanitarium").get(),
+                                Krasyrum.ITEMMAP.get("purified_red_nanitarium").get(),
+                                Krasyrum.ITEMMAP.get("purified_veranium").get(),
+                                Krasyrum.ITEMMAP.get("purified_therium").get(),
+                                ModFoods.MUSHROOM_SKEWER.get(),
+                                ModFoods.CHARRED_MUSHROOM_SKEWER.get(),
+                                ModFoods.SPOREFEN_MEDLEY_STEW.get(),
+                                ModFoods.GLOWING_FUNGAL_BROTH.get()
+                        )
+                ),
+                Stream.concat(a2BlockItems, a2FlatItems)
         ).map(Item::builtInRegistryHolder);
     }
 
@@ -125,6 +146,15 @@ public class ModModelProvider extends ModelProvider {
                 case "glowing_fungal_broth" -> ModFoods.GLOWING_FUNGAL_BROTH.get();
                 default -> Krasyrum.ITEMMAP.get(id).get();
             };
+            registerFlatItem(blockModels, item, itemTex(id));
+        }
+
+        // Checkpoint A2 Deep Ore & Storage Blocks + Tungsten Items
+        for (String id : A2_BLOCKS) {
+            cubeAllBlock(blockModels, Krasyrum.BLOCKMAP.get(id).get(), blockTex(id));
+        }
+        for (String id : A2_ITEMS) {
+            Item item = "tungsten_shard".equals(id) ? ModIngots.TUNGSTEN_SHARD.get() : Krasyrum.ITEMMAP.get(id).get();
             registerFlatItem(blockModels, item, itemTex(id));
         }
     }

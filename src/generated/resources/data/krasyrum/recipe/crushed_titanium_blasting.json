@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.7,
+  "ingredient": "krasyrum:crushed_titanium",
+  "result": {
+    "id": "krasyrum:titanium_ingot"
+  }
+}

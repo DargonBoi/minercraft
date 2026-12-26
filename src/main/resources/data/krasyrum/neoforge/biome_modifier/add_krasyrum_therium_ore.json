@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "krasyrum:abyssal_mycelium_grottoes",
+    "krasyrum:root_bound_hollows",
+    "krasyrum:petrified_rib_vaults",
+    "krasyrum:prismatic_geode_rifts"
+  ],
+  "features": "krasyrum:krasyrum_therium_ore_placed",
+  "step": "underground_ores"
+}

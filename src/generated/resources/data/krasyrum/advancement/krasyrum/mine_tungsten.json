@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/mine_nanitarium",
+  "criteria": {
+    "has_raw_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:raw_tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.mine_tungsten.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:raw_tungsten"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.mine_tungsten.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_tungsten"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

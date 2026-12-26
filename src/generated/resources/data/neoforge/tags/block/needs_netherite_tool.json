@@ -8,7 +8,16 @@
     "krasyrum:volcanic_slate_red_nanitarium_ore",
     "krasyrum:frost_slate_red_nanitarium_ore",
     "krasyrum:veranium_ore",
+    "krasyrum:mirror_slate_veranium_ore",
+    "krasyrum:alabaster_veranium_ore",
+    "krasyrum:volcanic_slate_veranium_ore",
     "krasyrum:therium_ore",
+    "krasyrum:spore_slate_therium_ore",
+    "krasyrum:volcanic_slate_therium_ore",
+    "krasyrum:mirror_slate_therium_ore",
+    "krasyrum:tungsten_ore",
+    "krasyrum:volcanic_slate_tungsten_ore",
+    "krasyrum:frost_slate_tungsten_ore",
     "krasyrum:kyranium_block"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": "krasyrum:darkwood_handle",
+    "O": "krasyrum:refined_obsidian_ingot",
+    "T": "krasyrum:tungsten_ingot"
+  },
+  "pattern": [
+    "T",
+    "O",
+    "H"
+  ],
+  "result": {
+    "id": "krasyrum:kyranium_handle"
+  }
+}

@@ -385,7 +385,13 @@ public class Krasyrum {
 
     private static final Material THERIUM = new Material("therium")
             .fireResistantOreItems().ingot().raw().crushable().purified()
+            .materialBlock(MapColor.COLOR_CYAN, 6f, 40f, true)
             .endOre(4f, 6f);
+
+    private static final Material TUNGSTEN = new Material("tungsten")
+            .fireResistantOreItems().ingot().raw().crushable().purified()
+            .materialBlock(MapColor.COLOR_GRAY, 10f, 800f, true)
+            .ore(14f, 30f);
 
     public Krasyrum(IEventBus bus, ModContainer modContainer) {
         ModIngots.register();

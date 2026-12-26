@@ -183,7 +183,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("frost_slate_red_nanitarium_ore"),
                 block("volcanic_slate_blue_nanitarium_ore"),
                 block("frost_slate_blue_nanitarium_ore"),
-                block("spore_slate_blue_nanitarium_ore")
+                block("spore_slate_blue_nanitarium_ore"),
+                block("tungsten_block"),
+                block("raw_tungsten_block"),
+                block("therium_block"),
+                block("raw_therium_block"),
+                block("tungsten_ore"),
+                block("volcanic_slate_tungsten_ore"),
+                block("frost_slate_tungsten_ore"),
+                block("mirror_slate_veranium_ore"),
+                block("alabaster_veranium_ore"),
+                block("volcanic_slate_veranium_ore"),
+                block("spore_slate_therium_ore"),
+                block("volcanic_slate_therium_ore"),
+                block("mirror_slate_therium_ore")
         );
 
         // Merge ALL existing mineable/shovel entries + packed_mycelial_peat + thermal_silt
@@ -237,7 +250,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("raw_veranium_block"),
                 block("red_nanitarium_block"),
                 block("blue_nanitarium_block"),
-                block("veranium_block")
+                block("veranium_block"),
+                block("tungsten_block"),
+                block("raw_tungsten_block"),
+                block("therium_block"),
+                block("raw_therium_block")
         );
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
@@ -270,8 +287,46 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("volcanic_slate_red_nanitarium_ore"),
                 block("frost_slate_red_nanitarium_ore"),
                 block("veranium_ore"),
+                block("mirror_slate_veranium_ore"),
+                block("alabaster_veranium_ore"),
+                block("volcanic_slate_veranium_ore"),
                 block("therium_ore"),
+                block("spore_slate_therium_ore"),
+                block("volcanic_slate_therium_ore"),
+                block("mirror_slate_therium_ore"),
+                block("tungsten_ore"),
+                block("volcanic_slate_tungsten_ore"),
+                block("frost_slate_tungsten_ore"),
                 block("kyranium_block")
         );
+
+        // #c:ores tags (merged + tungsten/veranium/therium)
+        TagKey<Block> cOres = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores"));
+        TagKey<Block> cOresTitanium = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/titanium"));
+        TagKey<Block> cOresRuby = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/ruby"));
+        TagKey<Block> cOresRedNan = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/red_nanitarium"));
+        TagKey<Block> cOresBlueNan = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/blue_nanitarium"));
+        TagKey<Block> cOresTungsten = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/tungsten"));
+        TagKey<Block> cOresVeranium = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/veranium"));
+        TagKey<Block> cOresTherium = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/therium"));
+
+        tag(cOresTungsten).add(
+                block("tungsten_ore"),
+                block("volcanic_slate_tungsten_ore"),
+                block("frost_slate_tungsten_ore")
+        );
+        tag(cOresVeranium).add(
+                block("veranium_ore"),
+                block("mirror_slate_veranium_ore"),
+                block("alabaster_veranium_ore"),
+                block("volcanic_slate_veranium_ore")
+        );
+        tag(cOresTherium).add(
+                block("therium_ore"),
+                block("spore_slate_therium_ore"),
+                block("volcanic_slate_therium_ore"),
+                block("mirror_slate_therium_ore")
+        );
+        tag(cOres).addTags(cOresTitanium, cOresRuby, cOresRedNan, cOresBlueNan, cOresTungsten, cOresVeranium, cOresTherium);
     }
 }

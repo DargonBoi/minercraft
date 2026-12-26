@@ -201,6 +201,13 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
 
         Advancement.Builder.advancement()
                 .parent(nanitarium)
+                .display(Krasyrum.ITEMMAP.get("raw_tungsten").get(), title("mine_tungsten"), desc("mine_tungsten"),
+                        null, AdvancementType.GOAL, true, true, false)
+                .addCriterion("has_raw_tungsten", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("raw_tungsten").get()))
+                .save(saver, Krasyrum.MODID + ":krasyrum/mine_tungsten");
+
+        Advancement.Builder.advancement()
+                .parent(nanitarium)
                 .display(Krasyrum.ITEMMAP.get("kyranium_ingot").get(), title("craft_kyranium"), desc("craft_kyranium"),
                         null, AdvancementType.CHALLENGE, true, true, false)
                 .addCriterion("has_kyranium", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("kyranium_ingot").get()))

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "krasyrum:raw_therium_block"
+  ],
+  "result": {
+    "count": 9,
+    "id": "krasyrum:raw_therium"
+  }
+}

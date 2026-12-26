@@ -8,6 +8,10 @@
     "krasyrum:raw_veranium_block",
     "krasyrum:red_nanitarium_block",
     "krasyrum:blue_nanitarium_block",
-    "krasyrum:veranium_block"
+    "krasyrum:veranium_block",
+    "krasyrum:tungsten_block",
+    "krasyrum:raw_tungsten_block",
+    "krasyrum:therium_block",
+    "krasyrum:raw_therium_block"
   ]
 }

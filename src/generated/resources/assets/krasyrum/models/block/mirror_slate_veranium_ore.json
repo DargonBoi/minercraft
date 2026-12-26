@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "krasyrum:blocks/mirror_slate_veranium_ore"
+  }
+}

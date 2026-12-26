@@ -153,6 +153,30 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(karstLeaves, createLeavesDrops(karstLeaves, ModBlocks.KARST_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
         silkOnly(Krasyrum.BLOCKMAP.get("thermal_ice_spike").get());
+
+        // 7. Checkpoint A2 Storage Blocks & Deep Ores (Fortune + Silk Touch)
+        self(Krasyrum.BLOCKMAP.get("tungsten_block").get());
+        self(Krasyrum.BLOCKMAP.get("raw_tungsten_block").get());
+        self(Krasyrum.BLOCKMAP.get("therium_block").get());
+        self(Krasyrum.BLOCKMAP.get("raw_therium_block").get());
+
+        ore("tungsten_ore", "raw_tungsten");
+        ore("volcanic_slate_tungsten_ore", "raw_tungsten");
+        ore("frost_slate_tungsten_ore", "raw_tungsten");
+
+        ore("mirror_slate_veranium_ore", "raw_veranium");
+        ore("alabaster_veranium_ore", "raw_veranium");
+        ore("volcanic_slate_veranium_ore", "raw_veranium");
+
+        ore("spore_slate_therium_ore", "raw_therium");
+        ore("volcanic_slate_therium_ore", "raw_therium");
+        ore("mirror_slate_therium_ore", "raw_therium");
+    }
+
+    private void ore(String blockId, String rawItemId) {
+        Block oreBlock = Krasyrum.BLOCKMAP.get(blockId).get();
+        track(oreBlock);
+        add(oreBlock, createOreDrop(oreBlock, Krasyrum.ITEMMAP.get(rawItemId).get()));
     }
 
     @Override
