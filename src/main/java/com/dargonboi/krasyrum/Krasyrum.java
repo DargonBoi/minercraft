@@ -17,6 +17,7 @@ import com.dargonboi.krasyrum.util.item.ModCreativeTab;
 import com.dargonboi.krasyrum.util.item.ModRarities;
 import com.dargonboi.krasyrum.util.world.feature.Tree;
 import com.dargonboi.krasyrum.world.dimension.ModDimensions;
+import com.dargonboi.krasyrum.world.portal.ModPoiTypes;
 import com.dargonboi.krasyrum.world.feature.darkforest.AncientDarkForestTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.BarkShelfFungusFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.CalcifiedDarkTreeFeature;
@@ -413,6 +414,7 @@ public class Krasyrum {
         ModAttachments.register(bus);
         ModParticles.register(bus);
         ModDimensions.register();
+        ModPoiTypes.register(bus);
 
         ModFluids.register(bus);
         ModFluidTypes.register(bus);

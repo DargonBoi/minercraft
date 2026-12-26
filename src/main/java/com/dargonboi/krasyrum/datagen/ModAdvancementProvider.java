@@ -310,5 +310,13 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
                 .addCriterion("has_tungsten_ballast", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.TUNGSTEN_BALLAST.get()))
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .save(saver, Krasyrum.MODID + ":krasyrum/craft_charm");
+
+        // Checkpoint B4: Craft the Krasyrum Portal Core
+        Advancement.Builder.advancement()
+                .parent(root)
+                .display(ModIngots.KRASYRUM_PORTAL_CORE.get(), title("craft_portal_core"), desc("craft_portal_core"),
+                        null, AdvancementType.GOAL, true, true, false)
+                .addCriterion("has_portal_core", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.KRASYRUM_PORTAL_CORE.get()))
+                .save(saver, Krasyrum.MODID + ":krasyrum/craft_portal_core");
     }
 }

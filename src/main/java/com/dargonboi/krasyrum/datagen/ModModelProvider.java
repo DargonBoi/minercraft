@@ -37,7 +37,8 @@ public class ModModelProvider extends ModelProvider {
             "therium_block", "raw_therium_block",
             "tungsten_ore", "volcanic_slate_tungsten_ore", "frost_slate_tungsten_ore",
             "mirror_slate_veranium_ore", "alabaster_veranium_ore", "volcanic_slate_veranium_ore",
-            "spore_slate_therium_ore", "volcanic_slate_therium_ore", "mirror_slate_therium_ore"
+            "spore_slate_therium_ore", "volcanic_slate_therium_ore", "mirror_slate_therium_ore",
+            "krasyrum_portal_frame"
     };
 
     private static final String[] A2_ITEMS = {
@@ -45,7 +46,8 @@ public class ModModelProvider extends ModelProvider {
             "caldera_armor_trim_smithing_template", "rift_armor_trim_smithing_template",
             "acid_bucket",
             "blue_nanitarium_band", "red_nanitarium_sigil", "veranium_spark_charm",
-            "therium_conduit", "tungsten_ballast"
+            "therium_conduit", "tungsten_ballast",
+            "krasyrum_portal_core"
     };
 
     @Override
@@ -72,6 +74,7 @@ public class ModModelProvider extends ModelProvider {
             case "veranium_spark_charm" -> ModIngots.VERANIUM_SPARK_CHARM.get();
             case "therium_conduit" -> ModIngots.THERIUM_CONDUIT.get();
             case "tungsten_ballast" -> ModIngots.TUNGSTEN_BALLAST.get();
+            case "krasyrum_portal_core" -> ModIngots.KRASYRUM_PORTAL_CORE.get();
             default -> Krasyrum.ITEMMAP.get(id).get();
         });
         return Stream.concat(
@@ -178,6 +181,7 @@ public class ModModelProvider extends ModelProvider {
                 case "veranium_spark_charm" -> ModIngots.VERANIUM_SPARK_CHARM.get();
                 case "therium_conduit" -> ModIngots.THERIUM_CONDUIT.get();
                 case "tungsten_ballast" -> ModIngots.TUNGSTEN_BALLAST.get();
+                case "krasyrum_portal_core" -> ModIngots.KRASYRUM_PORTAL_CORE.get();
                 default -> Krasyrum.ITEMMAP.get(id).get();
             };
             registerFlatItem(blockModels, item, itemTex(id));

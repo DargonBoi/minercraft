@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "krasyrum:blue_nanitarium_shard",
+    "N": "minecraft:nether_star",
+    "O": "krasyrum:refined_obsidian_ingot",
+    "R": "krasyrum:red_nanitarium_shard",
+    "T": "krasyrum:therium_shard",
+    "V": "krasyrum:veranium_shard"
+  },
+  "pattern": [
+    "BOR",
+    "ONO",
+    "VOT"
+  ],
+  "result": {
+    "id": "krasyrum:krasyrum_portal_core"
+  }
+}

@@ -107,6 +107,8 @@ public class ModBlocks {
     public static DeferredBlock<SaplingBlock> DARKWOOD_SAPLING;
     public static DeferredBlock<SaplingBlock> KARST_SAPLING;
     public static DeferredBlock<TungstenCrucibleBlock> TUNGSTEN_CRUCIBLE;
+    public static DeferredBlock<Block> KRASYRUM_PORTAL_FRAME;
+    public static DeferredBlock<KrasyrumPortalBlock> KRASYRUM_PORTAL;
 
     private static DeferredBlock<KrasyrumMushroomBlock> registerMushroom(String name, MapColor color, boolean edible) {
         DeferredBlock<KrasyrumMushroomBlock> block = Krasyrum.BLOCKS.registerBlock(name,
@@ -268,6 +270,13 @@ public class ModBlocks {
         TUNGSTEN_CRUCIBLE = BlockRegisters.registerBlock("tungsten_crucible",
                 props -> new TungstenCrucibleBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().noOcclusion().lightLevel(state -> state.getValue(TungstenCrucibleBlock.LIT) ? 12 : 0)));
 
+        KRASYRUM_PORTAL_FRAME = BlockRegisters.registerBlock("krasyrum_portal_frame",
+                props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(45f, 1200f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops()));
+        KRASYRUM_PORTAL = Krasyrum.BLOCKS.registerBlock("krasyrum_portal",
+                props -> new KrasyrumPortalBlock(props.mapColor(MapColor.COLOR_ORANGE).noCollision().noOcclusion().strength(-1.0F).sound(SoundType.GLASS).lightLevel(state -> 11).pushReaction(PushReaction.BLOCK).noLootTable()));
+        Krasyrum.BLOCKMAP.put("krasyrum_portal", KRASYRUM_PORTAL);
+
         ModBuildingBlocks.register();
+        ModBuildingBlocks.BUILDING_TAB_BLOCKS.add(KRASYRUM_PORTAL_FRAME);
     }
 }

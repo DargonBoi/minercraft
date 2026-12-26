@@ -451,6 +451,30 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('V', blk("volcanic_slate"))
                 .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
                 .save(this.output);
+
+        // 15. Checkpoint B4: Krasyrum Portal Frame & Reusable Portal Core
+        shaped(RecipeCategory.BUILDING_BLOCKS, blk("krasyrum_portal_frame"), 4)
+                .pattern("ROR")
+                .pattern("OEO")
+                .pattern("ROR")
+                .define('R', itm("refined_obsidian_ingot"))
+                .define('O', Items.CRYING_OBSIDIAN)
+                .define('E', Items.ENDER_PEARL)
+                .unlockedBy("has_refined_obsidian_ingot", has(itm("refined_obsidian_ingot")))
+                .save(this.output);
+
+        shaped(RecipeCategory.TOOLS, ModIngots.KRASYRUM_PORTAL_CORE.get(), 1)
+                .pattern("BOR")
+                .pattern("ONO")
+                .pattern("VOT")
+                .define('B', ModIngots.BLUE_NANITARIUM_SHARD.get())
+                .define('R', ModIngots.RED_NANITARIUM_SHARD.get())
+                .define('V', ModIngots.VERANIUM_SHARD.get())
+                .define('T', ModIngots.THERIUM_SHARD.get())
+                .define('O', itm("refined_obsidian_ingot"))
+                .define('N', Items.NETHER_STAR)
+                .unlockedBy("has_nether_star", has(Items.NETHER_STAR))
+                .save(this.output);
     }
 
     private void trimTemplateRecipes(Item template, Block slate, Item shard, String name) {

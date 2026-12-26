@@ -75,6 +75,11 @@ public class ModIngots {
             "tungsten_ballast",
             props -> new CharmItem(props.rarity(Rarity.RARE).fireResistant()));
 
+    // Checkpoint B4: Reusable Krasyrum Portal Igniter (16 uses, fire-resistant)
+    public static final DeferredItem<Item> KRASYRUM_PORTAL_CORE = Krasyrum.ITEMS.registerItem(
+            "krasyrum_portal_core",
+            props -> new KrasyrumPortalCoreItem(props.rarity(Rarity.EPIC)));
+
     public static void register() {
         ModCreativeTab.MATERIAL_TAB_ITEMS.add(CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE);
         ModCreativeTab.MATERIAL_TAB_ITEMS.add(RIFT_ARMOR_TRIM_SMITHING_TEMPLATE);
@@ -83,6 +88,7 @@ public class ModIngots {
         ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(VERANIUM_SPARK_CHARM);
         ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(THERIUM_CONDUIT);
         ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(TUNGSTEN_BALLAST);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(KRASYRUM_PORTAL_CORE);
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");
         ItemRegisters.registerItem("compressed_netherite");

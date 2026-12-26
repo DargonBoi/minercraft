@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "krasyrum:block/krasyrum_portal_ns"
+    },
+    "axis=z": {
+      "model": "krasyrum:block/krasyrum_portal_ew"
+    }
+  }
+}

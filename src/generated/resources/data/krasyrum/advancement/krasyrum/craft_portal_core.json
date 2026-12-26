@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "has_portal_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:krasyrum_portal_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.craft_portal_core.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:krasyrum_portal_core"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.craft_portal_core.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_portal_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

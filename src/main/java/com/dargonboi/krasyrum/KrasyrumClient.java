@@ -114,6 +114,8 @@ public class KrasyrumClient {
                 event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.tungsten_ballast.2").withStyle(ChatFormatting.GREEN));
                 event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
             }
+            case "krasyrum_portal_core" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.krasyrum_portal_core").withStyle(ChatFormatting.GRAY));
             default -> {
             }
         }

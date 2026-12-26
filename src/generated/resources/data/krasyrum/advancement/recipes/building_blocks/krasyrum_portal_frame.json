@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_refined_obsidian_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:refined_obsidian_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:krasyrum_portal_frame"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_refined_obsidian_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:krasyrum_portal_frame"
+    ]
+  }
+}

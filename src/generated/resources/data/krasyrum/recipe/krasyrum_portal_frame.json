@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "O": "minecraft:crying_obsidian",
+    "R": "krasyrum:refined_obsidian_ingot"
+  },
+  "pattern": [
+    "ROR",
+    "OEO",
+    "ROR"
+  ],
+  "result": {
+    "count": 4,
+    "id": "krasyrum:krasyrum_portal_frame"
+  }
+}

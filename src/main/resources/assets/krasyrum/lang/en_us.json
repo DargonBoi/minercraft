@@ -474,5 +474,11 @@
   "key.category.krasyrum.krasyrum": "Krasyrum",
   "key.krasyrum.unequip_charm": "Unequip Krasyrum Charm",
   "advancement.krasyrum.craft_charm.title": "Bound Power",
-  "advancement.krasyrum.craft_charm.description": "Craft a Krasyrum Charm to empower yourself"
+  "advancement.krasyrum.craft_charm.description": "Craft a Krasyrum Charm to empower yourself",
+  "block.krasyrum.krasyrum_portal_frame": "Krasyrum Portal Frame",
+  "block.krasyrum.krasyrum_portal": "Krasyrum Portal",
+  "item.krasyrum.krasyrum_portal_core": "Krasyrum Portal Core",
+  "tooltip.krasyrum.krasyrum_portal_core": "Right-click inside a Krasyrum Portal Frame to open a rift",
+  "advancement.krasyrum.craft_portal_core.title": "Rift Key",
+  "advancement.krasyrum.craft_portal_core.description": "Forge a reusable Krasyrum Portal Core"
 }

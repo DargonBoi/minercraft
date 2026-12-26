@@ -143,6 +143,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("ruby_block"),
                 block("marble"),
                 block("obsidian_block"),
+                block("krasyrum_portal_frame"),
                 block("geyser"),
                 block("hydrothermal_vent"),
                 block("tungsten_crucible"),
@@ -275,6 +276,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
                 block("obsidian_block"),
+                block("krasyrum_portal_frame"),
                 block("tungsten_block"),
                 block("raw_tungsten_block"),
                 block("therium_block"),
