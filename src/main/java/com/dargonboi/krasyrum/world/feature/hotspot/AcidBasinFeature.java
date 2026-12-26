@@ -2,10 +2,12 @@ package com.dargonboi.krasyrum.world.feature.hotspot;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.ModBlocks;
+import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.util.world.feature.FeatureHelper;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -15,6 +17,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.material.FluidState;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -191,6 +194,35 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                 if (nd <= 0.96) {
                     // Reject deep voids directly beneath pool floor (no draining into caves)
                     if (FeatureHelper.isOpenSpace(baseCheck, level)) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        // Dry shoreline buffer: reject if boiling_water, water, or lava sits within poolBound + 4 (waterY - 2 .. waterY + 2)
+        int bufferBound = poolBound + 4;
+        BlockPos.MutableBlockPos bufPos = new BlockPos.MutableBlockPos();
+        for (int dx = -bufferBound; dx <= bufferBound; dx++) {
+            for (int dz = -bufferBound; dz <= bufferBound; dz++) {
+                double nd = warpedNormDist(dx, dz, radX, radZ, cosR, sinR, p1, p2);
+                if (nd > 1.75) {
+                    continue;
+                }
+                int bx = surface.getX() + dx;
+                int bz = surface.getZ() + dz;
+                for (int by = waterY - 2; by <= waterY + 2; by++) {
+                    bufPos.set(bx, by, bz);
+                    if (!FeatureHelper.isInsideWriteBounds(level, bufPos)) {
+                        continue;
+                    }
+                    FluidState fs = level.getFluidState(bufPos);
+                    if (fs.isEmpty()) {
+                        continue;
+                    }
+                    if (fs.is(FluidTags.WATER)
+                            || fs.is(FluidTags.LAVA)
+                            || fs.getFluidType() == ModFluidTypes.BOILING_WATER_FLUID_TYPE.get()) {
                         return false;
                     }
                 }
@@ -376,8 +408,9 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 FeatureHelper.setBlockSafe(level, surf, rimBlock.defaultBlockState());
 
-                // Occasional 1-block-tall stepped mineral crust hummocks along the uphill rim
-                if (nd >= 1.06 && nd <= 1.44 && surf.getY() >= waterY + 1
+                // Occasional 1-block-tall stepped mineral crust hummocks at least 1 block OUTSIDE the inner waterline collar
+                if (!isInnerRim && nd >= 1.24 && nd <= 1.56 && surf.getY() >= waterY + 1
+                        && !isAdjacentToAcid(placedAcidCols, wx, waterY, wz)
                         && n > 0.66 && random.nextFloat() < 0.28F
                         && FeatureHelper.isInsideWriteBounds(level, above)
                         && level.getBlockState(above).isAir()) {
@@ -437,6 +470,20 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
             }
             FeatureHelper.setBlockSafe(level, cursor, (d <= 1 ? sulfurReib : volcanicSlate).defaultBlockState());
         }
+    }
+
+    private static boolean isAdjacentToAcid(Set<Long> placedAcidCols, int x, int waterY, int z) {
+        for (int ox = -1; ox <= 1; ox++) {
+            for (int oz = -1; oz <= 1; oz++) {
+                if (ox == 0 && oz == 0) {
+                    continue;
+                }
+                if (placedAcidCols.contains(BlockPos.asLong(x + ox, waterY, z + oz))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean hasNearbyAcid(WorldGenLevel level, BlockPos center, int radius, Block acidBlock) {

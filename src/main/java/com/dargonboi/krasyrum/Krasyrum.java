@@ -86,10 +86,13 @@ import com.dargonboi.krasyrum.world.feature.karst.KarstOasisTreeFeature;
 import com.dargonboi.krasyrum.world.feature.karst.SeleniteGeodeFeature;
 import com.dargonboi.krasyrum.world.feature.karst.SinterAmphitheaterFeature;
 import com.dargonboi.krasyrum.world.feature.karst.VerdantPinnacleFeature;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -442,6 +445,66 @@ public class Krasyrum {
                     fluidState -> fluidState.isSource()
                             ? BLOCKMAP.get("marble").get().defaultBlockState()
                             : BLOCKMAP.get("krasyrum_cobblestone").get().defaultBlockState()
+            ));
+
+            // Sulfuric Acid + Boiling Water / Water -> acid_sinter (flowing, renewable) / sulfur_crusted_reibedite (source)
+            FluidInteractionRegistry.addInteraction(ModFluidTypes.SULFURIC_ACID_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                    (level, currentPos, relativePos, currentState) -> {
+                        var otherType = level.getFluidState(relativePos).getFluidType();
+                        return otherType == ModFluidTypes.BOILING_WATER_FLUID_TYPE.get()
+                                || otherType == NeoForgeMod.WATER_TYPE.value();
+                    },
+                    (level, currentPos, relativePos, currentState) -> {
+                        Block result = BLOCKMAP.get(currentState.isSource() ? "sulfur_crusted_reibedite" : "acid_sinter").get();
+                        level.setBlockAndUpdate(currentPos, result.defaultBlockState());
+                        double px = currentPos.getX() + 0.5;
+                        double py = currentPos.getY() + 0.8;
+                        double pz = currentPos.getZ() + 0.5;
+                        level.playSound(null, currentPos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,
+                                0.45F, 1.65F + level.getRandom().nextFloat() * 0.30F);
+                        if (level instanceof ServerLevel sl) {
+                            sl.sendParticles(ModParticles.ACID_MIST.get(), px, py, pz, 6, 0.25, 0.20, 0.25, 0.02);
+                            sl.sendParticles(ModParticles.STEAM_MIST.get(), px, py, pz, 4, 0.22, 0.18, 0.22, 0.02);
+                        }
+                    }
+            ));
+
+            // Sulfuric Acid + Lava -> volcanic_slate (flowing) / weathered_ashstone (source)
+            FluidInteractionRegistry.addInteraction(ModFluidTypes.SULFURIC_ACID_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                    (level, currentPos, relativePos, currentState) ->
+                            level.getFluidState(relativePos).getFluidType() == NeoForgeMod.LAVA_TYPE.value(),
+                    (level, currentPos, relativePos, currentState) -> {
+                        Block result = BLOCKMAP.get(currentState.isSource() ? "weathered_ashstone" : "volcanic_slate").get();
+                        level.setBlockAndUpdate(currentPos, result.defaultBlockState());
+                        double px = currentPos.getX() + 0.5;
+                        double py = currentPos.getY() + 0.8;
+                        double pz = currentPos.getZ() + 0.5;
+                        level.playSound(null, currentPos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,
+                                0.55F, 1.10F + level.getRandom().nextFloat() * 0.25F);
+                        if (level instanceof ServerLevel sl) {
+                            sl.sendParticles(ParticleTypes.LARGE_SMOKE, px, py, pz, 4, 0.20, 0.18, 0.20, 0.02);
+                            sl.sendParticles(ModParticles.STEAM_MIST.get(), px, py, pz, 5, 0.22, 0.18, 0.22, 0.02);
+                        }
+                    }
+            ));
+
+            // Symmetric: flowing Boiling Water hitting Sulfuric Acid precipitates into acid_sinter (without touching source acid)
+            FluidInteractionRegistry.addInteraction(ModFluidTypes.BOILING_WATER_FLUID_TYPE.get(), new FluidInteractionRegistry.InteractionInformation(
+                    (level, currentPos, relativePos, currentState) ->
+                            !currentState.isSource()
+                                    && level.getFluidState(relativePos).getFluidType() == ModFluidTypes.SULFURIC_ACID_FLUID_TYPE.get(),
+                    (level, currentPos, relativePos, currentState) -> {
+                        level.setBlockAndUpdate(currentPos, BLOCKMAP.get("acid_sinter").get().defaultBlockState());
+                        double px = currentPos.getX() + 0.5;
+                        double py = currentPos.getY() + 0.8;
+                        double pz = currentPos.getZ() + 0.5;
+                        level.playSound(null, currentPos, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,
+                                0.45F, 1.65F + level.getRandom().nextFloat() * 0.30F);
+                        if (level instanceof ServerLevel sl) {
+                            sl.sendParticles(ModParticles.ACID_MIST.get(), px, py, pz, 5, 0.22, 0.18, 0.22, 0.02);
+                            sl.sendParticles(ModParticles.STEAM_MIST.get(), px, py, pz, 4, 0.20, 0.18, 0.20, 0.02);
+                        }
+                    }
             ));
         });
     }
