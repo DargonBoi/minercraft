@@ -1,9 +1,26 @@
 {
   "sources": [
     {
-      "type": "minecraft:directory",
-      "prefix": "items/",
-      "source": "items"
+      "type": "minecraft:paletted_permutations",
+      "palette_key": "minecraft:trims/color_palettes/trim_palette",
+      "permutations": {
+        "krasyrum_blue_nanitarium": "krasyrum:trims/color_palettes/blue_nanitarium",
+        "krasyrum_red_nanitarium": "krasyrum:trims/color_palettes/red_nanitarium",
+        "krasyrum_titanium": "krasyrum:trims/color_palettes/titanium",
+        "krasyrum_ruby": "krasyrum:trims/color_palettes/ruby",
+        "krasyrum_veranium": "krasyrum:trims/color_palettes/veranium",
+        "krasyrum_therium": "krasyrum:trims/color_palettes/therium",
+        "krasyrum_tungsten": "krasyrum:trims/color_palettes/tungsten",
+        "krasyrum_kyranium": "krasyrum:trims/color_palettes/kyranium",
+        "krasyrum_selenite": "krasyrum:trims/color_palettes/selenite",
+        "krasyrum_prismatic": "krasyrum:trims/color_palettes/prismatic"
+      },
+      "textures": [
+        "minecraft:trims/items/helmet_trim",
+        "minecraft:trims/items/chestplate_trim",
+        "minecraft:trims/items/leggings_trim",
+        "minecraft:trims/items/boots_trim"
+      ]
     }
   ]
 }

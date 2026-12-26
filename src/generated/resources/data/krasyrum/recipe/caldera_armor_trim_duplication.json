@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "krasyrum:volcanic_slate",
+    "T": "krasyrum:caldera_armor_trim_smithing_template"
+  },
+  "pattern": [
+    "DTD",
+    "DSD",
+    "DDD"
+  ],
+  "result": {
+    "count": 2,
+    "id": "krasyrum:caldera_armor_trim_smithing_template"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prismatic_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:prismatic_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:rift_armor_trim_discovery"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_prismatic_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:rift_armor_trim_discovery"
+    ]
+  }
+}

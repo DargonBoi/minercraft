@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "krasyrum:volcanic_slate",
+    "X": "krasyrum:selenite_shard"
+  },
+  "pattern": [
+    "SXS",
+    "XDX",
+    "SXS"
+  ],
+  "result": {
+    "id": "krasyrum:caldera_armor_trim_smithing_template"
+  }
+}

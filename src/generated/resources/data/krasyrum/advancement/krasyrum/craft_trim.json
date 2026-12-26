@@ -1,0 +1,44 @@
+{
+  "parent": "krasyrum:krasyrum/mine_titanium",
+  "criteria": {
+    "has_caldera": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:caldera_armor_trim_smithing_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_rift": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:rift_armor_trim_smithing_template"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.craft_trim.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:caldera_armor_trim_smithing_template"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.craft_trim.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_caldera",
+      "has_rift"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

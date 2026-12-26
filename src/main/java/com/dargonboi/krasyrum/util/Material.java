@@ -20,6 +20,7 @@ import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -36,6 +37,7 @@ public class Material {
     private final List<DeferredHolder<Item, ? extends Item>> tabList;
     private boolean fireResistant = false;
     private boolean fireResistantOreItems = false;
+    private ResourceKey<TrimMaterial> trimMaterialKey = null;
     private final Supplier<Rarity> rarity;
     private ToolMaterial toolMaterial;
     private ArmorMaterial armorMaterial;
@@ -95,6 +97,11 @@ public class Material {
         return this;
     }
 
+    public Material trimMaterial(ResourceKey<TrimMaterial> trimMaterialKey) {
+        this.trimMaterialKey = trimMaterialKey;
+        return this;
+    }
+
     private Item.Properties applyCommonItemProperties(Item.Properties properties) {
         Item.Properties updated = properties.rarity(this.rarity.get());
         return this.fireResistant ? updated.fireResistant() : updated;
@@ -107,7 +114,10 @@ public class Material {
 
     public Material ingot() {
         DeferredItem<Item> item = Krasyrum.ITEMS.registerItem(this.name + "_ingot",
-                props -> new Item(applyCommonItemProperties(props)));
+                props -> {
+                    Item.Properties p = applyCommonItemProperties(props);
+                    return new Item(this.trimMaterialKey != null ? p.trimMaterial(this.trimMaterialKey) : p);
+                });
         Krasyrum.ITEMMAP.put(this.name + "_ingot", item);
         this.tabList.add(item);
         return this;
@@ -115,7 +125,10 @@ public class Material {
 
     public Material gem() {
         DeferredItem<Item> item = Krasyrum.ITEMS.registerItem(this.name,
-                props -> new Item(applyCommonItemProperties(props)));
+                props -> {
+                    Item.Properties p = applyCommonItemProperties(props);
+                    return new Item(this.trimMaterialKey != null ? p.trimMaterial(this.trimMaterialKey) : p);
+                });
         Krasyrum.ITEMMAP.put(this.name, item);
         this.tabList.add(item);
         return this;

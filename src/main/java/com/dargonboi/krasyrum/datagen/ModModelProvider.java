@@ -41,7 +41,8 @@ public class ModModelProvider extends ModelProvider {
     };
 
     private static final String[] A2_ITEMS = {
-            "raw_tungsten", "crushed_tungsten", "purified_tungsten", "tungsten_shard"
+            "raw_tungsten", "crushed_tungsten", "purified_tungsten", "tungsten_shard",
+            "caldera_armor_trim_smithing_template", "rift_armor_trim_smithing_template"
     };
 
     @Override
@@ -58,8 +59,12 @@ public class ModModelProvider extends ModelProvider {
     @Override
     protected Stream<? extends Holder<Item>> getKnownItems() {
         Stream<Item> a2BlockItems = Stream.of(A2_BLOCKS).map(id -> Krasyrum.BLOCKMAP.get(id).get().asItem());
-        Stream<Item> a2FlatItems = Stream.of(A2_ITEMS).map(id ->
-                "tungsten_shard".equals(id) ? ModIngots.TUNGSTEN_SHARD.get() : Krasyrum.ITEMMAP.get(id).get());
+        Stream<Item> a2FlatItems = Stream.of(A2_ITEMS).map(id -> switch (id) {
+            case "tungsten_shard" -> ModIngots.TUNGSTEN_SHARD.get();
+            case "caldera_armor_trim_smithing_template" -> ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get();
+            case "rift_armor_trim_smithing_template" -> ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get();
+            default -> Krasyrum.ITEMMAP.get(id).get();
+        });
         return Stream.concat(
                 Stream.concat(
                         ModBuildingBlocks.ALL_NEW_ITEMS.stream().map(holder -> holder.get()),
@@ -154,7 +159,12 @@ public class ModModelProvider extends ModelProvider {
             cubeAllBlock(blockModels, Krasyrum.BLOCKMAP.get(id).get(), blockTex(id));
         }
         for (String id : A2_ITEMS) {
-            Item item = "tungsten_shard".equals(id) ? ModIngots.TUNGSTEN_SHARD.get() : Krasyrum.ITEMMAP.get(id).get();
+            Item item = switch (id) {
+                case "tungsten_shard" -> ModIngots.TUNGSTEN_SHARD.get();
+                case "caldera_armor_trim_smithing_template" -> ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get();
+                case "rift_armor_trim_smithing_template" -> ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get();
+                default -> Krasyrum.ITEMMAP.get(id).get();
+            };
             registerFlatItem(blockModels, item, itemTex(id));
         }
     }

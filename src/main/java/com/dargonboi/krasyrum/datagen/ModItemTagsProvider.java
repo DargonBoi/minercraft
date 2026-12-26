@@ -5,6 +5,7 @@ import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.ModBuildingBlocks;
 import com.dargonboi.krasyrum.block.ModBuildingBlocks.StoneSet;
 import com.dargonboi.krasyrum.block.ModBuildingBlocks.WoodSet;
+import com.dargonboi.krasyrum.item.ModIngots;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
@@ -120,5 +121,35 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 ModBlocks.DARKWOOD_SAPLING.get().asItem(),
                 ModBlocks.KARST_SAPLING.get().asItem()
         );
+
+        // Armor Trim Materials (both shards & ingots for the 5 rare metals + titanium, ruby, kyranium, selenite, prismatic)
+        tag(ItemTags.TRIM_MATERIALS).add(
+                Krasyrum.ITEMMAP.get("blue_nanitarium_ingot").get(),
+                ModIngots.BLUE_NANITARIUM_SHARD.get(),
+                Krasyrum.ITEMMAP.get("red_nanitarium_ingot").get(),
+                ModIngots.RED_NANITARIUM_SHARD.get(),
+                Krasyrum.ITEMMAP.get("titanium_ingot").get(),
+                Krasyrum.ITEMMAP.get("ruby").get(),
+                Krasyrum.ITEMMAP.get("veranium_ingot").get(),
+                ModIngots.VERANIUM_SHARD.get(),
+                Krasyrum.ITEMMAP.get("therium_ingot").get(),
+                ModIngots.THERIUM_SHARD.get(),
+                Krasyrum.ITEMMAP.get("tungsten_ingot").get(),
+                ModIngots.TUNGSTEN_SHARD.get(),
+                Krasyrum.ITEMMAP.get("kyranium_ingot").get(),
+                ModIngots.SELENITE_SHARD.get(),
+                ModIngots.PRISMATIC_SHARD.get()
+        );
+
+        TagKey<Item> trimTemplatesTag = TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace("trim_templates"));
+        tag(trimTemplatesTag).add(
+                ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get()
+        );
+
+        // Allow Krasyrum armor sets to accept trims in a Smithing Table
+        for (var holder : Krasyrum.ARMORMAP.values()) {
+            tag(ItemTags.TRIMMABLE_ARMOR).add(holder.get());
+        }
     }
 }

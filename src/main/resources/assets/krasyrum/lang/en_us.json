@@ -415,5 +415,21 @@
   "block.krasyrum.volcanic_slate_therium_ore": "Volcanic Slate Therium Ore",
   "block.krasyrum.mirror_slate_therium_ore": "Mirror Slate Therium Ore",
   "advancement.krasyrum.mine_tungsten.title": "Heavy Metal",
-  "advancement.krasyrum.mine_tungsten.description": "Obtain Raw Tungsten from the deepest caverns"
+  "advancement.krasyrum.mine_tungsten.description": "Obtain Raw Tungsten from the deepest caverns",
+  "item.krasyrum.caldera_armor_trim_smithing_template": "Caldera Armor Trim",
+  "item.krasyrum.rift_armor_trim_smithing_template": "Rift Armor Trim",
+  "trim_pattern.krasyrum.caldera": "Caldera Armor Trim",
+  "trim_pattern.krasyrum.rift": "Rift Armor Trim",
+  "trim_material.krasyrum.blue_nanitarium": "Blue Nanitarium Material",
+  "trim_material.krasyrum.red_nanitarium": "Red Nanitarium Material",
+  "trim_material.krasyrum.titanium": "Titanium Material",
+  "trim_material.krasyrum.ruby": "Ruby Material",
+  "trim_material.krasyrum.veranium": "Veranium Material",
+  "trim_material.krasyrum.therium": "Therium Material",
+  "trim_material.krasyrum.tungsten": "Tungsten Material",
+  "trim_material.krasyrum.kyranium": "Kyranite Material",
+  "trim_material.krasyrum.selenite": "Selenite Material",
+  "trim_material.krasyrum.prismatic": "Prismatic Material",
+  "advancement.krasyrum.craft_trim.title": "Forged in Style",
+  "advancement.krasyrum.craft_trim.description": "Obtain a Caldera or Rift Armor Trim Smithing Template"
 }

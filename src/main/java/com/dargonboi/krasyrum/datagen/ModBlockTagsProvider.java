@@ -250,11 +250,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("raw_veranium_block"),
                 block("red_nanitarium_block"),
                 block("blue_nanitarium_block"),
-                block("veranium_block"),
-                block("tungsten_block"),
-                block("raw_tungsten_block"),
-                block("therium_block"),
-                block("raw_therium_block")
+                block("veranium_block")
         );
 
         tag(BlockTags.NEEDS_IRON_TOOL).add(
@@ -275,7 +271,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         );
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(
-                block("obsidian_block")
+                block("obsidian_block"),
+                block("tungsten_block"),
+                block("raw_tungsten_block"),
+                block("therium_block"),
+                block("raw_therium_block")
         );
 
         tag(NEOFORGE_NEEDS_NETHERITE_TOOL).add(

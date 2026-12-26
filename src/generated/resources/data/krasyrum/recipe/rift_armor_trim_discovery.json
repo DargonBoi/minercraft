@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:diamond",
+    "S": "krasyrum:mirror_slate",
+    "X": "krasyrum:prismatic_shard"
+  },
+  "pattern": [
+    "SXS",
+    "XDX",
+    "SXS"
+  ],
+  "result": {
+    "id": "krasyrum:rift_armor_trim_smithing_template"
+  }
+}

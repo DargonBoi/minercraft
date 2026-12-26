@@ -18,9 +18,11 @@ public class ModDataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
+        var trimEntries = event.createProvider(ModTrimDataProvider::create);
         event.createProvider(ModModelProvider::new);
         event.createBlockAndItemTags(ModBlockTagsProvider::new, ModItemTagsProvider::new);
-        event.createProvider(ModRecipeProvider.Runner::new);
+        event.createProvider((PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) ->
+                new ModRecipeProvider.Runner(output, trimEntries.getRegistryProvider()));
         event.createProvider(ModDataMapProvider::new);
         event.createProvider((PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) ->
                 new LootTableProvider(

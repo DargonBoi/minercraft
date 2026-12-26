@@ -7,17 +7,21 @@ import com.dargonboi.krasyrum.block.ModBuildingBlocks.WoodSet;
 import com.dargonboi.krasyrum.item.ModFoods;
 import com.dargonboi.krasyrum.item.ModIngots;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 
@@ -357,6 +361,53 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('H', darkwoodHandle)
                 .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
                 .save(this.output);
+
+        // 12. Checkpoint A3: Armor Trim Smithing Templates (duplication + temporary Survival discovery recipes)
+        trimTemplateRecipes(
+                ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                blk("volcanic_slate"),
+                ModIngots.SELENITE_SHARD.get(),
+                "caldera_armor_trim"
+        );
+        trimTemplateRecipes(
+                ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                blk("mirror_slate"),
+                ModIngots.PRISMATIC_SHARD.get(),
+                "rift_armor_trim"
+        );
+
+        trimSmithing(
+                ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                ModTrimDataProvider.CALDERA,
+                ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "caldera_armor_trim_smithing"))
+        );
+        trimSmithing(
+                ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get(),
+                ModTrimDataProvider.RIFT,
+                ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "rift_armor_trim_smithing"))
+        );
+    }
+
+    private void trimTemplateRecipes(Item template, Block slate, Item shard, String name) {
+        shaped(RecipeCategory.MISC, template, 2)
+                .pattern("DTD")
+                .pattern("DSD")
+                .pattern("DDD")
+                .define('D', Items.DIAMOND)
+                .define('T', template)
+                .define('S', slate)
+                .unlockedBy("has_" + name + "_template", has(template))
+                .save(this.output, Krasyrum.MODID + ":" + name + "_duplication");
+
+        shaped(RecipeCategory.MISC, template, 1)
+                .pattern("SXS")
+                .pattern("XDX")
+                .pattern("SXS")
+                .define('S', slate)
+                .define('X', shard)
+                .define('D', Items.DIAMOND)
+                .unlockedBy("has_" + shard.builtInRegistryHolder().key().identifier().getPath(), has(shard))
+                .save(this.output, Krasyrum.MODID + ":" + name + "_discovery");
     }
 
     private void storageBlockPair(String itemId, String blockId) {

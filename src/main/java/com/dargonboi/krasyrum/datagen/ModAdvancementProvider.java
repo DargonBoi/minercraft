@@ -256,5 +256,14 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
                         null, AdvancementType.TASK, true, true, false)
                 .addCriterion("brewed_potion", BrewedPotionTrigger.TriggerInstance.brewedPotion())
                 .save(saver, Krasyrum.MODID + ":krasyrum/brew_insulation");
+
+        Advancement.Builder.advancement()
+                .parent(titanium)
+                .display(ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get(), title("craft_trim"), desc("craft_trim"),
+                        null, AdvancementType.GOAL, true, true, false)
+                .addCriterion("has_caldera", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get()))
+                .addCriterion("has_rift", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get()))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(saver, Krasyrum.MODID + ":krasyrum/craft_trim");
     }
 }

@@ -2,6 +2,7 @@ package com.dargonboi.krasyrum;
 
 import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.ModBuildingBlocks;
+import com.dargonboi.krasyrum.datagen.ModTrimDataProvider;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.item.ModEffects;
@@ -344,52 +345,52 @@ public class Krasyrum {
 
     // Materials
     private static final Material KYRANIUM = new Material("kyranium", ModCreativeTab.MATERIAL_TAB_ITEMS, ModRarities::insane)
-            .fireResistant().ingot()
+            .fireResistant().trimMaterial(ModTrimDataProvider.KYRANIUM).ingot()
             .materialBlock(MapColor.COLOR_MAGENTA, 14f, 600f, false)
             .armor(22, 3000, new int[]{6, 10, 12, 4}, .4f, 4, SoundEvents.ARMOR_EQUIP_NETHERITE)
             .tools(6, 4200, 18f, 20, .4f, 22);
 
     private static final Material BLUE_NANITARIUM = new Material("blue_nanitarium")
-            .fireResistant().ingot().raw().crushable().purified()
+            .fireResistant().trimMaterial(ModTrimDataProvider.BLUE_NANITARIUM).ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_BLUE, 8f, 600f, true)
             .armor(24, 2600, new int[]{3, 6, 7, 2}, .2f, 2, SoundEvents.ARMOR_EQUIP_NETHERITE)
             .tools(5, 2976, 14f, 16f, .2f, 18)
             .deepslateOre(12f, 20f);
 
     private static final Material RED_NANITARIUM = new Material("red_nanitarium")
-            .fireResistant().ingot().raw().crushable().purified()
+            .fireResistant().trimMaterial(ModTrimDataProvider.RED_NANITARIUM).ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_RED, 8f, 600f, true)
             .armor(28, 2900, new int[]{5, 7, 9, 3}, .3f, 3, SoundEvents.ARMOR_EQUIP_NETHERITE)
             .tools(4, 2600, 10f, 14f, 0f, 12)
             .netherOre(11f, 20f);
 
     private static final Material TITANIUM = new Material("titanium")
-            .ingot().raw().crushable()
+            .trimMaterial(ModTrimDataProvider.TITANIUM).ingot().raw().crushable()
             .materialBlock(MapColor.COLOR_LIGHT_GRAY, 4f, 30f, true)
             .armor(14, 600, new int[]{2, 4, 5, 2}, .0f, 0, SoundEvents.ARMOR_EQUIP_IRON)
             .tools(2, 500, 7.5f, 4.5f, 0f, 12)
             .stoneDeepslateOre(4f, 6f);
 
     private static final Material RUBY = new Material("ruby")
-            .gem()
+            .trimMaterial(ModTrimDataProvider.RUBY).gem()
             .materialBlock(MapColor.COLOR_RED, 3f, 15, false)
             .armor(18, 450, new int[]{2, 4, 4, 2}, .0f, 0, SoundEvents.ARMOR_EQUIP_DIAMOND)
             .tools(3, 300, 10.5f, 4f, 0.1f, 18)
             .stoneDeepslateOre(5f, 6f);
 
     private static final Material VERANIUM = new Material("veranium")
-            .fireResistantOreItems().ingot().raw().crushable().purified()
+            .fireResistantOreItems().trimMaterial(ModTrimDataProvider.VERANIUM).ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_LIGHT_GRAY, 4f, 30f, true)
             .tools(2, 500, 100f, 2.5f, 1f, 6)
             .endOre(4f, 6f);
 
     private static final Material THERIUM = new Material("therium")
-            .fireResistantOreItems().ingot().raw().crushable().purified()
+            .fireResistantOreItems().trimMaterial(ModTrimDataProvider.THERIUM).ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_CYAN, 6f, 40f, true)
             .endOre(4f, 6f);
 
     private static final Material TUNGSTEN = new Material("tungsten")
-            .fireResistantOreItems().ingot().raw().crushable().purified()
+            .fireResistantOreItems().trimMaterial(ModTrimDataProvider.TUNGSTEN).ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_GRAY, 10f, 800f, true)
             .ore(14f, 30f);
 
