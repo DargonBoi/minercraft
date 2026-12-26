@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:drowned_abyssal_aquifers",
+  "features": "krasyrum:drowned_abyssal_aquifer",
+  "step": "underground_decoration"
+}

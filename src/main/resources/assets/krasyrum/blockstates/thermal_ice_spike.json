@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "vertical_direction=up": {
+      "model": "krasyrum:block/thermal_ice_spike"
+    },
+    "vertical_direction=down": {
+      "model": "krasyrum:block/thermal_ice_spike",
+      "x": 180
+    }
+  }
+}

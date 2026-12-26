@@ -12,6 +12,51 @@
         "state": {
           "Name": "krasyrum:deepslate_titanium_ore"
         }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:volcanic_slate"
+        },
+        "state": {
+          "Name": "krasyrum:volcanic_slate_titanium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:frost_crusted_slate"
+        },
+        "state": {
+          "Name": "krasyrum:frost_slate_titanium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:weathered_alabaster"
+        },
+        "state": {
+          "Name": "krasyrum:alabaster_titanium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:travertine"
+        },
+        "state": {
+          "Name": "krasyrum:alabaster_titanium_ore"
+        }
+      },
+      {
+        "target": {
+          "predicate_type": "minecraft:block_match",
+          "block": "krasyrum:spore_crusted_slate"
+        },
+        "state": {
+          "Name": "krasyrum:spore_slate_titanium_ore"
+        }
       }
     ]
   }

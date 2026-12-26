@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "krasyrum:spore_slate_ruby_ore",
+  "result": {
+    "id": "krasyrum:ruby"
+  },
+  "experience": 5.0,
+  "cookingtime": 60
+}

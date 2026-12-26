@@ -32,6 +32,14 @@ import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodBushFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.DarkwoodTreeFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.FallenDarkwoodTree;
 import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodThicketCanopyFeature;
+import com.dargonboi.krasyrum.world.feature.caves.CaveBasaltToothFeature;
+import com.dargonboi.krasyrum.world.feature.caves.CaveCrystalSpeleothemFeature;
+import com.dargonboi.krasyrum.world.feature.caves.CaveGiantRootFeature;
+import com.dargonboi.krasyrum.world.feature.caves.CaveMyceliumGrottoFeature;
+import com.dargonboi.krasyrum.world.feature.caves.CryoThermalCavernFeature;
+import com.dargonboi.krasyrum.world.feature.caves.DrownedAbyssalAquiferFeature;
+import com.dargonboi.krasyrum.world.feature.caves.PetrifiedRibVaultFeature;
+import com.dargonboi.krasyrum.world.feature.caves.PrismaticGeodeRiftFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodUnderwaterFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalSeaStackFeature;
@@ -308,6 +316,30 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, SporewoodUnderwaterFeature> SPOREWOOD_UNDERWATER_FLORA = FEATURES.register("sporewood_underwater_flora",
             () -> new SporewoodUnderwaterFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CaveBasaltToothFeature> CAVE_BASALT_TOOTH = FEATURES.register("cave_basalt_tooth",
+            () -> new CaveBasaltToothFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CaveCrystalSpeleothemFeature> CAVE_CRYSTAL_SPELEOTHEM = FEATURES.register("cave_crystal_speleothem",
+            () -> new CaveCrystalSpeleothemFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CaveMyceliumGrottoFeature> CAVE_MYCELIUM_GROTTO = FEATURES.register("cave_mycelium_grotto",
+            () -> new CaveMyceliumGrottoFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CaveGiantRootFeature> CAVE_GIANT_ROOT = FEATURES.register("cave_giant_root",
+            () -> new CaveGiantRootFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, CryoThermalCavernFeature> CRYO_THERMAL_CAVERN = FEATURES.register("cryo_thermal_cavern",
+            () -> new CryoThermalCavernFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, PetrifiedRibVaultFeature> PETRIFIED_RIB_VAULT = FEATURES.register("petrified_rib_vault",
+            () -> new PetrifiedRibVaultFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, PrismaticGeodeRiftFeature> PRISMATIC_GEODE_RIFT = FEATURES.register("prismatic_geode_rift",
+            () -> new PrismaticGeodeRiftFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, DrownedAbyssalAquiferFeature> DROWNED_ABYSSAL_AQUIFER = FEATURES.register("drowned_abyssal_aquifer",
+            () -> new DrownedAbyssalAquiferFeature(NoneFeatureConfiguration.CODEC));
 
     // Materials
     private static final Material KYRANIUM = new Material("kyranium", ModCreativeTab.MATERIAL_TAB_ITEMS, ModRarities::insane)

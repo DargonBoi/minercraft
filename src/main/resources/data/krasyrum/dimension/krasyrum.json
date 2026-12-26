@@ -90,6 +90,102 @@
             "depth": 0,
             "offset": 0.04
           }
+        },
+        {
+          "biome": "krasyrum:magma_vein_caldera",
+          "parameters": {
+            "temperature": 0.48,
+            "humidity": 0.35,
+            "continentalness": 0.0,
+            "erosion": 0.0,
+            "weirdness": 0.0,
+            "depth": 0.68,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "krasyrum:alabaster_crystal_vaults",
+          "parameters": {
+            "temperature": 0.04,
+            "humidity": -0.40,
+            "continentalness": 0.08,
+            "erosion": -0.12,
+            "weirdness": 0.14,
+            "depth": 0.72,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "krasyrum:abyssal_mycelium_grottoes",
+          "parameters": {
+            "temperature": 0.14,
+            "humidity": 0.48,
+            "continentalness": -0.10,
+            "erosion": 0.18,
+            "weirdness": -0.15,
+            "depth": 0.68,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "krasyrum:root_bound_hollows",
+          "parameters": {
+            "temperature": -0.12,
+            "humidity": 0.32,
+            "continentalness": -0.02,
+            "erosion": 0.21,
+            "weirdness": -0.04,
+            "depth": 0.68,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "krasyrum:cryo_thermal_caverns",
+          "parameters": {
+            "temperature": -0.35,
+            "humidity": 0.10,
+            "continentalness": -0.15,
+            "erosion": -0.35,
+            "weirdness": 0.72,
+            "depth": 0.72,
+            "offset": 0.06
+          }
+        },
+        {
+          "biome": "krasyrum:prismatic_geode_rifts",
+          "parameters": {
+            "temperature": 0.12,
+            "humidity": -0.25,
+            "continentalness": 0.25,
+            "erosion": -0.25,
+            "weirdness": -0.78,
+            "depth": 0.80,
+            "offset": 0.06
+          }
+        },
+        {
+          "biome": "krasyrum:petrified_rib_vaults",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": -0.15,
+            "continentalness": 0.05,
+            "erosion": -0.15,
+            "weirdness": -0.22,
+            "depth": 1.24,
+            "offset": 0.06
+          }
+        },
+        {
+          "biome": "krasyrum:drowned_abyssal_aquifers",
+          "parameters": {
+            "temperature": -0.10,
+            "humidity": 0.55,
+            "continentalness": -0.35,
+            "erosion": 0.25,
+            "weirdness": 0.10,
+            "depth": 1.12,
+            "offset": 0.04
+          }
         }
       ]
     }

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "krasyrum:red_nanitarium_ore",
+    "krasyrum:volcanic_slate_red_nanitarium_ore",
+    "krasyrum:frost_slate_red_nanitarium_ore"
+  ]
+}

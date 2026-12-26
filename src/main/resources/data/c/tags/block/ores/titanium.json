@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "krasyrum:titanium_ore",
+    "krasyrum:deepslate_titanium_ore",
+    "krasyrum:volcanic_slate_titanium_ore",
+    "krasyrum:frost_slate_titanium_ore",
+    "krasyrum:alabaster_titanium_ore",
+    "krasyrum:spore_slate_titanium_ore"
+  ]
+}

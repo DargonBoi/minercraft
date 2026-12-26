@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": "krasyrum:frost_slate_titanium_ore",
+  "result": {
+    "id": "krasyrum:titanium_ingot"
+  },
+  "experience": 5.0,
+  "cookingtime": 60
+}

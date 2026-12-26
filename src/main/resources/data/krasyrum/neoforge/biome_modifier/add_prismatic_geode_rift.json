@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:prismatic_geode_rifts",
+  "features": "krasyrum:prismatic_geode_rift",
+  "step": "underground_decoration"
+}

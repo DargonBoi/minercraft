@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:abyssal_mycelium_grottoes",
+  "features": "krasyrum:cave_mycelium_grotto",
+  "step": "underground_decoration"
+}

@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.GlowLichenBlock;
+import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MagmaBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -192,5 +193,35 @@ public class ModBlocks {
         Krasyrum.ITEMS.registerItem("dusk_lily_pad", props -> new PlaceOnWaterBlockItem(DUSK_LILY_PAD.get(), props.useBlockDescriptionPrefix()));
         Krasyrum.BLOCKMAP.put("ember_lily_pad", EMBER_LILY_PAD);
         Krasyrum.ITEMS.registerItem("ember_lily_pad", props -> new PlaceOnWaterBlockItem(EMBER_LILY_PAD.get(), props.useBlockDescriptionPrefix()));
+
+        // Cathedral underground exotic blocks
+        BlockRegisters.registerBlock("frost_crusted_slate", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(20f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("thermal_ice", props -> new HalfTransparentBlock(props.mapColor(MapColor.ICE).strength(1.2f, 2.0f).friction(0.98f).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 2).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("amber_veined_slate", props -> new Block(props.mapColor(MapColor.TERRACOTTA_ORANGE).strength(22f, 1200f).sound(SoundType.BASALT).lightLevel(state -> 4).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("mirror_slate", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(24f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("prismatic_crystal_block", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(2.2f, 6.0f).sound(SoundType.AMETHYST).lightLevel(state -> 10).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("prismatic_crystal_cluster", props -> new AmethystClusterBlock(7.0F, 3.0F, props.mapColor(MapColor.COLOR_PURPLE).forceSolidOn().noOcclusion().sound(SoundType.AMETHYST_CLUSTER).strength(1.5F).lightLevel(state -> 11).pushReaction(PushReaction.DESTROY)));
+
+        // Pointed cave spikes (fluid-logged capable)
+        BlockRegisters.registerBlock("thermal_ice_spike", props -> new CaveSpikeBlock(props.mapColor(MapColor.ICE).strength(0.8f, 1.5f).sound(SoundType.GLASS).noOcclusion().lightLevel(state -> 2).pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("alabaster_spike", props -> new CaveSpikeBlock(props.mapColor(MapColor.QUARTZ).strength(1.5f, 3.0f).sound(SoundType.CALCITE).noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.DESTROY)));
+        BlockRegisters.registerBlock("slate_spike", props -> new CaveSpikeBlock(props.mapColor(MapColor.COLOR_BLUE).strength(2.0f, 4.0f).sound(SoundType.BASALT).noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.DESTROY)));
+
+        // Cave host-stone ore variants (read-only extracted veins)
+        BlockRegisters.registerBlock("volcanic_slate_titanium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(20f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("frost_slate_titanium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(20f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("alabaster_titanium_ore", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(3.5f, 8.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("spore_slate_titanium_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(4.0f, 8.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("volcanic_slate_ruby_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("alabaster_ruby_ore", props -> new Block(props.mapColor(MapColor.QUARTZ).strength(3.5f, 8.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("spore_slate_ruby_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(4.0f, 8.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("volcanic_slate_red_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_RED).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("frost_slate_red_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_RED).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        BlockRegisters.registerBlock("volcanic_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("frost_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("spore_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(4.5f, 8.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
     }
 }

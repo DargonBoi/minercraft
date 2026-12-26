@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "vertical_direction=up": {
+      "model": "krasyrum:block/slate_spike"
+    },
+    "vertical_direction=down": {
+      "model": "krasyrum:block/slate_spike",
+      "x": 180
+    }
+  }
+}

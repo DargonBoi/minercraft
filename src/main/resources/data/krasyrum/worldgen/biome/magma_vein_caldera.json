@@ -1,0 +1,59 @@
+{
+  "temperature": 0.65,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "temperature_modifier": "none",
+  "attributes": {
+    "minecraft:visual/sky_color": "#5c200b",
+    "minecraft:visual/fog_color": "#5c200b",
+    "minecraft:visual/fog_start_distance": 18.0,
+    "minecraft:visual/fog_end_distance": 124.0,
+    "minecraft:visual/water_fog_color": "#1f1410",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.005
+      },
+      {
+        "particle": {
+          "type": "minecraft:lava"
+        },
+        "probability": 0.0012
+      },
+      {
+        "particle": {
+          "type": "krasyrum:fumarole_steam"
+        },
+        "probability": 0.001
+      }
+    ],
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 2400,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
+    }
+  },
+  "effects": {
+    "water_color": "#3b2d2c",
+    "foliage_color": "#5e4336",
+    "grass_color": "#5e4336"
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": [],
+  "features": []
+}

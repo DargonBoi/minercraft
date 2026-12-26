@@ -3,7 +3,8 @@
     "": {
       "type": "krasyrum:hotspot_overlay",
       "base": "krasyrum:block/krasyrum_stone",
-      "random_top_rotation": true
+      "random_top_rotation": true,
+      "random_flip": true
     }
   }
 }

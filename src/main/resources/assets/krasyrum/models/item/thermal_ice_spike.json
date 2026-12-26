@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "krasyrum:blocks/thermal_ice_spike"
+  }
+}

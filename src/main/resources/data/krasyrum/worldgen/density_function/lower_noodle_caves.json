@@ -4,18 +4,18 @@
     "type": "minecraft:add",
     "argument1": {
       "type": "minecraft:y_clamped_gradient",
-      "from_y": -62,
-      "to_y": -50,
+      "from_y": -122,
+      "to_y": -112,
       "from_value": 4.0,
       "to_value": 0.0
     },
     "argument2": {
       "type": "minecraft:y_clamped_gradient",
-      "from_y": 74,
-      "to_y": 90,
+      "from_y": 58,
+      "to_y": 76,
       "from_value": 0.0,
       "to_value": 4.0
     }
   },
-  "argument2": "minecraft:overworld/caves/noodle"
+  "argument2": "krasyrum:cathedral_noodle"
 }

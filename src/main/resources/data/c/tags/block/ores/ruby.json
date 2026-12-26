@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "krasyrum:ruby_ore",
+    "krasyrum:deepslate_ruby_ore",
+    "krasyrum:volcanic_slate_ruby_ore",
+    "krasyrum:alabaster_ruby_ore",
+    "krasyrum:spore_slate_ruby_ore"
+  ]
+}

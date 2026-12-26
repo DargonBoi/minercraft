@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "krasyrum:deepslate_blue_nanitarium_ore",
+    "krasyrum:volcanic_slate_blue_nanitarium_ore",
+    "krasyrum:frost_slate_blue_nanitarium_ore",
+    "krasyrum:spore_slate_blue_nanitarium_ore"
+  ]
+}

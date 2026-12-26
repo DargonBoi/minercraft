@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores/titanium",
+    "#c:ores/ruby",
+    "#c:ores/red_nanitarium",
+    "#c:ores/blue_nanitarium"
+  ]
+}

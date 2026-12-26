@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/mirror_slate",
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

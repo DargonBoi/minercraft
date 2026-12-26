@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:alabaster_crystal_vaults",
+  "features": "krasyrum:cave_crystal_speleothem",
+  "step": "underground_decoration"
+}

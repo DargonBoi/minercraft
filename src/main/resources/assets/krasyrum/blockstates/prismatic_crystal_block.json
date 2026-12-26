@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": {
+      "type": "krasyrum:hotspot_overlay",
+      "base": "krasyrum:block/prismatic_crystal_block",
+      "random_top_rotation": true,
+      "random_flip": true
+    }
+  }
+}

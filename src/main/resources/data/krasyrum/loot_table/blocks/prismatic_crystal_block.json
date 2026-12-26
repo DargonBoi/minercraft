@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "krasyrum:prismatic_crystal_block"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "krasyrum:blocks/prismatic_crystal_block"
+}

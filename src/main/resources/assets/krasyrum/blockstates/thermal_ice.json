@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "": [
+      { "model": "krasyrum:block/thermal_ice" },
+      { "model": "krasyrum:block/thermal_ice", "y": 90 },
+      { "model": "krasyrum:block/thermal_ice", "y": 180 },
+      { "model": "krasyrum:block/thermal_ice", "y": 270 }
+    ]
+  }
+}

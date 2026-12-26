@@ -17,6 +17,8 @@ public class ModIngots {
 
     public static final DeferredItem<Item> SELENITE_SHARD = ItemRegisters.registerItem("selenite_shard", props -> props);
 
+    public static final DeferredItem<Item> PRISMATIC_SHARD = ItemRegisters.registerItem("prismatic_shard", props -> props);
+
     public static void register() {
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");

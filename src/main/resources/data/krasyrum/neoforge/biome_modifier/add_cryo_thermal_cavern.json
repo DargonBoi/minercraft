@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:cryo_thermal_caverns",
+  "features": "krasyrum:cryo_thermal_cavern",
+  "step": "underground_decoration"
+}

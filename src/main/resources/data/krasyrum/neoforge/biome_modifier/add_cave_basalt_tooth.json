@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "krasyrum:magma_vein_caldera",
+  "features": "krasyrum:cave_basalt_tooth",
+  "step": "underground_decoration"
+}
