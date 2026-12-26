@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:volcanic_slate",
+  "result": {
+    "count": 2,
+    "id": "krasyrum:polished_volcanic_slate_slab"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "krasyrum:red_krasyrum_mushroom",
+    "krasyrum:orange_krasyrum_mushroom",
+    "krasyrum:teal_mushroom"
+  ],
+  "result": {
+    "id": "krasyrum:sporefen_medley_stew"
+  }
+}

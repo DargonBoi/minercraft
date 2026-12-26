@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "krasyrum:blocks/stripped_fungal_stem_top",
+    "side": "krasyrum:blocks/stripped_fungal_stem_side"
+  }
+}

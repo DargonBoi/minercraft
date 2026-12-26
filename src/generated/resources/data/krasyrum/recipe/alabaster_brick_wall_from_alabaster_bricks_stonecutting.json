@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:alabaster_bricks",
+  "result": {
+    "id": "krasyrum:alabaster_brick_wall"
+  }
+}

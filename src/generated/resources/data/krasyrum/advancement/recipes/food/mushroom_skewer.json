@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_red_krasyrum_mushroom": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:red_krasyrum_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:mushroom_skewer"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_krasyrum_mushroom"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:mushroom_skewer"
+    ]
+  }
+}

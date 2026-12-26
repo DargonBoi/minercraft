@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "krasyrum:block/ember_lantern"
+    },
+    "hanging=true": {
+      "model": "krasyrum:block/ember_lantern_hanging"
+    }
+  }
+}

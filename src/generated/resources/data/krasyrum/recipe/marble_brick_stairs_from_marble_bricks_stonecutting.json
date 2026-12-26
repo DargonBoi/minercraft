@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:marble_bricks",
+  "result": {
+    "id": "krasyrum:marble_brick_stairs"
+  }
+}

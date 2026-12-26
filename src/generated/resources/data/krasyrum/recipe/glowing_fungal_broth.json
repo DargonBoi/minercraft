@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "krasyrum:dusk_cap",
+    "krasyrum:teal_mushroom",
+    "krasyrum:luminous_spore_pod"
+  ],
+  "result": {
+    "id": "krasyrum:glowing_fungal_broth"
+  }
+}

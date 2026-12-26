@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "krasyrum:blocks/travertine_bricks",
+    "side": "krasyrum:blocks/travertine_bricks",
+    "top": "krasyrum:blocks/travertine_bricks"
+  }
+}

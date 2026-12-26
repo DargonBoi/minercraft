@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/into_the_cathedrals",
+  "criteria": {
+    "drowned_abyssal_aquifers": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:drowned_abyssal_aquifers"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.drowned_abyssal_aquifers.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:mirror_slate"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.drowned_abyssal_aquifers.title"
+    }
+  },
+  "requirements": [
+    [
+      "drowned_abyssal_aquifers"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "krasyrum:blocks/thermal_ice_bricks",
+    "side": "krasyrum:blocks/thermal_ice_bricks",
+    "top": "krasyrum:blocks/thermal_ice_bricks"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/cobbled_reibedite_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/krasyrum_cobblestone"
+    },
+    "type=top": {
+      "model": "krasyrum:block/cobbled_reibedite_slab_top"
+    }
+  }
+}

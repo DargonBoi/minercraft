@@ -1,0 +1,43 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "has_prismatic_lamp": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:prismatic_crystal_lamp"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_spore_lantern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:spore_lantern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.craft_lights.description"
+    },
+    "icon": {
+      "id": "krasyrum:spore_lantern"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.craft_lights.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_spore_lantern",
+      "has_prismatic_lamp"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

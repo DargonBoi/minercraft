@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "#": "krasyrum:darkwood_planks"
+  },
+  "pattern": [
+    "##"
+  ],
+  "result": {
+    "id": "krasyrum:darkwood_pressure_plate"
+  }
+}

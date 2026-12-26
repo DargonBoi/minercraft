@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "H": "krasyrum:darkwood_handle",
+    "I": "krasyrum:blue_nanitarium_ingot"
+  },
+  "pattern": [
+    "II",
+    "IH",
+    " H"
+  ],
+  "result": {
+    "id": "krasyrum:blue_nanitarium_axe"
+  }
+}

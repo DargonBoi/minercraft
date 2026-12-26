@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum.util.item;
 
 import com.dargonboi.krasyrum.Krasyrum;
+import com.dargonboi.krasyrum.block.ModBuildingBlocks;
 import com.dargonboi.krasyrum.item.ModFoods;
 import com.dargonboi.krasyrum.item.ModIngots;
 import net.minecraft.core.registries.Registries;
@@ -50,6 +51,7 @@ public class ModCreativeTab {
             "marble",
             "weathered_alabaster",
             "travertine",
+            "waterfall_mist_travertine",
             "selenite_block",
             "selenite_cluster",
             "prismatic_crystal_block",
@@ -79,7 +81,9 @@ public class ModCreativeTab {
             "calcified_log",
             "darkwood_log",
             "darkwood_leaves",
+            "darkwood_sapling",
             "karst_leaves",
+            "karst_sapling",
             "fungal_stem",
             "red_fungal_cap",
             "orange_fungal_cap",
@@ -130,6 +134,20 @@ public class ModCreativeTab {
                             if ("selenite_cluster".equals(blockId)) {
                                 output.accept(ModIngots.SELENITE_SHARD.get());
                             }
+                            if ("prismatic_crystal_cluster".equals(blockId)) {
+                                output.accept(ModIngots.PRISMATIC_SHARD.get());
+                            }
+                        }
+                    })
+                    .build());
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> KRASYRUM_BUILDING_BLOCKS = CREATIVE_MODE_TABS.register("krasyrum_building_blocks",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.krasyrum_building_blocks"))
+                    .icon(() -> new ItemStack(Krasyrum.BLOCKMAP.get("reibedite_bricks").get()))
+                    .displayItems((parameters, output) -> {
+                        for (DeferredBlock<? extends Block> block : ModBuildingBlocks.BUILDING_TAB_BLOCKS) {
+                            output.accept(block.get());
                         }
                     })
                     .build());
@@ -157,6 +175,10 @@ public class ModCreativeTab {
                         output.accept(ModFoods.BLUE_NANITARIUM_APPLE.get());
                         output.accept(ModFoods.RED_NANITARIUM_APPLE.get());
                         output.accept(ModFoods.HASTEY_APPLE.get());
+                        output.accept(ModFoods.MUSHROOM_SKEWER.get());
+                        output.accept(ModFoods.CHARRED_MUSHROOM_SKEWER.get());
+                        output.accept(ModFoods.SPOREFEN_MEDLEY_STEW.get());
+                        output.accept(ModFoods.GLOWING_FUNGAL_BROTH.get());
                         for (DeferredHolder<Item, ? extends Item> item : FOOD_TAB_ITEMS) {
                             output.accept(item.get());
                         }

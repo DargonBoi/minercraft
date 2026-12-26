@@ -1,0 +1,118 @@
+{
+  "values": {
+    "krasyrum:ash_kelp": {
+      "chance": 0.3
+    },
+    "krasyrum:bark_shelf_fungus": {
+      "chance": 0.85
+    },
+    "krasyrum:cinder_reeds": {
+      "chance": 0.3
+    },
+    "krasyrum:crimson_bracken": {
+      "chance": 0.65
+    },
+    "krasyrum:crimson_lantern_vine": {
+      "chance": 0.65
+    },
+    "krasyrum:dark_fungus": {
+      "chance": 0.85
+    },
+    "krasyrum:dark_fungus_clump": {
+      "chance": 0.85
+    },
+    "krasyrum:darkwood_leaves": {
+      "chance": 0.3
+    },
+    "krasyrum:darkwood_sapling": {
+      "chance": 0.3
+    },
+    "krasyrum:drip_root_vine": {
+      "chance": 0.65
+    },
+    "krasyrum:dusk_cap": {
+      "chance": 0.85
+    },
+    "krasyrum:dusk_kelp": {
+      "chance": 0.3
+    },
+    "krasyrum:dusk_lily_pad": {
+      "chance": 0.65
+    },
+    "krasyrum:ember_lily_pad": {
+      "chance": 0.65
+    },
+    "krasyrum:fen_fern": {
+      "chance": 0.65
+    },
+    "krasyrum:karst_blossom": {
+      "chance": 0.65
+    },
+    "krasyrum:karst_fern": {
+      "chance": 0.65
+    },
+    "krasyrum:karst_leaves": {
+      "chance": 0.3
+    },
+    "krasyrum:karst_moss": {
+      "chance": 0.65
+    },
+    "krasyrum:karst_moss_carpet": {
+      "chance": 0.3
+    },
+    "krasyrum:karst_sapling": {
+      "chance": 0.3
+    },
+    "krasyrum:luminous_gills": {
+      "chance": 0.85
+    },
+    "krasyrum:luminous_spore_pod": {
+      "chance": 0.85
+    },
+    "krasyrum:mycelial_curtain": {
+      "chance": 0.65
+    },
+    "krasyrum:orange_fungal_cap": {
+      "chance": 0.85
+    },
+    "krasyrum:orange_krasyrum_mushroom": {
+      "chance": 0.85
+    },
+    "krasyrum:orange_krasyrum_mushroom_clump": {
+      "chance": 0.85
+    },
+    "krasyrum:pale_cavern_lichen": {
+      "chance": 0.3
+    },
+    "krasyrum:red_fungal_cap": {
+      "chance": 0.85
+    },
+    "krasyrum:red_krasyrum_mushroom": {
+      "chance": 0.85
+    },
+    "krasyrum:red_krasyrum_mushroom_clump": {
+      "chance": 0.85
+    },
+    "krasyrum:steam_moss": {
+      "chance": 0.65
+    },
+    "krasyrum:steam_moss_carpet": {
+      "chance": 0.3
+    },
+    "krasyrum:submerged_spore_bulb": {
+      "chance": 0.65
+    },
+    "krasyrum:sunken_lantern_bulb": {
+      "chance": 0.65
+    },
+    "krasyrum:teal_fungal_cap": {
+      "chance": 0.85
+    },
+    "krasyrum:teal_mushroom": {
+      "chance": 0.85
+    },
+    "krasyrum:thermal_seagrass": {
+      "chance": 0.3
+    }
+  }
+}

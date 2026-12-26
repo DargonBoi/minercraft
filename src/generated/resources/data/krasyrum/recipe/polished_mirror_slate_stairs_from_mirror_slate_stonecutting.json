@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:mirror_slate",
+  "result": {
+    "id": "krasyrum:polished_mirror_slate_stairs"
+  }
+}

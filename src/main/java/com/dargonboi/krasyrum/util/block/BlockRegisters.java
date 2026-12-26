@@ -29,6 +29,8 @@ public class BlockRegisters {
 
         Krasyrum.OREBLOCKMAP.put(name, oreBlock);
         Krasyrum.OREBLOCKMAP.put("deepslate_" + name, deepslateOreBlock);
+        trackOreItem(name);
+        trackOreItem("deepslate_" + name);
         return oreBlock;
     }
 
@@ -38,6 +40,7 @@ public class BlockRegisters {
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.STONE)));
 
         Krasyrum.OREBLOCKMAP.put(name, oreBlock);
+        trackOreItem(name);
         return oreBlock;
     }
 
@@ -47,6 +50,7 @@ public class BlockRegisters {
                         .requiresCorrectToolForDrops().strength(destroyTime + 1.5f, explosionResistance + 1.5f).sound(SoundType.DEEPSLATE)));
 
         Krasyrum.OREBLOCKMAP.put("deepslate_" + name, deepslateOreBlock);
+        trackOreItem("deepslate_" + name);
         return deepslateOreBlock;
     }
 
@@ -55,6 +59,7 @@ public class BlockRegisters {
                 props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType)));
         Krasyrum.OREBLOCKMAP.put(name, oreBlock);
+        trackOreItem(name);
         return oreBlock;
     }
 
@@ -63,12 +68,14 @@ public class BlockRegisters {
                 props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(SoundType.METAL)));
         Krasyrum.BLOCKMAP.put(name, materialBlock);
+        trackOreItem(name);
 
         if (rawOreBlock) {
             DeferredBlock<Block> rawMaterialBlock = registerBlock("raw_" + name,
                     props -> new Block(props.mapColor(color)
                             .requiresCorrectToolForDrops().strength(destroyTime - 2f, explosionResistance - 5f).sound(SoundType.METAL)));
             Krasyrum.BLOCKMAP.put("raw_" + name, rawMaterialBlock);
+            trackOreItem("raw_" + name);
         }
         return materialBlock;
     }
@@ -78,12 +85,14 @@ public class BlockRegisters {
                 props -> new Block(props.mapColor(color)
                         .requiresCorrectToolForDrops().strength(destroyTime, explosionResistance).sound(soundType)));
         Krasyrum.BLOCKMAP.put(name, materialBlock);
+        trackOreItem(name);
 
         if (rawOreBlock) {
             DeferredBlock<Block> rawMaterialBlock = registerBlock("raw_" + name,
                     props -> new Block(props.mapColor(color)
                             .requiresCorrectToolForDrops().strength(destroyTime - 2f, explosionResistance - 5f).sound(soundType)));
             Krasyrum.BLOCKMAP.put("raw_" + name, rawMaterialBlock);
+            trackOreItem("raw_" + name);
         }
         return materialBlock;
     }
@@ -103,9 +112,18 @@ public class BlockRegisters {
         return registerBlockItem(name, block, ModCreativeTab.MATERIAL_TAB_ITEMS);
     }
 
+    private static final java.util.Map<String, DeferredItem<BlockItem>> PENDING_ITEMS = new java.util.HashMap<>();
+
+    private static void trackOreItem(String name) {
+        DeferredItem<BlockItem> item = PENDING_ITEMS.get(name);
+        if (item != null) {
+            Krasyrum.OREITEMMAP.put(name, item);
+        }
+    }
+
     public static <T extends Block> DeferredItem<BlockItem> registerBlockItem(String name, Supplier<T> block, List<DeferredHolder<Item, ? extends Item>> tabList) {
         DeferredItem<BlockItem> toReturn = Krasyrum.ITEMS.registerSimpleBlockItem(name, block);
-        Krasyrum.OREITEMMAP.put(name, toReturn);
+        PENDING_ITEMS.put(name, toReturn);
         return toReturn;
     }
 }

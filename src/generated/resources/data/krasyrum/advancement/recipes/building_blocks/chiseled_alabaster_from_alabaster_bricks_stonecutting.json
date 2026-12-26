@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_alabaster_bricks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:alabaster_bricks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:chiseled_alabaster_from_alabaster_bricks_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_alabaster_bricks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:chiseled_alabaster_from_alabaster_bricks_stonecutting"
+    ]
+  }
+}

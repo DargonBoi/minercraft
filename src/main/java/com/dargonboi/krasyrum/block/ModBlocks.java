@@ -5,6 +5,9 @@ import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
 import com.dargonboi.krasyrum.util.item.ModCreativeTab;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
@@ -21,9 +24,10 @@ import net.minecraft.world.level.block.GlowLichenBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.MagmaBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -82,6 +86,23 @@ public class ModBlocks {
     public static final DeferredBlock<KrasyrumMushroomClumpBlock> ORANGE_KRASYRUM_MUSHROOM_CLUMP =
             registerMushroomClump("orange_krasyrum_mushroom_clump", ORANGE_KRASYRUM_MUSHROOM, MapColor.COLOR_ORANGE, false);
 
+    private static final TreeGrower DARKWOOD_GROWER = new TreeGrower(
+            "krasyrum:darkwood",
+            java.util.Optional.empty(),
+            java.util.Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "darkwood_tree"))),
+            java.util.Optional.empty()
+    );
+
+    private static final TreeGrower KARST_GROWER = new TreeGrower(
+            "krasyrum:karst",
+            java.util.Optional.empty(),
+            java.util.Optional.of(ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "karst_oasis_tree"))),
+            java.util.Optional.empty()
+    );
+
+    public static DeferredBlock<SaplingBlock> DARKWOOD_SAPLING;
+    public static DeferredBlock<SaplingBlock> KARST_SAPLING;
+
     private static DeferredBlock<KrasyrumMushroomBlock> registerMushroom(String name, MapColor color, boolean edible) {
         DeferredBlock<KrasyrumMushroomBlock> block = Krasyrum.BLOCKS.registerBlock(name,
                 props -> new KrasyrumMushroomBlock(props.mapColor(color).strength(0.3F).sound(SoundType.FUNGUS).noOcclusion()));
@@ -110,8 +131,6 @@ public class ModBlocks {
         });
         if (edible) {
             ModCreativeTab.FOOD_TAB_ITEMS.add(item);
-        } else {
-            Krasyrum.OREITEMMAP.put(name, item);
         }
     }
 
@@ -139,7 +158,7 @@ public class ModBlocks {
         BlockRegisters.registerBlock("hydrothermal_vent", props -> new HydrothermalVentBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops().noOcclusion().lightLevel(state -> 4)));
 
         // Geothermal flora & calcified wood
-        BlockRegisters.registerBlock("calcified_log", props -> new RotatedPillarBlock(props.mapColor(MapColor.QUARTZ).strength(2.5f, 4.0f).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("calcified_log", props -> new StrippablePillarBlock(props.mapColor(MapColor.QUARTZ).strength(2.5f, 4.0f).sound(SoundType.WOOD).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("steam_moss", props -> new SteamMossBlock(props.mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.2f).sound(SoundType.MOSS_CARPET).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY)));
         BlockRegisters.registerBlock("cinder_reeds", props -> new CinderReedsBlock(props.mapColor(MapColor.TERRACOTTA_RED).instabreak().randomTicks().sound(SoundType.GRASS).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
         BlockRegisters.registerBlock("vent_tube_worms", props -> new VentTubeWormsBlock(props.mapColor(MapColor.TERRACOTTA_RED).strength(0.3f).sound(SoundType.CORAL_BLOCK).noOcclusion().noCollision().pushReaction(PushReaction.DESTROY).offsetType(BlockBehaviour.OffsetType.XZ)));
@@ -166,7 +185,7 @@ public class ModBlocks {
         // Sunken Sporefen wetland ground, fungal caps/stems & glowing flora
         BlockRegisters.registerBlock("mycelial_peat", props -> new Block(props.mapColor(MapColor.COLOR_BROWN).strength(0.6f, 0.8f).sound(SoundType.MUD)));
         BlockRegisters.registerBlock("spore_crusted_slate", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(3.5f, 6.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
-        BlockRegisters.registerBlock("fungal_stem", props -> new RotatedPillarBlock(props.mapColor(MapColor.SAND).strength(1.5f, 2.0f).sound(SoundType.STEM)));
+        BlockRegisters.registerBlock("fungal_stem", props -> new StrippablePillarBlock(props.mapColor(MapColor.SAND).strength(1.5f, 2.0f).sound(SoundType.STEM)));
         BlockRegisters.registerBlock("red_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_RED).strength(0.35f).sound(SoundType.WART_BLOCK).ignitedByLava()));
         BlockRegisters.registerBlock("orange_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_ORANGE).strength(0.35f).sound(SoundType.WART_BLOCK).ignitedByLava()));
         BlockRegisters.registerBlock("teal_fungal_cap", props -> new Block(props.mapColor(MapColor.COLOR_CYAN).strength(0.35f).sound(SoundType.WART_BLOCK).lightLevel(state -> 7).ignitedByLava()));
@@ -223,5 +242,12 @@ public class ModBlocks {
         BlockRegisters.registerBlock("volcanic_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("frost_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_BLUE).strength(22f, 1200f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("spore_slate_blue_nanitarium_ore", props -> new Block(props.mapColor(MapColor.COLOR_PURPLE).strength(4.5f, 8.0f).sound(SoundType.BASALT).requiresCorrectToolForDrops()));
+
+        DARKWOOD_SAPLING = BlockRegisters.registerBlock("darkwood_sapling",
+                props -> new SaplingBlock(DARKWOOD_GROWER, props.mapColor(MapColor.COLOR_BLUE).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+        KARST_SAPLING = BlockRegisters.registerBlock("karst_sapling",
+                props -> new SaplingBlock(KARST_GROWER, props.mapColor(MapColor.COLOR_GREEN).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+        ModBuildingBlocks.register();
     }
 }

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/travertine_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/travertine"
+    },
+    "type=top": {
+      "model": "krasyrum:block/travertine_slab_top"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "krasyrum:blocks/alabaster_pillar_top",
+    "side": "krasyrum:blocks/alabaster_pillar_side"
+  }
+}

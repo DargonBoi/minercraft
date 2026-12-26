@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#krasyrum:calcified_logs"
+  ],
+  "result": {
+    "count": 4,
+    "id": "krasyrum:calcified_planks"
+  }
+}

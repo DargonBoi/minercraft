@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "krasyrum:blocks/krasyrum_cobblestone",
+    "side": "krasyrum:blocks/krasyrum_cobblestone",
+    "top": "krasyrum:blocks/krasyrum_cobblestone"
+  }
+}

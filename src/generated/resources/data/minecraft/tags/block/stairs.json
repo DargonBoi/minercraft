@@ -1,0 +1,27 @@
+{
+  "values": [
+    "krasyrum:darkwood_stairs",
+    "krasyrum:calcified_stairs",
+    "krasyrum:fungal_stairs",
+    "krasyrum:reibedite_stairs",
+    "krasyrum:polished_reibedite_stairs",
+    "krasyrum:reibedite_brick_stairs",
+    "krasyrum:cobbled_reibedite_stairs",
+    "krasyrum:volcanic_slate_stairs",
+    "krasyrum:polished_volcanic_slate_stairs",
+    "krasyrum:volcanic_slate_brick_stairs",
+    "krasyrum:alabaster_stairs",
+    "krasyrum:polished_alabaster_stairs",
+    "krasyrum:alabaster_brick_stairs",
+    "krasyrum:travertine_stairs",
+    "krasyrum:polished_travertine_stairs",
+    "krasyrum:travertine_brick_stairs",
+    "krasyrum:marble_stairs",
+    "krasyrum:polished_marble_stairs",
+    "krasyrum:marble_brick_stairs",
+    "krasyrum:mirror_slate_stairs",
+    "krasyrum:polished_mirror_slate_stairs",
+    "krasyrum:mirror_slate_brick_stairs",
+    "krasyrum:thermal_ice_brick_stairs"
+  ]
+}

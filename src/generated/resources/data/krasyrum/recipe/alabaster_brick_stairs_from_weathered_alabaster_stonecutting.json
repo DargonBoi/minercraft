@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:weathered_alabaster",
+  "result": {
+    "id": "krasyrum:alabaster_brick_stairs"
+  }
+}

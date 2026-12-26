@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum;
 
 import com.dargonboi.krasyrum.block.ModBlocks;
+import com.dargonboi.krasyrum.block.ModBuildingBlocks;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.item.ModEffects;
@@ -345,27 +346,27 @@ public class Krasyrum {
     private static final Material KYRANIUM = new Material("kyranium", ModCreativeTab.MATERIAL_TAB_ITEMS, ModRarities::insane)
             .fireResistant().ingot()
             .materialBlock(MapColor.COLOR_MAGENTA, 14f, 600f, false)
-            .armor(22, 3000, new int[]{6, 12, 10, 4}, .4f, 4, SoundEvents.ARMOR_EQUIP_NETHERITE)
+            .armor(22, 3000, new int[]{6, 10, 12, 4}, .4f, 4, SoundEvents.ARMOR_EQUIP_NETHERITE)
             .tools(6, 4200, 18f, 20, .4f, 22);
 
     private static final Material BLUE_NANITARIUM = new Material("blue_nanitarium")
-            .fireResistant().ingot().raw().crushable()
+            .fireResistant().ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_BLUE, 8f, 600f, true)
-            .armor(24, 2600, new int[]{3, 7, 6, 2}, .2f, 2, SoundEvents.ARMOR_EQUIP_NETHERITE)
+            .armor(24, 2600, new int[]{3, 6, 7, 2}, .2f, 2, SoundEvents.ARMOR_EQUIP_NETHERITE)
             .tools(5, 2976, 14f, 16f, .2f, 18)
             .deepslateOre(12f, 20f);
 
     private static final Material RED_NANITARIUM = new Material("red_nanitarium")
-            .fireResistant().ingot().raw().crushable()
+            .fireResistant().ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_RED, 8f, 600f, true)
-            .armor(28, 2900, new int[]{5, 9, 7, 3}, .3f, 3, SoundEvents.ARMOR_EQUIP_NETHERITE)
-            .tools(3, 2600, 10f, 14f, 0f, 12)
+            .armor(28, 2900, new int[]{5, 7, 9, 3}, .3f, 3, SoundEvents.ARMOR_EQUIP_NETHERITE)
+            .tools(4, 2600, 10f, 14f, 0f, 12)
             .netherOre(11f, 20f);
 
     private static final Material TITANIUM = new Material("titanium")
             .ingot().raw().crushable()
             .materialBlock(MapColor.COLOR_LIGHT_GRAY, 4f, 30f, true)
-            .armor(14, 600, new int[]{2, 5, 4, 2}, .0f, 0, SoundEvents.ARMOR_EQUIP_IRON)
+            .armor(14, 600, new int[]{2, 4, 5, 2}, .0f, 0, SoundEvents.ARMOR_EQUIP_IRON)
             .tools(2, 500, 7.5f, 4.5f, 0f, 12)
             .stoneDeepslateOre(4f, 6f);
 
@@ -377,13 +378,13 @@ public class Krasyrum {
             .stoneDeepslateOre(5f, 6f);
 
     private static final Material VERANIUM = new Material("veranium")
-            .ingot().raw().crushable()
+            .fireResistantOreItems().ingot().raw().crushable().purified()
             .materialBlock(MapColor.COLOR_LIGHT_GRAY, 4f, 30f, true)
             .tools(2, 500, 100f, 2.5f, 1f, 6)
             .endOre(4f, 6f);
 
     private static final Material THERIUM = new Material("therium")
-            .ingot().raw().crushable()
+            .fireResistantOreItems().ingot().raw().crushable().purified()
             .endOre(4f, 6f);
 
     public Krasyrum(IEventBus bus, ModContainer modContainer) {
@@ -410,6 +411,8 @@ public class Krasyrum {
 
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            ModBuildingBlocks.registerStrippables();
+
             // Lava + Boiling Water = Krasyrum Magma (source lava) / Krasyrum Cobblestone (flowing lava)
             FluidInteractionRegistry.addInteraction(NeoForgeMod.LAVA_TYPE.value(), new FluidInteractionRegistry.InteractionInformation(
                     ModFluidTypes.BOILING_WATER_FLUID_TYPE.get(),

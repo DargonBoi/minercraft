@@ -1,9 +1,9 @@
 package com.dargonboi.krasyrum.util.world.feature;
 
+import com.dargonboi.krasyrum.block.StrippablePillarBlock;
 import com.dargonboi.krasyrum.util.block.BlockRegisters;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.UntintedParticleLeavesBlock;
 import net.minecraft.world.level.material.MapColor;
@@ -35,7 +35,7 @@ public class Tree {
 
     private DeferredBlock<? extends Block> log() {
         return BlockRegisters.registerBlock(name + "_log",
-                props -> new RotatedPillarBlock(props.mapColor(MapColor.COLOR_BLACK).strength(6, 12).sound(SoundType.NETHER_WOOD)));
+                props -> new StrippablePillarBlock(props.mapColor(MapColor.COLOR_BLACK).strength(6, 12).sound(SoundType.NETHER_WOOD)));
     }
 
     private DeferredBlock<? extends Block> leaves() {

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:krasyrum_stone",
+  "result": {
+    "id": "krasyrum:polished_reibedite_stairs"
+  }
+}

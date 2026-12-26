@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left",
+  "textures": {
+    "bottom": "krasyrum:blocks/calcified_door_bottom",
+    "top": "krasyrum:blocks/calcified_door_top"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/polished_alabaster_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/polished_alabaster"
+    },
+    "type=top": {
+      "model": "krasyrum:block/polished_alabaster_slab_top"
+    }
+  }
+}

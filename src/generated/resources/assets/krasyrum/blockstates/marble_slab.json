@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/marble_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/marble"
+    },
+    "type=top": {
+      "model": "krasyrum:block/marble_slab_top"
+    }
+  }
+}

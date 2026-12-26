@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/into_the_cathedrals",
+  "criteria": {
+    "petrified_rib_vaults": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:petrified_rib_vaults"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.petrified_rib_vaults.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:amber_veined_slate"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.petrified_rib_vaults.title"
+    }
+  },
+  "requirements": [
+    [
+      "petrified_rib_vaults"
+    ]
+  ]
+}

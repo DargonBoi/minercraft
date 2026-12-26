@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/into_the_cathedrals",
+  "criteria": {
+    "prismatic_geode_rifts": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:prismatic_geode_rifts"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.prismatic_geode_rifts.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:prismatic_crystal_cluster"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.prismatic_geode_rifts.title"
+    }
+  },
+  "requirements": [
+    [
+      "prismatic_geode_rifts"
+    ]
+  ]
+}

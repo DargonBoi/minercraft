@@ -35,6 +35,7 @@ public class Material {
     private final String name;
     private final List<DeferredHolder<Item, ? extends Item>> tabList;
     private boolean fireResistant = false;
+    private boolean fireResistantOreItems = false;
     private final Supplier<Rarity> rarity;
     private ToolMaterial toolMaterial;
     private ArmorMaterial armorMaterial;
@@ -89,9 +90,19 @@ public class Material {
         return this;
     }
 
+    public Material fireResistantOreItems() {
+        this.fireResistantOreItems = true;
+        return this;
+    }
+
     private Item.Properties applyCommonItemProperties(Item.Properties properties) {
         Item.Properties updated = properties.rarity(this.rarity.get());
         return this.fireResistant ? updated.fireResistant() : updated;
+    }
+
+    private Item.Properties applyOreItemProperties(Item.Properties properties) {
+        Item.Properties updated = properties.rarity(this.rarity.get());
+        return (this.fireResistant || this.fireResistantOreItems) ? updated.fireResistant() : updated;
     }
 
     public Material ingot() {
@@ -112,7 +123,7 @@ public class Material {
 
     public Material raw() {
         DeferredItem<Item> item = Krasyrum.ITEMS.registerItem("raw_" + this.name,
-                props -> new Item(applyCommonItemProperties(props)));
+                props -> new Item(applyOreItemProperties(props)));
         Krasyrum.ITEMMAP.put("raw_" + this.name, item);
         this.tabList.add(item);
         return this;
@@ -120,8 +131,16 @@ public class Material {
 
     public Material crushable() {
         DeferredItem<Item> item = Krasyrum.ITEMS.registerItem("crushed_" + this.name,
-                props -> new Item(applyCommonItemProperties(props)));
+                props -> new Item(applyOreItemProperties(props)));
         Krasyrum.ITEMMAP.put("crushed_" + this.name, item);
+        this.tabList.add(item);
+        return this;
+    }
+
+    public Material purified() {
+        DeferredItem<Item> item = Krasyrum.ITEMS.registerItem("purified_" + this.name,
+                props -> new Item(applyOreItemProperties(props)));
+        Krasyrum.ITEMMAP.put("purified_" + this.name, item);
         this.tabList.add(item);
         return this;
     }

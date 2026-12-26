@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "krasyrum:blocks/travertine_top",
+    "side": "krasyrum:blocks/travertine_side",
+    "top": "krasyrum:blocks/travertine_top"
+  }
+}

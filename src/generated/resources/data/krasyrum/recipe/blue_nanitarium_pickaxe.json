@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": "krasyrum:blue_nanitarium_block",
+    "H": "krasyrum:darkwood_handle",
+    "I": "krasyrum:blue_nanitarium_ingot"
+  },
+  "pattern": [
+    "IBI",
+    " H ",
+    " H "
+  ],
+  "result": {
+    "id": "krasyrum:blue_nanitarium_pickaxe"
+  }
+}

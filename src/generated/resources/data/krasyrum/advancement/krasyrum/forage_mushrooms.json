@@ -1,0 +1,58 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "has_orange": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:orange_krasyrum_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_red": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:red_krasyrum_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_teal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:teal_mushroom"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.forage_mushrooms.description"
+    },
+    "icon": {
+      "id": "krasyrum:red_krasyrum_mushroom"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.forage_mushrooms.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_red"
+    ],
+    [
+      "has_orange"
+    ],
+    [
+      "has_teal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

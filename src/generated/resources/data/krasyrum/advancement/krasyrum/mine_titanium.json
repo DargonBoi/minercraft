@@ -1,0 +1,32 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "has_raw_titanium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:raw_titanium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.mine_titanium.description"
+    },
+    "icon": {
+      "id": "krasyrum:raw_titanium"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.mine_titanium.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_titanium"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

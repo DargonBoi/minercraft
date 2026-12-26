@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/mine_nanitarium",
+  "criteria": {
+    "has_kyranium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:kyranium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.craft_kyranium.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "id": "krasyrum:kyranium_ingot"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.craft_kyranium.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_kyranium"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

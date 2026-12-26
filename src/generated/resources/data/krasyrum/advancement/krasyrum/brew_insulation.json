@@ -1,0 +1,25 @@
+{
+  "parent": "krasyrum:krasyrum/forage_mushrooms",
+  "criteria": {
+    "brewed_potion": {
+      "trigger": "minecraft:brewed_potion"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.brew_insulation.description"
+    },
+    "icon": {
+      "id": "krasyrum:dark_fungus"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.brew_insulation.title"
+    }
+  },
+  "requirements": [
+    [
+      "brewed_potion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

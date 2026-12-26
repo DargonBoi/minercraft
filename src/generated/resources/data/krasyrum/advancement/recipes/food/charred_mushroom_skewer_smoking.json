@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_mushroom_skewer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:mushroom_skewer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:charred_mushroom_skewer_smoking"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_mushroom_skewer"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:charred_mushroom_skewer_smoking"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "cookingtime": 100,
+  "experience": 0.35,
+  "ingredient": "krasyrum:mushroom_skewer",
+  "result": {
+    "id": "krasyrum:charred_mushroom_skewer"
+  }
+}

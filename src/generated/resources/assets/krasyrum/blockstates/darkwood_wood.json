@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "krasyrum:block/darkwood_wood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "krasyrum:block/darkwood_wood"
+    },
+    "axis=z": {
+      "model": "krasyrum:block/darkwood_wood",
+      "x": 90
+    }
+  }
+}

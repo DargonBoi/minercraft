@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "krasyrum:blocks/polished_marble",
+    "side": "krasyrum:blocks/polished_marble",
+    "top": "krasyrum:blocks/polished_marble"
+  }
+}

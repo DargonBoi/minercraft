@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "krasyrum:blocks/fungal_planks"
+  }
+}

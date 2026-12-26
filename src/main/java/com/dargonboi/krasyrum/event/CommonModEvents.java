@@ -57,8 +57,8 @@ public class CommonModEvents {
     @SubscribeEvent
     public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {
         PotionBrewing.Builder builder = event.getBuilder();
-        builder.addMix(Potions.AWKWARD, Krasyrum.OREITEMMAP.get("dark_fungus").get(), ModPotions.THERMAL_INSULATION);
-        builder.addMix(Potions.AWKWARD, Krasyrum.OREITEMMAP.get("dark_fungus_clump").get(), ModPotions.THERMAL_INSULATION);
+        builder.addMix(Potions.AWKWARD, Krasyrum.BLOCKMAP.get("dark_fungus").asItem(), ModPotions.THERMAL_INSULATION);
+        builder.addMix(Potions.AWKWARD, Krasyrum.BLOCKMAP.get("dark_fungus_clump").asItem(), ModPotions.THERMAL_INSULATION);
         builder.addMix(ModPotions.THERMAL_INSULATION, Items.REDSTONE, ModPotions.LONG_THERMAL_INSULATION);
 
         builder.addMix(Potions.AWKWARD, ModBlocks.ORANGE_KRASYRUM_MUSHROOM.asItem(), ModPotions.RESISTANCE);

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "krasyrum:blocks/marble",
+    "side": "krasyrum:blocks/marble",
+    "top": "krasyrum:blocks/marble"
+  }
+}

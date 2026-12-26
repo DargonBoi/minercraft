@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:thermal_ice",
+  "result": {
+    "id": "krasyrum:thermal_ice_bricks"
+  }
+}

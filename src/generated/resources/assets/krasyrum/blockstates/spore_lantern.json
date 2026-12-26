@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "krasyrum:block/spore_lantern"
+    },
+    "hanging=true": {
+      "model": "krasyrum:block/spore_lantern_hanging"
+    }
+  }
+}

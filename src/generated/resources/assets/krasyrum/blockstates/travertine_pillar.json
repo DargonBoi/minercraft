@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "krasyrum:block/travertine_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "krasyrum:block/travertine_pillar"
+    },
+    "axis=z": {
+      "model": "krasyrum:block/travertine_pillar",
+      "x": 90
+    }
+  }
+}

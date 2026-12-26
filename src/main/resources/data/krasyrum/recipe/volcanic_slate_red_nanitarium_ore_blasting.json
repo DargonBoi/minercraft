@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:blasting",
-  "ingredient": "krasyrum:volcanic_slate_red_nanitarium_ore",
-  "result": {
-    "id": "krasyrum:red_nanitarium_ingot"
-  },
-  "experience": 5.0,
-  "cookingtime": 60
-}

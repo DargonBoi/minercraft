@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_fence_gate",
+  "textures": {
+    "texture": "krasyrum:blocks/calcified_planks"
+  }
+}

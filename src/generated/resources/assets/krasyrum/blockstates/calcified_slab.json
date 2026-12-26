@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/calcified_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/calcified_planks"
+    },
+    "type=top": {
+      "model": "krasyrum:block/calcified_slab_top"
+    }
+  }
+}

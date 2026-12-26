@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/into_the_cathedrals",
+  "criteria": {
+    "cryo_thermal_caverns": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:cryo_thermal_caverns"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.cryo_thermal_caverns.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:thermal_ice"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.cryo_thermal_caverns.title"
+    }
+  },
+  "requirements": [
+    [
+      "cryo_thermal_caverns"
+    ]
+  ]
+}

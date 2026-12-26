@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "krasyrum:blocks/polished_mirror_slate",
+    "side": "krasyrum:blocks/polished_mirror_slate",
+    "top": "krasyrum:blocks/polished_mirror_slate"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/darkwood_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/darkwood_planks"
+    },
+    "type=top": {
+      "model": "krasyrum:block/darkwood_slab_top"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "krasyrum:blocks/calcified_log_side",
+    "side": "krasyrum:blocks/calcified_log_side"
+  }
+}

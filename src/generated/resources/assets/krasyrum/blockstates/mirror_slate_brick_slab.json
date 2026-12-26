@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/mirror_slate_brick_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/mirror_slate_bricks"
+    },
+    "type=top": {
+      "model": "krasyrum:block/mirror_slate_brick_slab_top"
+    }
+  }
+}

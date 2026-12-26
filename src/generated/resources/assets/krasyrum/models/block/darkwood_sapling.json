@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "krasyrum:blocks/darkwood_sapling"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:polished_alabaster_from_weathered_alabaster_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_weathered_alabaster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:weathered_alabaster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_weathered_alabaster"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:polished_alabaster_from_weathered_alabaster_stonecutting"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "krasyrum:blocks/calcified_planks",
+    "side": "krasyrum:blocks/calcified_planks",
+    "top": "krasyrum:blocks/calcified_planks"
+  }
+}

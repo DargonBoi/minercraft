@@ -1,0 +1,46 @@
+{
+  "parent": "krasyrum:krasyrum/forage_mushrooms",
+  "criteria": {
+    "has_broth": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:glowing_fungal_broth"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_stew": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:sporefen_medley_stew"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.cook_stews.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:sporefen_medley_stew"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.cook_stews.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_stew"
+    ],
+    [
+      "has_broth"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

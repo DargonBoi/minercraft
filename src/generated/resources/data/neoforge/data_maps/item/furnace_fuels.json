@@ -1,0 +1,88 @@
+{
+  "values": {
+    "krasyrum:calcified_button": {
+      "burn_time": 100
+    },
+    "krasyrum:calcified_door": {
+      "burn_time": 200
+    },
+    "krasyrum:calcified_fence": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_fence_gate": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_log": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_planks": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_pressure_plate": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_slab": {
+      "burn_time": 150
+    },
+    "krasyrum:calcified_stairs": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_trapdoor": {
+      "burn_time": 300
+    },
+    "krasyrum:calcified_wood": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_button": {
+      "burn_time": 100
+    },
+    "krasyrum:darkwood_door": {
+      "burn_time": 200
+    },
+    "krasyrum:darkwood_fence": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_fence_gate": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_log": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_planks": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_pressure_plate": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_sapling": {
+      "burn_time": 100
+    },
+    "krasyrum:darkwood_slab": {
+      "burn_time": 150
+    },
+    "krasyrum:darkwood_stairs": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_trapdoor": {
+      "burn_time": 300
+    },
+    "krasyrum:darkwood_wood": {
+      "burn_time": 300
+    },
+    "krasyrum:karst_sapling": {
+      "burn_time": 100
+    },
+    "krasyrum:stripped_calcified_log": {
+      "burn_time": 300
+    },
+    "krasyrum:stripped_calcified_wood": {
+      "burn_time": 300
+    },
+    "krasyrum:stripped_darkwood_log": {
+      "burn_time": 300
+    },
+    "krasyrum:stripped_darkwood_wood": {
+      "burn_time": 300
+    }
+  }
+}

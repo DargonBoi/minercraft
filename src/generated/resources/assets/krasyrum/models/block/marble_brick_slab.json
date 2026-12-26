@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "krasyrum:blocks/marble_bricks",
+    "side": "krasyrum:blocks/marble_bricks",
+    "top": "krasyrum:blocks/marble_bricks"
+  }
+}

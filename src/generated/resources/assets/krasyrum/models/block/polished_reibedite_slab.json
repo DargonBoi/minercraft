@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "krasyrum:blocks/polished_reibedite",
+    "side": "krasyrum:blocks/polished_reibedite",
+    "top": "krasyrum:blocks/polished_reibedite"
+  }
+}

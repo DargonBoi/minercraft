@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:polished_mirror_slate",
+  "result": {
+    "count": 2,
+    "id": "krasyrum:mirror_slate_brick_slab"
+  }
+}

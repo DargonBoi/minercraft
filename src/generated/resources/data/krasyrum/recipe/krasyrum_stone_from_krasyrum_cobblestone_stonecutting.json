@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:krasyrum_cobblestone",
+  "result": {
+    "id": "krasyrum:krasyrum_stone"
+  }
+}

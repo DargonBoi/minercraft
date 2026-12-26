@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "krasyrum:polished_marble",
+  "result": {
+    "id": "krasyrum:polished_marble_wall"
+  }
+}

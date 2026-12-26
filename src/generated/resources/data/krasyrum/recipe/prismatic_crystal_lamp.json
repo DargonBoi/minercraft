@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "krasyrum:luminous_gills",
+    "S": "krasyrum:prismatic_shard"
+  },
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "result": {
+    "id": "krasyrum:prismatic_crystal_lamp"
+  }
+}

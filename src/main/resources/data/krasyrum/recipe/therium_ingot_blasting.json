@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:blasting",
-  "ingredient": "krasyrum:raw_therium",
-  "result": {
-    "id": "krasyrum:therium_ingot"
-  },
-  "experience": 2.0,
-  "cookingtime": 160
-}

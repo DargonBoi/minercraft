@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_luminous_spore_pod": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:luminous_spore_pod"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:spore_lantern"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_luminous_spore_pod"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:spore_lantern"
+    ]
+  }
+}

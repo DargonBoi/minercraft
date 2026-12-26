@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_left_open",
+  "textures": {
+    "bottom": "krasyrum:blocks/darkwood_door_bottom",
+    "top": "krasyrum:blocks/darkwood_door_top"
+  }
+}

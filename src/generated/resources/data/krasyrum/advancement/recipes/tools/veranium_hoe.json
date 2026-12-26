@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:veranium_hoe"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_veranium_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:veranium_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_veranium_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:veranium_hoe"
+    ]
+  }
+}

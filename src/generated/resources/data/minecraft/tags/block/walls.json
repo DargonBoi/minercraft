@@ -1,0 +1,24 @@
+{
+  "values": [
+    "krasyrum:reibedite_wall",
+    "krasyrum:polished_reibedite_wall",
+    "krasyrum:reibedite_brick_wall",
+    "krasyrum:cobbled_reibedite_wall",
+    "krasyrum:volcanic_slate_wall",
+    "krasyrum:polished_volcanic_slate_wall",
+    "krasyrum:volcanic_slate_brick_wall",
+    "krasyrum:alabaster_wall",
+    "krasyrum:polished_alabaster_wall",
+    "krasyrum:alabaster_brick_wall",
+    "krasyrum:travertine_wall",
+    "krasyrum:polished_travertine_wall",
+    "krasyrum:travertine_brick_wall",
+    "krasyrum:marble_wall",
+    "krasyrum:polished_marble_wall",
+    "krasyrum:marble_brick_wall",
+    "krasyrum:mirror_slate_wall",
+    "krasyrum:polished_mirror_slate_wall",
+    "krasyrum:mirror_slate_brick_wall",
+    "krasyrum:thermal_ice_brick_wall"
+  ]
+}

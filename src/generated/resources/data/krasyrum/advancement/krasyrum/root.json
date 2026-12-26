@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "entered_krasyrum": {
+      "conditions": {
+        "to": "krasyrum:krasyrum"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "background": "krasyrum:blocks/polished_reibedite",
+    "description": {
+      "translate": "advancement.krasyrum.root.description"
+    },
+    "icon": {
+      "id": "krasyrum:travertine"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered_krasyrum"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

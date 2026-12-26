@@ -1,0 +1,44 @@
+{
+  "parent": "krasyrum:krasyrum/mine_ruby",
+  "criteria": {
+    "has_raw_blue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:raw_blue_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_raw_red": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:raw_red_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.mine_nanitarium.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:raw_blue_nanitarium"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.mine_nanitarium.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_blue",
+      "has_raw_red"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

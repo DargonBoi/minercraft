@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "krasyrum:blocks/prismatic_crystal_lamp"
+  }
+}

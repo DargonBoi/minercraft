@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "krasyrum:block/alabaster_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "krasyrum:block/alabaster_pillar"
+    },
+    "axis=z": {
+      "model": "krasyrum:block/alabaster_pillar",
+      "x": 90
+    }
+  }
+}

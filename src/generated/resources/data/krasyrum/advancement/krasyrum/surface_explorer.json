@@ -1,0 +1,99 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "alabaster_karst": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:alabaster_karst"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "krasyrum": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:krasyrum"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "krasyrum_dark_forest": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:krasyrum_dark_forest"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "krasyrum_hot_spot": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:krasyrum_hot_spot"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "sporewood_thicket": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:sporewood_thicket"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "sunken_sporefen": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:sunken_sporefen"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "verdant_karst_spires": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:verdant_karst_spires"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.surface_explorer.description"
+    },
+    "frame": "goal",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:krasyrum_stone"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.surface_explorer.title"
+    }
+  },
+  "requirements": [
+    [
+      "krasyrum"
+    ],
+    [
+      "krasyrum_hot_spot"
+    ],
+    [
+      "krasyrum_dark_forest"
+    ],
+    [
+      "alabaster_karst"
+    ],
+    [
+      "verdant_karst_spires"
+    ],
+    [
+      "sunken_sporefen"
+    ],
+    [
+      "sporewood_thicket"
+    ]
+  ]
+}

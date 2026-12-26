@@ -19,6 +19,16 @@ public class ModIngots {
 
     public static final DeferredItem<Item> PRISMATIC_SHARD = ItemRegisters.registerItem("prismatic_shard", props -> props);
 
+    public static final DeferredItem<Item> DARKWOOD_HANDLE = ItemRegisters.registerItem("darkwood_handle", props -> props);
+
+    public static final DeferredItem<Item> BLUE_NANITARIUM_SHARD = ItemRegisters.registerItem("blue_nanitarium_shard", Item.Properties::fireResistant);
+
+    public static final DeferredItem<Item> RED_NANITARIUM_SHARD = ItemRegisters.registerItem("red_nanitarium_shard", Item.Properties::fireResistant);
+
+    public static final DeferredItem<Item> VERANIUM_SHARD = ItemRegisters.registerItem("veranium_shard", Item.Properties::fireResistant);
+
+    public static final DeferredItem<Item> THERIUM_SHARD = ItemRegisters.registerItem("therium_shard", Item.Properties::fireResistant);
+
     public static void register() {
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");

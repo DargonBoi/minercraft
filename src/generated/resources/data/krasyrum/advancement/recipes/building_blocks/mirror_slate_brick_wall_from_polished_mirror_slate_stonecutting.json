@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_mirror_slate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:polished_mirror_slate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:mirror_slate_brick_wall_from_polished_mirror_slate_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_mirror_slate"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:mirror_slate_brick_wall_from_polished_mirror_slate_stonecutting"
+    ]
+  }
+}

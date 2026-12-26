@@ -1,0 +1,60 @@
+{
+  "parent": "krasyrum:krasyrum/surface_explorer",
+  "criteria": {
+    "abyssal_mycelium_grottoes": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:abyssal_mycelium_grottoes"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "alabaster_crystal_vaults": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:alabaster_crystal_vaults"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "magma_vein_caldera": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:magma_vein_caldera"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "root_bound_hollows": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:root_bound_hollows"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.into_the_cathedrals.description"
+    },
+    "frame": "task",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:volcanic_slate"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.into_the_cathedrals.title"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_mycelium_grottoes",
+      "alabaster_crystal_vaults",
+      "magma_vein_caldera",
+      "root_bound_hollows"
+    ]
+  ]
+}

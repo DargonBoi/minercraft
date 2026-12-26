@@ -1,0 +1,45 @@
+{
+  "parent": "krasyrum:krasyrum/root",
+  "criteria": {
+    "has_prismatic": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:prismatic_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_selenite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:selenite_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.harvest_crystals.description"
+    },
+    "icon": {
+      "id": "krasyrum:prismatic_shard"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.harvest_crystals.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_selenite"
+    ],
+    [
+      "has_prismatic"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

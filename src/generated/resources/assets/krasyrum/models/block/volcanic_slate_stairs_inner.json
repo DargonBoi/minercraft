@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "krasyrum:blocks/volcanic_slate_top",
+    "side": "krasyrum:blocks/volcanic_slate_side",
+    "top": "krasyrum:blocks/volcanic_slate_top"
+  }
+}

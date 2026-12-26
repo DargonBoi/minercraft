@@ -1,0 +1,110 @@
+{
+  "parent": "krasyrum:krasyrum/cryo_thermal_caverns",
+  "criteria": {
+    "abyssal_mycelium_grottoes": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:abyssal_mycelium_grottoes"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "alabaster_crystal_vaults": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:alabaster_crystal_vaults"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "cryo_thermal_caverns": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:cryo_thermal_caverns"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "drowned_abyssal_aquifers": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:drowned_abyssal_aquifers"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "magma_vein_caldera": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:magma_vein_caldera"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "petrified_rib_vaults": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:petrified_rib_vaults"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "prismatic_geode_rifts": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:prismatic_geode_rifts"
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "root_bound_hollows": {
+      "conditions": {
+        "player": {
+          "biomes": "krasyrum:root_bound_hollows"
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.krasyrum.deep_spelunker.description"
+    },
+    "frame": "challenge",
+    "hidden": false,
+    "icon": {
+      "id": "krasyrum:prismatic_crystal_lamp"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.krasyrum.deep_spelunker.title"
+    }
+  },
+  "requirements": [
+    [
+      "abyssal_mycelium_grottoes"
+    ],
+    [
+      "magma_vein_caldera"
+    ],
+    [
+      "root_bound_hollows"
+    ],
+    [
+      "alabaster_crystal_vaults"
+    ],
+    [
+      "cryo_thermal_caverns"
+    ],
+    [
+      "prismatic_geode_rifts"
+    ],
+    [
+      "drowned_abyssal_aquifers"
+    ],
+    [
+      "petrified_rib_vaults"
+    ]
+  ]
+}

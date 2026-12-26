@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "krasyrum:blocks/fungal_stem",
+    "side": "krasyrum:blocks/fungal_stem"
+  }
+}

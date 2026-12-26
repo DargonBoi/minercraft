@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": "krasyrum:luminous_gills",
+    "S": "krasyrum:selenite_shard"
+  },
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "result": {
+    "id": "krasyrum:selenite_lamp"
+  }
+}

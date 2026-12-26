@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "krasyrum:block/alabaster_brick_slab"
+    },
+    "type=double": {
+      "model": "krasyrum:block/alabaster_bricks"
+    },
+    "type=top": {
+      "model": "krasyrum:block/alabaster_brick_slab_top"
+    }
+  }
+}

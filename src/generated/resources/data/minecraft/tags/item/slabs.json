@@ -1,0 +1,27 @@
+{
+  "values": [
+    "krasyrum:darkwood_slab",
+    "krasyrum:calcified_slab",
+    "krasyrum:fungal_slab",
+    "krasyrum:reibedite_slab",
+    "krasyrum:polished_reibedite_slab",
+    "krasyrum:reibedite_brick_slab",
+    "krasyrum:cobbled_reibedite_slab",
+    "krasyrum:volcanic_slate_slab",
+    "krasyrum:polished_volcanic_slate_slab",
+    "krasyrum:volcanic_slate_brick_slab",
+    "krasyrum:alabaster_slab",
+    "krasyrum:polished_alabaster_slab",
+    "krasyrum:alabaster_brick_slab",
+    "krasyrum:travertine_slab",
+    "krasyrum:polished_travertine_slab",
+    "krasyrum:travertine_brick_slab",
+    "krasyrum:marble_slab",
+    "krasyrum:polished_marble_slab",
+    "krasyrum:marble_brick_slab",
+    "krasyrum:mirror_slate_slab",
+    "krasyrum:polished_mirror_slate_slab",
+    "krasyrum:mirror_slate_brick_slab",
+    "krasyrum:thermal_ice_brick_slab"
+  ]
+}

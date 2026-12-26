@@ -1,0 +1,32 @@
+{
+  "parent": "krasyrum:krasyrum/mine_titanium",
+  "criteria": {
+    "has_ruby": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:ruby"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.mine_ruby.description"
+    },
+    "icon": {
+      "id": "krasyrum:ruby"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.mine_ruby.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_ruby"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

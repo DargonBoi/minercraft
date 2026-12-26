@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_darkwood_planks": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:darkwood_planks"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:darkwood_handle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_darkwood_planks"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:darkwood_handle"
+    ]
+  }
+}
