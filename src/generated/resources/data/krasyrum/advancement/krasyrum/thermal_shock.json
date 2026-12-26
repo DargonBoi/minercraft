@@ -1,0 +1,76 @@
+{
+  "parent": "krasyrum:krasyrum/mine_nanitarium",
+  "criteria": {
+    "crushed_blue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:crushed_blue_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crushed_red": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:crushed_red_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crushed_therium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:crushed_therium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crushed_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:crushed_tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "crushed_veranium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:crushed_veranium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.thermal_shock.description"
+    },
+    "icon": {
+      "id": "krasyrum:crushed_blue_nanitarium"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.thermal_shock.title"
+    }
+  },
+  "requirements": [
+    [
+      "crushed_blue",
+      "crushed_red",
+      "crushed_veranium",
+      "crushed_therium",
+      "crushed_tungsten"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

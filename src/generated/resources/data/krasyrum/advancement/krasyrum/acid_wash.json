@@ -1,0 +1,76 @@
+{
+  "parent": "krasyrum:krasyrum/thermal_shock",
+  "criteria": {
+    "purified_blue": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:purified_blue_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "purified_red": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:purified_red_nanitarium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "purified_therium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:purified_therium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "purified_tungsten": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:purified_tungsten"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "purified_veranium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:purified_veranium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.acid_wash.description"
+    },
+    "icon": {
+      "id": "krasyrum:purified_blue_nanitarium"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.acid_wash.title"
+    }
+  },
+  "requirements": [
+    [
+      "purified_blue",
+      "purified_red",
+      "purified_veranium",
+      "purified_therium",
+      "purified_tungsten"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -19,6 +19,10 @@ public class ModIngots {
             props -> new BucketItem(ModFluids.SOURCE_BOILING_WATER.get(),
                     props.craftRemainder(Items.BUCKET).stacksTo(1)));
 
+    public static final DeferredItem<Item> ACID_BUCKET = Krasyrum.ITEMS.registerItem("acid_bucket",
+            props -> new BucketItem(ModFluids.SOURCE_SULFURIC_ACID.get(),
+                    props.craftRemainder(Items.BUCKET).stacksTo(1)));
+
     public static final DeferredItem<Item> SELENITE_SHARD = ItemRegisters.registerItem("selenite_shard",
             props -> props.trimMaterial(ModTrimDataProvider.SELENITE));
 

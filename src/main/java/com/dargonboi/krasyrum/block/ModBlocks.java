@@ -74,6 +74,10 @@ public class ModBlocks {
             props -> new LiquidBlock(ModFluids.SOURCE_BOILING_WATER.get(), props),
             () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER));
 
+    public static final DeferredBlock<LiquidBlock> SULFURIC_ACID_BLOCK = Krasyrum.BLOCKS.registerBlock("sulfuric_acid_block",
+            props -> new LiquidBlock(ModFluids.SOURCE_SULFURIC_ACID.get(), props),
+            () -> BlockBehaviour.Properties.ofFullCopy(Blocks.WATER).lightLevel(state -> 3));
+
     public static final DeferredBlock<KrasyrumMushroomBlock> RED_KRASYRUM_MUSHROOM =
             registerMushroom("red_krasyrum_mushroom", MapColor.COLOR_RED, true);
 
@@ -102,6 +106,7 @@ public class ModBlocks {
 
     public static DeferredBlock<SaplingBlock> DARKWOOD_SAPLING;
     public static DeferredBlock<SaplingBlock> KARST_SAPLING;
+    public static DeferredBlock<TungstenCrucibleBlock> TUNGSTEN_CRUCIBLE;
 
     private static DeferredBlock<KrasyrumMushroomBlock> registerMushroom(String name, MapColor color, boolean edible) {
         DeferredBlock<KrasyrumMushroomBlock> block = Krasyrum.BLOCKS.registerBlock(name,
@@ -150,6 +155,7 @@ public class ModBlocks {
 
         // Geothermal palette & interactive vents
         BlockRegisters.registerBlock("travertine", props -> new Block(props.mapColor(MapColor.SAND).strength(2.5f, 6.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
+        BlockRegisters.registerBlock("acid_sinter", props -> new Block(props.mapColor(MapColor.COLOR_YELLOW).strength(2.2f, 5.5f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("sulfur_crusted_reibedite", props -> new Block(props.mapColor(MapColor.COLOR_YELLOW).strength(16f, 1200f).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("ochre_microbial_crust", props -> new Block(props.mapColor(MapColor.TERRACOTTA_YELLOW).strength(2.0f, 5.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
         BlockRegisters.registerBlock("rust_microbial_crust", props -> new Block(props.mapColor(MapColor.TERRACOTTA_ORANGE).strength(2.0f, 5.0f).sound(SoundType.CALCITE).requiresCorrectToolForDrops()));
@@ -258,6 +264,9 @@ public class ModBlocks {
                 props -> new SaplingBlock(DARKWOOD_GROWER, props.mapColor(MapColor.COLOR_BLUE).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
         KARST_SAPLING = BlockRegisters.registerBlock("karst_sapling",
                 props -> new SaplingBlock(KARST_GROWER, props.mapColor(MapColor.COLOR_GREEN).noCollision().randomTicks().instabreak().sound(SoundType.GRASS).pushReaction(PushReaction.DESTROY)));
+
+        TUNGSTEN_CRUCIBLE = BlockRegisters.registerBlock("tungsten_crucible",
+                props -> new TungstenCrucibleBlock(props.mapColor(MapColor.COLOR_GRAY).strength(10f, 800f).sound(SoundType.NETHERITE_BLOCK).requiresCorrectToolForDrops().noOcclusion().lightLevel(state -> state.getValue(TungstenCrucibleBlock.LIT) ? 12 : 0)));
 
         ModBuildingBlocks.register();
     }

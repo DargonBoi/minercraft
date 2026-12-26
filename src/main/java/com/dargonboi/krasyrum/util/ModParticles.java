@@ -36,6 +36,9 @@ public class ModParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> POND_MIST =
             PARTICLE_TYPES.register("pond_mist", () -> new SimpleParticleType(false));
 
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> ACID_MIST =
+            PARTICLE_TYPES.register("acid_mist", () -> new SimpleParticleType(false));
+
     public static void register(IEventBus eventBus) {
         PARTICLE_TYPES.register(eventBus);
     }

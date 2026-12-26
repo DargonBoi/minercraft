@@ -17,6 +17,31 @@ public class ModAttachments {
             () -> AttachmentType.builder(() -> 0).build()
     );
 
+    public static final Supplier<AttachmentType<Integer>> SULFURIC_ACID_TICKS = ATTACHMENT_TYPES.register(
+            "sulfuric_acid_ticks",
+            () -> AttachmentType.builder(() -> 0).build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> SUPERHEAT_TICKS = ATTACHMENT_TYPES.register(
+            "superheat_ticks",
+            () -> AttachmentType.builder(() -> 0).build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> SUPERHEATED_REMAINING = ATTACHMENT_TYPES.register(
+            "superheated_remaining",
+            () -> AttachmentType.builder(() -> 0).build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> QUENCH_TICKS = ATTACHMENT_TYPES.register(
+            "quench_ticks",
+            () -> AttachmentType.builder(() -> 0).build()
+    );
+
+    public static final Supplier<AttachmentType<Integer>> ACID_WASH_TICKS = ATTACHMENT_TYPES.register(
+            "acid_wash_ticks",
+            () -> AttachmentType.builder(() -> 0).build()
+    );
+
     public static void register(IEventBus eventBus) {
         ATTACHMENT_TYPES.register(eventBus);
     }

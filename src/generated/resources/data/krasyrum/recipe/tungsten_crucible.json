@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": "krasyrum:refined_obsidian_ingot",
+    "T": "krasyrum:tungsten_ingot",
+    "V": "krasyrum:volcanic_slate"
+  },
+  "pattern": [
+    "T T",
+    "TOT",
+    "VVV"
+  ],
+  "result": {
+    "id": "krasyrum:tungsten_crucible"
+  }
+}

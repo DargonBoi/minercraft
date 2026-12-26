@@ -200,6 +200,17 @@ public class SteamMistParticle extends SingleQuadParticle {
                 0.86F, 0.90F, 0.95F,
                 false
         );
+
+        // Soft chartreuse-lime caustic mist (peak alpha 0.16..0.26, moderate size ~0.18..0.32)
+        public static final Preset ACID_MIST = new Preset(
+                38, 22,
+                0.16F, 0.26F,
+                0.18F, 1.30F,
+                -0.0004F, false,
+                0.010, 0.014,
+                0.76F, 0.88F, 0.30F,
+                false
+        );
     }
 
     public static class Provider implements ParticleProvider<SimpleParticleType> {

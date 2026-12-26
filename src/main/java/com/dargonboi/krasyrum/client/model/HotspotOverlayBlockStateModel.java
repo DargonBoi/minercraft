@@ -151,7 +151,8 @@ public class HotspotOverlayBlockStateModel implements DynamicBlockStateModel {
         FROST_CRUSTED_SLATE(20, 20, "frost_crusted_slate", true),
         AMBER_VEINED_SLATE(21, 21, "amber_veined_slate", true),
         MIRROR_SLATE(22, 22, "mirror_slate", true),
-        PRISMATIC_CRYSTAL_BLOCK(23, 23, "prismatic_crystal_block", true);
+        PRISMATIC_CRYSTAL_BLOCK(23, 23, "prismatic_crystal_block", true),
+        ACID_SINTER(24, 24, "acid_sinter", true);
 
         public static final int COUNT = values().length;
         public static final BlendMaterial[] VALUES = values();

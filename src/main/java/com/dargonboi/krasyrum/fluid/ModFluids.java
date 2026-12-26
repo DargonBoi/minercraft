@@ -28,6 +28,19 @@ public class ModFluids {
             .bucket(ModIngots.BOILING_WATER_BUCKET)
             .explosionResistance(200f);
 
+    public static final DeferredHolder<Fluid, FlowingFluid> SOURCE_SULFURIC_ACID = FLUIDS.register("sulfuric_acid_fluid",
+            () -> new SulfuricAcidFluid.Source(ModFluids.SULFURIC_ACID_FLUID_PROPERTIES));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_SULFURIC_ACID = FLUIDS.register("flowing_sulfuric_acid",
+            () -> new SulfuricAcidFluid.Flowing(ModFluids.SULFURIC_ACID_FLUID_PROPERTIES));
+
+    public static final BaseFlowingFluid.Properties SULFURIC_ACID_FLUID_PROPERTIES = new BaseFlowingFluid.Properties(
+            ModFluidTypes.SULFURIC_ACID_FLUID_TYPE, SOURCE_SULFURIC_ACID, FLOWING_SULFURIC_ACID)
+            .slopeFindDistance(3)
+            .levelDecreasePerBlock(1)
+            .block(ModBlocks.SULFURIC_ACID_BLOCK)
+            .bucket(ModIngots.ACID_BUCKET)
+            .explosionResistance(200f);
+
     public static void register(IEventBus eventBus) {
         FLUIDS.register(eventBus);
     }

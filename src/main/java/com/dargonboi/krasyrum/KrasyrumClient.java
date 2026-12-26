@@ -8,13 +8,16 @@ import com.dargonboi.krasyrum.fluid.ModFluids;
 import com.dargonboi.krasyrum.util.ModParticles;
 import com.dargonboi.krasyrum.util.fluid.BaseFluidType;
 import com.mojang.logging.LogUtils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
@@ -33,6 +36,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.joml.Vector3f;
 import org.slf4j.Logger;
 
@@ -48,6 +52,31 @@ public class KrasyrumClient {
 
     public KrasyrumClient() {
         NeoForge.EVENT_BUS.addListener(KrasyrumClient::onClientTick);
+        NeoForge.EVENT_BUS.addListener(KrasyrumClient::onItemTooltip);
+    }
+
+    private static void onItemTooltip(ItemTooltipEvent event) {
+        Identifier id = BuiltInRegistries.ITEM.getKey(event.getItemStack().getItem());
+        if (!Krasyrum.MODID.equals(id.getNamespace())) {
+            return;
+        }
+        String path = id.getPath();
+        switch (path) {
+            case "raw_blue_nanitarium", "raw_red_nanitarium", "raw_veranium", "raw_therium" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.raw_rare").withStyle(ChatFormatting.GRAY));
+            case "raw_tungsten" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.raw_tungsten").withStyle(ChatFormatting.GRAY));
+            case "crushed_blue_nanitarium", "crushed_red_nanitarium", "crushed_veranium", "crushed_therium", "crushed_tungsten" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.crushed_rare").withStyle(ChatFormatting.GRAY));
+            case "purified_blue_nanitarium", "purified_red_nanitarium", "purified_veranium", "purified_therium" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.purified_rare").withStyle(ChatFormatting.GRAY));
+            case "purified_tungsten" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.purified_tungsten").withStyle(ChatFormatting.GRAY));
+            case "tungsten_crucible" ->
+                    event.getToolTip().add(Component.translatable("tooltip.krasyrum.tungsten_crucible").withStyle(ChatFormatting.GRAY));
+            default -> {
+            }
+        }
     }
 
     @SubscribeEvent
@@ -58,6 +87,13 @@ public class KrasyrumClient {
                         new Vector3f(0x0D / 255f, 0x35 / 255f, 0x3A / 255f)
                 ),
                 ModFluidTypes.BOILING_WATER_FLUID_TYPE.get()
+        );
+        event.registerFluidType(
+                BaseFluidType.createClientExtensions(
+                        Identifier.fromNamespaceAndPath(Krasyrum.MODID, "textures/misc/in_sulfuric_acid.png"),
+                        new Vector3f(0x5F / 255f, 0x7A / 255f, 0x16 / 255f)
+                ),
+                ModFluidTypes.SULFURIC_ACID_FLUID_TYPE.get()
         );
     }
 
@@ -72,6 +108,16 @@ public class KrasyrumClient {
                 ),
                 ModFluids.SOURCE_BOILING_WATER,
                 ModFluids.FLOWING_BOILING_WATER
+        );
+        event.register(
+                new FluidModel.Unbaked(
+                        new Material(Identifier.fromNamespaceAndPath(Krasyrum.MODID, "blocks/sulfuric_acid_still")),
+                        new Material(Identifier.fromNamespaceAndPath(Krasyrum.MODID, "blocks/sulfuric_acid_flow")),
+                        new Material(Identifier.fromNamespaceAndPath(Krasyrum.MODID, "misc/in_sulfuric_acid")),
+                        FluidTintSources.constant(0xFFFFFFFF)
+                ),
+                ModFluids.SOURCE_SULFURIC_ACID,
+                ModFluids.FLOWING_SULFURIC_ACID
         );
     }
 
@@ -101,7 +147,9 @@ public class KrasyrumClient {
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.FOREST_FIREFLY));
         event.registerSpriteSet(ModParticles.POND_MIST.get(),
                 sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.POND_MIST));
-        LOGGER.info("[KrasyrumClient] Registered 8 custom particle providers.");
+        event.registerSpriteSet(ModParticles.ACID_MIST.get(),
+                sprites -> new SteamMistParticle.Provider(sprites, SteamMistParticle.Preset.ACID_MIST));
+        LOGGER.info("[KrasyrumClient] Registered 9 custom particle providers.");
     }
 
     private static void onClientTick(ClientTickEvent.Post event) {

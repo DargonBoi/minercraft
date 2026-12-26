@@ -145,6 +145,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("obsidian_block"),
                 block("geyser"),
                 block("hydrothermal_vent"),
+                block("tungsten_crucible"),
                 block("krasyrum_stone"),
                 block("krasyrum_cobblestone"),
                 block("weathered_ashstone"),
@@ -153,6 +154,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("overgrown_krasyrum_stone"),
                 block("withered_overgrown_reibedite"),
                 block("travertine"),
+                block("acid_sinter"),
                 block("sulfur_crusted_reibedite"),
                 block("ochre_microbial_crust"),
                 block("rust_microbial_crust"),
@@ -188,6 +190,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("raw_tungsten_block"),
                 block("therium_block"),
                 block("raw_therium_block"),
+                block("tungsten_crucible"),
                 block("tungsten_ore"),
                 block("volcanic_slate_tungsten_ore"),
                 block("frost_slate_tungsten_ore"),
@@ -275,7 +278,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 block("tungsten_block"),
                 block("raw_tungsten_block"),
                 block("therium_block"),
-                block("raw_therium_block")
+                block("raw_therium_block"),
+                block("tungsten_crucible")
         );
 
         tag(NEOFORGE_NEEDS_NETHERITE_TOOL).add(

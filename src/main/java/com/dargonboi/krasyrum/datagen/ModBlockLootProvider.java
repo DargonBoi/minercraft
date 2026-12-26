@@ -155,6 +155,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         silkOnly(Krasyrum.BLOCKMAP.get("thermal_ice_spike").get());
 
         // 7. Checkpoint A2 Storage Blocks & Deep Ores (Fortune + Silk Touch)
+        self(Krasyrum.BLOCKMAP.get("acid_sinter").get());
+        self(Krasyrum.BLOCKMAP.get("tungsten_crucible").get());
         self(Krasyrum.BLOCKMAP.get("tungsten_block").get());
         self(Krasyrum.BLOCKMAP.get("raw_tungsten_block").get());
         self(Krasyrum.BLOCKMAP.get("therium_block").get());

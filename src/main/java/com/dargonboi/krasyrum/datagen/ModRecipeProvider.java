@@ -386,6 +386,20 @@ public class ModRecipeProvider extends RecipeProvider {
                 ModTrimDataProvider.RIFT,
                 ResourceKey.create(Registries.RECIPE, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "rift_armor_trim_smithing"))
         );
+
+        // 13. Checkpoint B2: Tungsten Bootstrap (Blast Furnace ONLY, 240 ticks) + Tungsten Crucible recipe
+        blast(itm("purified_tungsten"), itm("tungsten_ingot"), 2.0F, 240,
+                Krasyrum.MODID + ":tungsten_ingot_from_purified_blasting", CookingBookCategory.MISC);
+
+        shaped(RecipeCategory.DECORATIONS, blk("tungsten_crucible"), 1)
+                .pattern("T T")
+                .pattern("TOT")
+                .pattern("VVV")
+                .define('T', itm("tungsten_ingot"))
+                .define('O', itm("refined_obsidian_ingot"))
+                .define('V', blk("volcanic_slate"))
+                .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
+                .save(this.output);
     }
 
     private void trimTemplateRecipes(Item template, Block slate, Item shard, String name) {

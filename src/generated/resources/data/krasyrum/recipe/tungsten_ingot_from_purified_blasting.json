@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 240,
+  "experience": 2.0,
+  "ingredient": "krasyrum:purified_tungsten",
+  "result": {
+    "id": "krasyrum:tungsten_ingot"
+  }
+}

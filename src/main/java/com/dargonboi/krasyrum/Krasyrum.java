@@ -1,5 +1,6 @@
 package com.dargonboi.krasyrum;
 
+import com.dargonboi.krasyrum.block.ModBlockEntities;
 import com.dargonboi.krasyrum.block.ModBlocks;
 import com.dargonboi.krasyrum.block.ModBuildingBlocks;
 import com.dargonboi.krasyrum.datagen.ModTrimDataProvider;
@@ -43,6 +44,7 @@ import com.dargonboi.krasyrum.world.feature.caves.DrownedAbyssalAquiferFeature;
 import com.dargonboi.krasyrum.world.feature.caves.PetrifiedRibVaultFeature;
 import com.dargonboi.krasyrum.world.feature.caves.PrismaticGeodeRiftFeature;
 import com.dargonboi.krasyrum.world.feature.darkforest.SporewoodUnderwaterFeature;
+import com.dargonboi.krasyrum.world.feature.hotspot.AcidBasinFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CalcifiedTreeFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalSeaStackFeature;
 import com.dargonboi.krasyrum.world.feature.hotspot.CoastalShorelineFeature;
@@ -147,6 +149,9 @@ public class Krasyrum {
 
     private static final DeferredHolder<Feature<?>, HotSpringFeature> HOT_SPRING = FEATURES.register("hot_spring",
             () -> new HotSpringFeature(NoneFeatureConfiguration.CODEC));
+
+    private static final DeferredHolder<Feature<?>, AcidBasinFeature> ACID_BASIN = FEATURES.register("acid_basin",
+            () -> new AcidBasinFeature(NoneFeatureConfiguration.CODEC));
 
     private static final DeferredHolder<Feature<?>, GeyserVentFeature> GEYSER_VENT = FEATURES.register("geyser_vent",
             () -> new GeyserVentFeature(NoneFeatureConfiguration.CODEC));
@@ -401,6 +406,7 @@ public class Krasyrum {
 
         ITEMS.register(bus);
         BLOCKS.register(bus);
+        ModBlockEntities.register(bus);
         ModCreativeTab.register(bus);
         ModEffects.register(bus);
         ModPotions.register(bus);

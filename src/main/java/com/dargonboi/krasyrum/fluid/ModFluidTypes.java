@@ -25,6 +25,19 @@ public class ModFluidTypes {
                     .canHydrate(true)
                     .canExtinguish(false));
 
+    public static final DeferredHolder<FluidType, FluidType> SULFURIC_ACID_FLUID_TYPE = register("sulfuric_acid_fluid",
+            FluidType.Properties.create()
+                    .lightLevel(3)
+                    .density(1400)
+                    .viscosity(1600)
+                    .temperature(340)
+                    .motionScale(0.010D)
+                    .isWaterLike(false)
+                    .canSwim(false)
+                    .supportsBoating(false)
+                    .canHydrate(false)
+                    .canExtinguish(false));
+
     private static DeferredHolder<FluidType, FluidType> register(String name, FluidType.Properties properties) {
         return FLUID_TYPES.register(name, () -> new BaseFluidType(properties));
     }

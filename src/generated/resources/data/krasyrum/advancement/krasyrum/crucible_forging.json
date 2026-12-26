@@ -1,0 +1,33 @@
+{
+  "parent": "krasyrum:krasyrum/acid_wash",
+  "criteria": {
+    "has_crucible": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:tungsten_crucible"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.crucible_forging.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "id": "krasyrum:tungsten_crucible"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.crucible_forging.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_crucible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -431,5 +431,22 @@
   "trim_material.krasyrum.selenite": "Selenite Material",
   "trim_material.krasyrum.prismatic": "Prismatic Material",
   "advancement.krasyrum.craft_trim.title": "Forged in Style",
-  "advancement.krasyrum.craft_trim.description": "Obtain a Caldera or Rift Armor Trim Smithing Template"
+  "advancement.krasyrum.craft_trim.description": "Obtain a Caldera or Rift Armor Trim Smithing Template",
+  "item.krasyrum.acid_bucket": "Sulfuric Acid Bucket",
+  "fluid_type.krasyrum.sulfuric_acid_fluid": "Sulfuric Acid",
+  "block.krasyrum.acid_sinter": "Acid Sinter",
+  "death.attack.sulfuric_acid": "%1$s dissolved in sulfuric acid",
+  "block.krasyrum.tungsten_crucible": "Tungsten Crucible",
+  "tooltip.krasyrum.raw_rare": "Superheat near magma, then quench on Thermal Ice — or water for shards",
+  "tooltip.krasyrum.raw_tungsten": "Superheat near magma, then quench on Thermal Ice to fracture",
+  "tooltip.krasyrum.crushed_rare": "Wash in Sulfuric Acid to purify",
+  "tooltip.krasyrum.purified_rare": "Forge in a heated Tungsten Crucible",
+  "tooltip.krasyrum.purified_tungsten": "Blast in a Blast Furnace or Tungsten Crucible",
+  "tooltip.krasyrum.tungsten_crucible": "Place over Lava or Magma to forge purified rare metals",
+  "advancement.krasyrum.thermal_shock.title": "Thermal Fracture",
+  "advancement.krasyrum.thermal_shock.description": "Fracture a superheated rare ore on Thermal Ice",
+  "advancement.krasyrum.acid_wash.title": "Caustic Refining",
+  "advancement.krasyrum.acid_wash.description": "Wash crushed rare ore in Sulfuric Acid",
+  "advancement.krasyrum.crucible_forging.title": "Crucible Forging",
+  "advancement.krasyrum.crucible_forging.description": "Craft a Tungsten Crucible to forge purified rare metals"
 }

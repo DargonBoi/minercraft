@@ -51,6 +51,7 @@ public class ModCreativeTab {
             "marble",
             "weathered_alabaster",
             "travertine",
+            "acid_sinter",
             "waterfall_mist_travertine",
             "selenite_block",
             "selenite_cluster",
@@ -85,6 +86,7 @@ public class ModCreativeTab {
             "geyser",
             "fumarole",
             "hydrothermal_vent",
+            "tungsten_crucible",
             // 4. Wood, Fungal Structures & Vegetation
             "calcified_log",
             "darkwood_log",
@@ -166,6 +168,7 @@ public class ModCreativeTab {
                     .icon(() -> new ItemStack(Krasyrum.ITEMMAP.get("blue_nanitarium_ingot").get()))
                     .displayItems((parameters, output) -> {
                         output.accept(ModIngots.BOILING_WATER_BUCKET.get());
+                        output.accept(ModIngots.ACID_BUCKET.get());
                         for (DeferredHolder<Item, ? extends Item> item : MATERIAL_TAB_ITEMS) {
                             output.accept(item.get());
                         }

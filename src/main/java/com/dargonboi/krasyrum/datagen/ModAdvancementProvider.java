@@ -265,5 +265,37 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
                 .addCriterion("has_rift", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get()))
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .save(saver, Krasyrum.MODID + ":krasyrum/craft_trim");
+
+        // Checkpoint B2: 3-Stage Refining Advancements
+        AdvancementHolder thermalShock = Advancement.Builder.advancement()
+                .parent(nanitarium)
+                .display(Krasyrum.ITEMMAP.get("crushed_blue_nanitarium").get(), title("thermal_shock"), desc("thermal_shock"),
+                        null, AdvancementType.TASK, true, true, false)
+                .addCriterion("crushed_blue", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("crushed_blue_nanitarium").get()))
+                .addCriterion("crushed_red", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("crushed_red_nanitarium").get()))
+                .addCriterion("crushed_veranium", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("crushed_veranium").get()))
+                .addCriterion("crushed_therium", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("crushed_therium").get()))
+                .addCriterion("crushed_tungsten", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("crushed_tungsten").get()))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(saver, Krasyrum.MODID + ":krasyrum/thermal_shock");
+
+        AdvancementHolder acidWash = Advancement.Builder.advancement()
+                .parent(thermalShock)
+                .display(Krasyrum.ITEMMAP.get("purified_blue_nanitarium").get(), title("acid_wash"), desc("acid_wash"),
+                        null, AdvancementType.TASK, true, true, false)
+                .addCriterion("purified_blue", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("purified_blue_nanitarium").get()))
+                .addCriterion("purified_red", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("purified_red_nanitarium").get()))
+                .addCriterion("purified_veranium", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("purified_veranium").get()))
+                .addCriterion("purified_therium", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("purified_therium").get()))
+                .addCriterion("purified_tungsten", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.ITEMMAP.get("purified_tungsten").get()))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(saver, Krasyrum.MODID + ":krasyrum/acid_wash");
+
+        Advancement.Builder.advancement()
+                .parent(acidWash)
+                .display(Krasyrum.BLOCKMAP.get("tungsten_crucible").get(), title("crucible_forging"), desc("crucible_forging"),
+                        null, AdvancementType.GOAL, true, true, false)
+                .addCriterion("has_crucible", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.BLOCKMAP.get("tungsten_crucible").get()))
+                .save(saver, Krasyrum.MODID + ":krasyrum/crucible_forging");
     }
 }

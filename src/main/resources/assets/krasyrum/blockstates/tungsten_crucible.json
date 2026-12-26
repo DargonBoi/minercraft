@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "krasyrum:block/tungsten_crucible"
+    },
+    "lit=true": {
+      "model": "krasyrum:block/tungsten_crucible_lit"
+    }
+  }
+}
