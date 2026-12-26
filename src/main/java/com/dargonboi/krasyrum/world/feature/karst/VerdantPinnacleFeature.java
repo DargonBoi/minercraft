@@ -145,10 +145,10 @@ public class VerdantPinnacleFeature extends Feature<NoneFeatureConfiguration> {
                             continue;
                         }
                         BlockPos pos = bladeBase.offset(dx, dy, dz);
-                        if (!level.ensureCanWrite(pos)) {
+                        if (!FeatureHelper.isInsideWriteBounds(level, pos)) {
                             continue;
                         }
-                        if (dy < -1 && !FeatureHelper.isOpenSpace(pos, level) && dy < -2) {
+                        if (dy < -2 && !FeatureHelper.isOpenSpace(pos, level)) {
                             continue;
                         }
 
@@ -163,6 +163,19 @@ public class VerdantPinnacleFeature extends Feature<NoneFeatureConfiguration> {
                         }
                         FeatureHelper.setBlockSafe(level, pos, chosen.defaultBlockState());
                         placedAny = true;
+
+                        if (dy == 0) {
+                            BlockPos.MutableBlockPos skirt = new BlockPos.MutableBlockPos();
+                            for (int d = 1; d <= 12; d++) {
+                                skirt.set(pos.getX(), pos.getY() - d, pos.getZ());
+                                if (!FeatureHelper.isInsideWriteBounds(level, skirt) || !FeatureHelper.isOpenSpace(skirt, level)) {
+                                    break;
+                                }
+                                double sn = FeatureHelper.smoothNoise2D((skirt.getX() + d * 0.3) * 0.3, (skirt.getZ() - d * 0.3) * 0.3, seed + i * 23L);
+                                Block sm = d <= 2 ? (sn > 0.2 ? travertine : slate) : (sn > 0.25 ? alabaster : (sn < -0.2 ? slate : travertine));
+                                FeatureHelper.setBlockSafe(level, skirt, sm.defaultBlockState());
+                            }
+                        }
 
                         if (dy >= 1 && dy <= 5) {
                             lowFlankBlocks.add(pos);

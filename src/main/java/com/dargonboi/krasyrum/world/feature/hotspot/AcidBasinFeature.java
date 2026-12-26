@@ -19,14 +19,18 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 /**
  * Generates realistic Sulfuric Acid Basins strictly inside {@code krasyrum_hot_spot}:
  * - Four weighted size tiers ({@link HotspotSizeTier}: S 43%, M 40%, L 14%, XL 3%).
+ * - Tries up to 4 candidate offsets per chunk while keeping ~24-block spacing from other acid pools.
  * - Asymmetric rotated ellipses perturbed by angular waves & low-frequency 2D noise.
- * - Full-footprint containment check (solid ground beneath/around every fluid cell,
- *   open air above surface to prevent cliff-wall slices).
+ * - Strict full-footprint containment on the fluid bowl (zero cliff leaks or floating acid),
+ *   while gently sealing minor 1-block undulations across the outer retaining lip.
  * - Concentric barren noise aprons: {@code acid_sinter} rim -> {@code sulfur_crusted_reibedite}
  *   -> barren {@code weathered_ashstone}, plus dead {@code calcified_log} stubs & outer fumaroles.
- *   Zero lush flora is placed anywhere on the acid rim.
  */
 public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
+
+    private static final int MIN_SURFACE_Y = 88;
+    private static final int MAX_SURFACE_Y = 172;
+    private static final int MIN_ACID_SPACING = 24;
 
     public AcidBasinFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -36,21 +40,68 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
-        BlockPos surface = context.origin().below();
+        BlockPos origin = context.origin();
 
-        if (surface.getY() < 103 || surface.getY() > 164) {
-            return false;
-        }
-        if (FeatureHelper.isOpenSpace(surface, level) || FeatureHelper.isOpenSpace(surface.below(), level)) {
-            return false;
-        }
+        Block acidBlock = ModBlocks.SULFURIC_ACID_BLOCK.get();
+        Block acidSinter = Krasyrum.BLOCKMAP.get("acid_sinter").get();
+        Block sulfurReib = Krasyrum.BLOCKMAP.get("sulfur_crusted_reibedite").get();
+        Block ashstone = Krasyrum.BLOCKMAP.get("weathered_ashstone").get();
+        Block reibedite = Krasyrum.BLOCKMAP.get("krasyrum_stone").get();
+        Block volcanicSlate = Krasyrum.BLOCKMAP.get("volcanic_slate").get();
+        Block fumarole = Krasyrum.BLOCKMAP.get("fumarole").get();
+        Block calcifiedLog = Krasyrum.BLOCKMAP.get("calcified_log").get();
 
+        // Try the placed origin first, then up to 3 nearby offsets inside the chunk
+        for (int attempt = 0; attempt < 4; attempt++) {
+            int ox = attempt == 0 ? origin.getX() : origin.getX() + random.nextInt(13) - 6;
+            int oz = attempt == 0 ? origin.getZ() : origin.getZ() + random.nextInt(13) - 6;
+            BlockPos surface = attempt == 0
+                    ? origin.below()
+                    : FeatureHelper.findSurfaceNear(level, ox, origin.getY(), oz, 8);
+            if (surface == null) {
+                continue;
+            }
+            if (surface.getY() < MIN_SURFACE_Y || surface.getY() > MAX_SURFACE_Y) {
+                continue;
+            }
+            if (!FeatureHelper.isInsideWriteBounds(level, surface)
+                    || !FeatureHelper.isInsideWriteBounds(level, surface.below())) {
+                continue;
+            }
+            if (FeatureHelper.isOpenSpace(surface, level) || FeatureHelper.isOpenSpace(surface.below(), level)) {
+                continue;
+            }
+            if (hasNearbyAcid(level, surface, MIN_ACID_SPACING, acidBlock)) {
+                continue;
+            }
+
+            if (tryPlaceBasin(level, random, surface, acidBlock, acidSinter, sulfurReib, ashstone,
+                    reibedite, volcanicSlate, fumarole, calcifiedLog)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean tryPlaceBasin(
+            WorldGenLevel level,
+            RandomSource random,
+            BlockPos surface,
+            Block acidBlock,
+            Block acidSinter,
+            Block sulfurReib,
+            Block ashstone,
+            Block reibedite,
+            Block volcanicSlate,
+            Block fumarole,
+            Block calcifiedLog
+    ) {
         HotspotSizeTier tier = HotspotSizeTier.roll(random);
         double baseR = switch (tier) {
             case SMALL -> 2.8 + random.nextDouble() * 0.9;
             case MEDIUM -> 4.6 + random.nextDouble() * 1.4;
             case LARGE -> 6.8 + random.nextDouble() * 1.8;
-            case EXTRA_LARGE -> 9.2 + random.nextDouble() * 2.0;
+            case EXTRA_LARGE -> 9.0 + random.nextDouble() * 1.8;
         };
         int maxDepth = switch (tier) {
             case SMALL -> 2;
@@ -73,11 +124,12 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
         int apronBound = poolBound + 5;
         int waterY = surface.getY();
 
-        // Pass 1: Strict full-footprint containment validation
+        // Pass 1: Strict containment on fluid bowl + 1-block retaining lip (nd <= 1.10).
+        // Outer decorative apron columns are NOT required to stay inside write bounds (skipped in Pass 2).
         for (int dx = -poolBound; dx <= poolBound; dx++) {
             for (int dz = -poolBound; dz <= poolBound; dz++) {
                 double nd = warpedNormDist(dx, dz, radX, radZ, cosR, sinR, p1, p2);
-                if (nd > 1.18) {
+                if (nd > 1.10) {
                     continue;
                 }
                 BlockPos col = new BlockPos(surface.getX() + dx, waterY, surface.getZ() + dz);
@@ -86,8 +138,8 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                         || !FeatureHelper.isInsideWriteBounds(level, col.below(maxDepth + 1))) {
                     return false;
                 }
-                // Fluid interior must have open air above waterY and solid rock beneath rim/basin
                 if (nd <= 0.96) {
+                    // Fluid interior must have open/replaceable air above surface and solid rock beneath bowl floor
                     if (!FeatureHelper.isOpenSpace(col.above(), level) && !level.getBlockState(col.above()).canBeReplaced()) {
                         return false;
                     }
@@ -95,23 +147,16 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                         return false;
                     }
                 } else {
-                    // Perimeter lip must be sturdy enough to contain fluid without floating spills
-                    if (FeatureHelper.isOpenSpace(col.below(2), level)) {
+                    // Retaining lip tolerates minor 1-block undulations (sealed in Pass 2);
+                    // only abort on true cliff drop-offs below bowl depth.
+                    if (FeatureHelper.isOpenSpace(col.below(maxDepth + 1), level)) {
                         return false;
                     }
                 }
             }
         }
 
-        Block acidBlock = ModBlocks.SULFURIC_ACID_BLOCK.get();
-        Block acidSinter = Krasyrum.BLOCKMAP.get("acid_sinter").get();
-        Block sulfurReib = Krasyrum.BLOCKMAP.get("sulfur_crusted_reibedite").get();
-        Block ashstone = Krasyrum.BLOCKMAP.get("weathered_ashstone").get();
-        Block reibedite = Krasyrum.BLOCKMAP.get("krasyrum_stone").get();
-        Block fumarole = Krasyrum.BLOCKMAP.get("fumarole").get();
-        Block calcifiedLog = Krasyrum.BLOCKMAP.get("calcified_log").get();
-
-        // Pass 2: Carve recessed acid bowl & lay concentric noise-driven barren aprons
+        // Pass 2: Carve recessed acid bowl, seal retaining lip dips, & lay concentric noise-driven barren aprons
         for (int dx = -apronBound; dx <= apronBound; dx++) {
             for (int dz = -apronBound; dz <= apronBound; dz++) {
                 int wx = surface.getX() + dx;
@@ -123,13 +168,15 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                 double n = FeatureHelper.smoothNoise2D(wx * 0.22, wz * 0.22, seed);
 
                 if (nd <= 0.96) {
-                    // Fluid interior with smooth parabolic bowl depth
                     double t = Mth.clamp(1.0 - nd / 0.96, 0.0, 1.0);
                     int depth = Math.max(1, (int) Math.round(1 + (maxDepth - 1) * Math.sqrt(t)));
 
-                    // Clear air directly above the pool surface (2-3 blocks, never leaving floating plants)
+                    // Clear air directly above the pool surface
                     for (int ay = 1; ay <= 3; ay++) {
                         BlockPos airPos = new BlockPos(wx, waterY + ay, wz);
+                        if (!FeatureHelper.isInsideWriteBounds(level, airPos)) {
+                            continue;
+                        }
                         BlockState st = level.getBlockState(airPos);
                         if (st.canBeReplaced() || !st.canOcclude()) {
                             FeatureHelper.setBlockSafe(level, airPos, Blocks.AIR.defaultBlockState());
@@ -145,13 +192,25 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                     Block floorBlock = (nd > 0.65 || n > 0.55) ? acidSinter : sulfurReib;
                     BlockPos floorPos = new BlockPos(wx, waterY - depth, wz);
                     FeatureHelper.setBlockSafe(level, floorPos, floorBlock.defaultBlockState());
-                    // Seal solid foundation underneath to stop cave leaks
                     BlockPos subPos = floorPos.below();
                     if (FeatureHelper.isInsideWriteBounds(level, subPos) && FeatureHelper.isOpenSpace(subPos, level)) {
                         FeatureHelper.setBlockSafe(level, subPos, reibedite.defaultBlockState());
                     }
                 } else {
-                    // Outer barren concentric rim & aprons (zero lush flora!)
+                    // Always seal inner retaining lip (nd <= 1.15) to absorb gentle 1-block rim dips with zero leaks
+                    if (nd <= 1.15) {
+                        for (int dy = 0; dy <= maxDepth + 1; dy++) {
+                            BlockPos wall = new BlockPos(wx, waterY - dy, wz);
+                            if (!FeatureHelper.isInsideWriteBounds(level, wall)) {
+                                continue;
+                            }
+                            if (dy == 0 || FeatureHelper.isOpenSpace(wall, level)) {
+                                Block seal = dy <= 1 ? acidSinter : volcanicSlate;
+                                FeatureHelper.setBlockSafe(level, wall, seal.defaultBlockState());
+                            }
+                        }
+                    }
+
                     double apronDist = nd + (n - 0.5) * 0.34;
                     if (apronDist > 1.78) {
                         continue;
@@ -160,11 +219,12 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                     if (surf == null) {
                         continue;
                     }
-                    // Strip any pre-existing lush flora on the acid apron
                     BlockPos above = surf.above();
-                    BlockState aboveSt = level.getBlockState(above);
-                    if (!aboveSt.isAir() && aboveSt.getFluidState().isEmpty() && !aboveSt.canOcclude()) {
-                        FeatureHelper.setBlockSafe(level, above, Blocks.AIR.defaultBlockState());
+                    if (FeatureHelper.isInsideWriteBounds(level, above)) {
+                        BlockState aboveSt = level.getBlockState(above);
+                        if (!aboveSt.isAir() && aboveSt.getFluidState().isEmpty() && !aboveSt.canOcclude()) {
+                            FeatureHelper.setBlockSafe(level, above, Blocks.AIR.defaultBlockState());
+                        }
                     }
 
                     Block rimBlock;
@@ -177,18 +237,10 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     FeatureHelper.setBlockSafe(level, surf, rimBlock.defaultBlockState());
 
-                    // Ensure liquid-tight inner rim wall
-                    if (nd <= 1.15) {
-                        for (int dy = 0; dy <= maxDepth; dy++) {
-                            BlockPos wall = new BlockPos(wx, waterY - dy, wz);
-                            if (FeatureHelper.isOpenSpace(wall, level)) {
-                                FeatureHelper.setBlockSafe(level, wall, dy <= 1 ? acidSinter.defaultBlockState() : reibedite.defaultBlockState());
-                            }
-                        }
-                    }
-
                     // Occasional outer fumarole vents & dead calcified log stubs (barren silhouette)
-                    if (apronDist >= 1.38 && apronDist <= 1.70 && level.getBlockState(above).isAir()) {
+                    if (apronDist >= 1.38 && apronDist <= 1.70
+                            && FeatureHelper.isInsideWriteBounds(level, above)
+                            && level.getBlockState(above).isAir()) {
                         if (random.nextFloat() < 0.035F && hasSolidBase(level, surf)) {
                             FeatureHelper.setBlockSafe(level, surf, fumarole.defaultBlockState());
                         } else if (random.nextFloat() < 0.022F && hasSolidBase(level, surf)) {
@@ -203,6 +255,28 @@ public class AcidBasinFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         return true;
+    }
+
+    private static boolean hasNearbyAcid(WorldGenLevel level, BlockPos center, int radius, Block acidBlock) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        int r2 = radius * radius;
+        for (int dx = -radius; dx <= radius; dx += 2) {
+            for (int dz = -radius; dz <= radius; dz += 2) {
+                if (dx * dx + dz * dz > r2) {
+                    continue;
+                }
+                for (int dy = -6; dy <= 6; dy += 3) {
+                    cursor.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+                    if (!FeatureHelper.isInsideWriteBounds(level, cursor)) {
+                        continue;
+                    }
+                    if (level.getBlockState(cursor).is(acidBlock)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     private static boolean hasSolidBase(WorldGenLevel level, BlockPos pos) {

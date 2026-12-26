@@ -89,6 +89,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
     ) {
         int anchorDepth = 2;
         long seed = random.nextLong();
+        if (dirY > 0 && !isBaseFootprintSupported(level, anchor, baseRadius * 1.15, 12)) {
+            return;
+        }
         for (int step = -anchorDepth; step < height; step++) {
             int yy = anchor.getY() + step * dirY;
             double t = Math.max(0.0, (double) step / height);
@@ -106,6 +109,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
                         }
                         Block chosen = step <= 1 ? baseStone : ((step + dx + dz) % 3 == 0 ? secondary : primary);
                         FeatureHelper.setBlockSafe(level, target, chosen.defaultBlockState());
+                        if (dirY > 0 && step == 0) {
+                            extendFoundationSkirt(level, target.getX(), target.getY() - 1, target.getZ(), 14, secondary, primary, baseStone, seed);
+                        }
                     }
                 }
             }
@@ -118,6 +124,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
     ) {
         int height = 8 + random.nextInt(8);
         double baseR = 2.4 + random.nextDouble() * 1.1;
+        if (!isBaseFootprintSupported(level, floorPos, baseR * 1.75, 12)) {
+            return false;
+        }
         long seed = random.nextLong();
         int flutes = 5 + random.nextInt(3);
         int buttresses = 3 + random.nextInt(3);
@@ -156,6 +165,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
                     double n = FeatureHelper.smoothNoise2D((pos.getX() + dy * 0.6) * 0.28, (pos.getZ() - dy * 0.4) * 0.28, seed);
                     Block block = dy <= 1 ? slate : (n > 0.34 ? marble : (dy <= 3 || n < -0.18 ? travertine : alabaster));
                     FeatureHelper.setBlockSafe(level, pos, block.defaultBlockState());
+                    if (dy == 0) {
+                        extendFoundationSkirt(level, pos.getX(), pos.getY() - 1, pos.getZ(), 16, alabaster, travertine, slate, seed);
+                    }
                 }
             }
         }
@@ -191,6 +203,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
 
         // Minimum 2.3–3.2 block mid-shaft radius so full-height pillars never pinch into thin needles
         double waistR = 2.3 + random.nextDouble() * 0.9;
+        if (!isBaseFootprintSupported(level, floorPos, waistR * 2.2, 12)) {
+            return false;
+        }
         int flutes = 6 + random.nextInt(4);
         double phase = random.nextDouble() * Math.PI * 2.0;
         buildMonumentalHourglassColumn(
@@ -268,6 +283,9 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     FeatureHelper.setBlockSafe(level, target, chosen.defaultBlockState());
 
+                    if (dy == 0) {
+                        extendFoundationSkirt(level, target.getX(), target.getY() - 1, target.getZ(), 16, alabaster, travertine, slate, seed);
+                    }
                     if (dy >= 1 && dy <= 5 && dist > threshold - 1.2) {
                         lowerButtressSurface.add(target);
                     }
@@ -282,7 +300,7 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
             }
             for (Direction dir : Direction.Plane.HORIZONTAL) {
                 BlockPos adj = skinPos.relative(dir);
-                if (!level.ensureCanWrite(adj) || !level.isEmptyBlock(adj)) {
+                if (!FeatureHelper.isInsideWriteBounds(level, adj) || !level.isEmptyBlock(adj)) {
                     continue;
                 }
                 if (roll < 0.035f && level.getBlockState(skinPos).isFaceSturdy(level, skinPos, dir)) {
@@ -341,7 +359,7 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
                     FeatureHelper.setBlockSafe(level, new BlockPos(centerFloor.getX() + dx, poolY - 2, centerFloor.getZ() + dz), alabaster.defaultBlockState());
                     if (dist > poolR + 0.5 && dist < poolR + 1.3 && random.nextFloat() < 0.16f) {
                         BlockPos cPos = new BlockPos(centerFloor.getX() + dx, poolY + 1, centerFloor.getZ() + dz);
-                        if (level.ensureCanWrite(cPos) && level.isEmptyBlock(cPos)) {
+                        if (FeatureHelper.isInsideWriteBounds(level, cPos) && level.isEmptyBlock(cPos)) {
                             FeatureHelper.setBlockSafe(level, cPos, seleniteCluster.defaultBlockState().setValue(AmethystClusterBlock.FACING, Direction.UP));
                         }
                     }
@@ -376,7 +394,7 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
                     continue;
                 }
                 cursor.set(midAirPos.getX() + dx, midAirPos.getY(), midAirPos.getZ() + dz);
-                if (!level.ensureCanWrite(cursor)) {
+                if (!FeatureHelper.isInsideWriteBounds(level, cursor)) {
                     continue;
                 }
                 BlockState state = level.getBlockState(cursor);
@@ -386,5 +404,61 @@ public class KarstColumnFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return false;
+    }
+
+    /**
+     * Checks 8 compass points around a pillar's flared base footprint so pillars skip extreme cliff chasms
+     * where one side drops more than {@code maxDrop} blocks below {@code floorPos}.
+     */
+    private boolean isBaseFootprintSupported(WorldGenLevel level, BlockPos floorPos, double radius, int maxDrop) {
+        int probeR = Math.max(2, Mth.floor(radius));
+        for (int i = 0; i < 8; i++) {
+            double ang = (Math.PI * 2.0 * i) / 8.0;
+            int px = floorPos.getX() + Mth.floor(Math.cos(ang) * probeR);
+            int pz = floorPos.getZ() + Mth.floor(Math.sin(ang) * probeR);
+            if (!FeatureHelper.isInsideWriteBounds(level, new BlockPos(px, floorPos.getY(), pz))) {
+                return false;
+            }
+            boolean foundSolid = false;
+            for (int down = -2; down <= maxDrop; down++) {
+                BlockPos p = new BlockPos(px, floorPos.getY() - down, pz);
+                if (!FeatureHelper.isInsideWriteBounds(level, p)) {
+                    return false;
+                }
+                if (!FeatureHelper.isOpenSpace(p, level)) {
+                    foundSolid = true;
+                    break;
+                }
+            }
+            if (!foundSolid) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Extends a pillar base column downward up to {@code maxDepth} blocks until meeting solid terrain,
+     * blending naturally with weathered alabaster, travertine, and karst slate so sloped bases never hover.
+     */
+    private void extendFoundationSkirt(
+            WorldGenLevel level, int x, int startY, int z, int maxDepth,
+            Block alabaster, Block travertine, Block slate, long seed
+    ) {
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int d = 0; d < maxDepth; d++) {
+            int y = startY - d;
+            cursor.set(x, y, z);
+            if (!FeatureHelper.isInsideWriteBounds(level, cursor)) {
+                break;
+            }
+            if (!FeatureHelper.isOpenSpace(cursor, level)) {
+                break;
+            }
+            double n = FeatureHelper.smoothNoise2D((x + d * 0.4) * 0.28, (z - d * 0.3) * 0.28, seed);
+            Block mat = d <= 1 ? (n > 0.22 ? travertine : slate)
+                    : (n > 0.25 ? alabaster : (n < -0.20 ? slate : travertine));
+            FeatureHelper.setBlockSafe(level, cursor, mat.defaultBlockState());
+        }
     }
 }
