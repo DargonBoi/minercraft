@@ -1,0 +1,76 @@
+{
+  "parent": "krasyrum:krasyrum/thermal_shock",
+  "criteria": {
+    "has_blue_band": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:blue_nanitarium_band"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_red_sigil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:red_nanitarium_sigil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_therium_conduit": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:therium_conduit"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_tungsten_ballast": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:tungsten_ballast"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_veranium_spark": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:veranium_spark_charm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.krasyrum.craft_charm.description"
+    },
+    "icon": {
+      "id": "krasyrum:blue_nanitarium_band"
+    },
+    "title": {
+      "translate": "advancement.krasyrum.craft_charm.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_blue_band",
+      "has_red_sigil",
+      "has_veranium_spark",
+      "has_therium_conduit",
+      "has_tungsten_ballast"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

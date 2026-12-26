@@ -297,5 +297,18 @@ public class ModAdvancementProvider implements AdvancementSubProvider {
                         null, AdvancementType.GOAL, true, true, false)
                 .addCriterion("has_crucible", InventoryChangeTrigger.TriggerInstance.hasItems(Krasyrum.BLOCKMAP.get("tungsten_crucible").get()))
                 .save(saver, Krasyrum.MODID + ":krasyrum/crucible_forging");
+
+        // Checkpoint B3: Craft a Krasyrum Charm
+        Advancement.Builder.advancement()
+                .parent(thermalShock)
+                .display(ModIngots.BLUE_NANITARIUM_BAND.get(), title("craft_charm"), desc("craft_charm"),
+                        null, AdvancementType.TASK, true, true, false)
+                .addCriterion("has_blue_band", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.BLUE_NANITARIUM_BAND.get()))
+                .addCriterion("has_red_sigil", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.RED_NANITARIUM_SIGIL.get()))
+                .addCriterion("has_veranium_spark", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.VERANIUM_SPARK_CHARM.get()))
+                .addCriterion("has_therium_conduit", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.THERIUM_CONDUIT.get()))
+                .addCriterion("has_tungsten_ballast", InventoryChangeTrigger.TriggerInstance.hasItems(ModIngots.TUNGSTEN_BALLAST.get()))
+                .requirements(AdvancementRequirements.Strategy.OR)
+                .save(saver, Krasyrum.MODID + ":krasyrum/craft_charm");
     }
 }

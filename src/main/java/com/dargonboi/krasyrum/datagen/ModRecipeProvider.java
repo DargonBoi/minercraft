@@ -400,6 +400,57 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('V', blk("volcanic_slate"))
                 .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
                 .save(this.output);
+
+        // 14. Checkpoint B3: Native Krasyrum Charms
+        shaped(RecipeCategory.MISC, ModIngots.BLUE_NANITARIUM_BAND.get(), 1)
+                .pattern("ISI")
+                .pattern("L L")
+                .pattern(" I ")
+                .define('I', Items.IRON_INGOT)
+                .define('S', ModIngots.BLUE_NANITARIUM_SHARD.get())
+                .define('L', Items.LEATHER)
+                .unlockedBy("has_blue_nanitarium_shard", has(ModIngots.BLUE_NANITARIUM_SHARD.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.MISC, ModIngots.RED_NANITARIUM_SIGIL.get(), 1)
+                .pattern("GTG")
+                .pattern("GSG")
+                .pattern(" G ")
+                .define('G', Items.GOLD_INGOT)
+                .define('T', Items.STRING)
+                .define('S', ModIngots.RED_NANITARIUM_SHARD.get())
+                .unlockedBy("has_red_nanitarium_shard", has(ModIngots.RED_NANITARIUM_SHARD.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.MISC, ModIngots.VERANIUM_SPARK_CHARM.get(), 1)
+                .pattern(" C ")
+                .pattern("QSQ")
+                .pattern("CQC")
+                .define('C', Items.COPPER_INGOT)
+                .define('Q', Items.QUARTZ)
+                .define('S', ModIngots.VERANIUM_SHARD.get())
+                .unlockedBy("has_veranium_shard", has(ModIngots.VERANIUM_SHARD.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.MISC, ModIngots.THERIUM_CONDUIT.get(), 1)
+                .pattern(" A ")
+                .pattern("LSL")
+                .pattern("ALA")
+                .define('A', Items.AMETHYST_SHARD)
+                .define('L', Items.LAPIS_LAZULI)
+                .define('S', ModIngots.THERIUM_SHARD.get())
+                .unlockedBy("has_therium_shard", has(ModIngots.THERIUM_SHARD.get()))
+                .save(this.output);
+
+        shaped(RecipeCategory.MISC, ModIngots.TUNGSTEN_BALLAST.get(), 1)
+                .pattern(" H ")
+                .pattern("TVT")
+                .pattern("TTT")
+                .define('H', Items.IRON_CHAIN)
+                .define('T', itm("tungsten_ingot"))
+                .define('V', blk("volcanic_slate"))
+                .unlockedBy("has_tungsten_ingot", has(itm("tungsten_ingot")))
+                .save(this.output);
     }
 
     private void trimTemplateRecipes(Item template, Block slate, Item shard, String name) {

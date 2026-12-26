@@ -1,6 +1,7 @@
 package com.dargonboi.krasyrum.util;
 
 import com.dargonboi.krasyrum.Krasyrum;
+import com.dargonboi.krasyrum.charm.CharmSlots;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -40,6 +41,15 @@ public class ModAttachments {
     public static final Supplier<AttachmentType<Integer>> ACID_WASH_TICKS = ATTACHMENT_TYPES.register(
             "acid_wash_ticks",
             () -> AttachmentType.builder(() -> 0).build()
+    );
+
+    public static final Supplier<AttachmentType<CharmSlots>> CHARM_SLOTS = ATTACHMENT_TYPES.register(
+            "charm_slots",
+            () -> AttachmentType.builder(() -> CharmSlots.EMPTY)
+                    .serialize(CharmSlots.MAP_CODEC)
+                    .sync(CharmSlots.STREAM_CODEC)
+                    .copyOnDeath()
+                    .build()
     );
 
     public static void register(IEventBus eventBus) {

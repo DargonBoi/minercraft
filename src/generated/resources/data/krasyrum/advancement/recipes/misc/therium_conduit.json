@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:therium_conduit"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_therium_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:therium_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_therium_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:therium_conduit"
+    ]
+  }
+}

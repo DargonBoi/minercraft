@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "Q": "minecraft:quartz",
+    "S": "krasyrum:veranium_shard"
+  },
+  "pattern": [
+    " C ",
+    "QSQ",
+    "CQC"
+  ],
+  "result": {
+    "id": "krasyrum:veranium_spark_charm"
+  }
+}

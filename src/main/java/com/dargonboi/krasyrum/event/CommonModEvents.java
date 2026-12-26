@@ -2,6 +2,8 @@ package com.dargonboi.krasyrum.event;
 
 import com.dargonboi.krasyrum.Krasyrum;
 import com.dargonboi.krasyrum.block.ModBlocks;
+import com.dargonboi.krasyrum.charm.CharmHelper;
+import com.dargonboi.krasyrum.command.KrasyrumCommands;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.item.ModEffects;
 import com.dargonboi.krasyrum.item.ModPotions;
@@ -40,9 +42,12 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
 import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
 import java.util.Map;
@@ -95,6 +100,39 @@ public class CommonModEvents {
             "crushed_therium", "purified_therium",
             "crushed_tungsten", "purified_tungsten"
     );
+
+    @SubscribeEvent
+    public static void onRegisterCommands(RegisterCommandsEvent event) {
+        KrasyrumCommands.register(event.getDispatcher());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        CharmHelper.applyModifiers(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        CharmHelper.applyModifiers(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        CharmHelper.applyModifiers(event.getEntity());
+    }
+
+    @SubscribeEvent
+    public static void onPickupXp(PlayerXpEvent.PickupXp event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide() || !CharmHelper.hasTheriumConduit(player)) {
+            return;
+        }
+        int baseXp = event.getOrb().getValue();
+        int boosted = CharmHelper.computeBoostedXp(baseXp, player.getRandom());
+        if (boosted != baseXp) {
+            event.getOrb().setValue(boosted);
+        }
+    }
 
     @SubscribeEvent
     public static void onRegisterBrewingRecipes(RegisterBrewingRecipesEvent event) {

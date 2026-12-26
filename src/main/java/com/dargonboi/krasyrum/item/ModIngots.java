@@ -54,9 +54,35 @@ public class ModIngots {
             "rift_armor_trim_smithing_template",
             props -> SmithingTemplateItem.createArmorTrimTemplate(props.rarity(Rarity.RARE)));
 
+    // Checkpoint B3: Native Krasyrum Charms (tools/armor tab only, stacksTo(1))
+    public static final DeferredItem<Item> BLUE_NANITARIUM_BAND = Krasyrum.ITEMS.registerItem(
+            "blue_nanitarium_band",
+            props -> new CharmItem(props.rarity(Rarity.UNCOMMON).fireResistant()));
+
+    public static final DeferredItem<Item> RED_NANITARIUM_SIGIL = Krasyrum.ITEMS.registerItem(
+            "red_nanitarium_sigil",
+            props -> new CharmItem(props.rarity(Rarity.UNCOMMON).fireResistant()));
+
+    public static final DeferredItem<Item> VERANIUM_SPARK_CHARM = Krasyrum.ITEMS.registerItem(
+            "veranium_spark_charm",
+            props -> new CharmItem(props.rarity(Rarity.UNCOMMON).fireResistant()));
+
+    public static final DeferredItem<Item> THERIUM_CONDUIT = Krasyrum.ITEMS.registerItem(
+            "therium_conduit",
+            props -> new CharmItem(props.rarity(Rarity.RARE).fireResistant()));
+
+    public static final DeferredItem<Item> TUNGSTEN_BALLAST = Krasyrum.ITEMS.registerItem(
+            "tungsten_ballast",
+            props -> new CharmItem(props.rarity(Rarity.RARE).fireResistant()));
+
     public static void register() {
         ModCreativeTab.MATERIAL_TAB_ITEMS.add(CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE);
         ModCreativeTab.MATERIAL_TAB_ITEMS.add(RIFT_ARMOR_TRIM_SMITHING_TEMPLATE);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(BLUE_NANITARIUM_BAND);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(RED_NANITARIUM_SIGIL);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(VERANIUM_SPARK_CHARM);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(THERIUM_CONDUIT);
+        ModCreativeTab.TOOLS_ARMOR_TAB_ITEMS.add(TUNGSTEN_BALLAST);
         ItemRegisters.registerItem("kyranium_handle", ModRarities::insane, true);
         ItemRegisters.registerItem("perfect_diamond");
         ItemRegisters.registerItem("compressed_netherite");

@@ -5,10 +5,13 @@ import com.dargonboi.krasyrum.client.model.HotspotOverlayBlockStateModel;
 import com.dargonboi.krasyrum.client.particle.SteamMistParticle;
 import com.dargonboi.krasyrum.fluid.ModFluidTypes;
 import com.dargonboi.krasyrum.fluid.ModFluids;
+import com.dargonboi.krasyrum.network.UnequipCharmPayload;
 import com.dargonboi.krasyrum.util.ModParticles;
 import com.dargonboi.krasyrum.util.fluid.BaseFluidType;
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.logging.LogUtils;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.FluidModel;
@@ -32,9 +35,11 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
+import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.joml.Vector3f;
@@ -49,6 +54,15 @@ public class KrasyrumClient {
             Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum_hot_spot"));
     private static final ResourceKey<Biome> DARK_FOREST_BIOME = ResourceKey.create(
             Registries.BIOME, Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum_dark_forest"));
+
+    public static final KeyMapping.Category KRASYRUM_KEY_CATEGORY = KeyMapping.Category.register(
+            Identifier.fromNamespaceAndPath(Krasyrum.MODID, "krasyrum"));
+
+    public static final KeyMapping UNEQUIP_CHARM_KEY = new KeyMapping(
+            "key.krasyrum.unequip_charm",
+            InputConstants.KEY_V,
+            KRASYRUM_KEY_CATEGORY
+    );
 
     public KrasyrumClient() {
         NeoForge.EVENT_BUS.addListener(KrasyrumClient::onClientTick);
@@ -74,9 +88,40 @@ public class KrasyrumClient {
                     event.getToolTip().add(Component.translatable("tooltip.krasyrum.purified_tungsten").withStyle(ChatFormatting.GRAY));
             case "tungsten_crucible" ->
                     event.getToolTip().add(Component.translatable("tooltip.krasyrum.tungsten_crucible").withStyle(ChatFormatting.GRAY));
+            case "blue_nanitarium_band" -> {
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.blue_nanitarium_band.1").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.blue_nanitarium_band.2").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
+            }
+            case "red_nanitarium_sigil" -> {
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.red_nanitarium_sigil.1").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.red_nanitarium_sigil.2").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
+            }
+            case "veranium_spark_charm" -> {
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.veranium_spark_charm.1").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.veranium_spark_charm.2").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.veranium_spark_charm.3").withStyle(ChatFormatting.RED));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
+            }
+            case "therium_conduit" -> {
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.therium_conduit.1").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.therium_conduit.2").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
+            }
+            case "tungsten_ballast" -> {
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.tungsten_ballast.1").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.tungsten_ballast.2").withStyle(ChatFormatting.GREEN));
+                event.getToolTip().add(Component.translatable("tooltip.krasyrum.charm.equip_hint").withStyle(ChatFormatting.GRAY));
+            }
             default -> {
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onRegisterKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(UNEQUIP_CHARM_KEY);
     }
 
     @SubscribeEvent
@@ -157,6 +202,11 @@ public class KrasyrumClient {
         ClientLevel level = mc.level;
         if (level == null || mc.player == null || mc.isPaused()) {
             return;
+        }
+        while (UNEQUIP_CHARM_KEY.consumeClick()) {
+            if (mc.screen == null) {
+                ClientPacketDistributor.sendToServer(new UnequipCharmPayload());
+            }
         }
         RandomSource random = level.getRandom();
         BlockPos playerPos = mc.player.blockPosition();

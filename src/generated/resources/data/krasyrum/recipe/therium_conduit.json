@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "L": "minecraft:lapis_lazuli",
+    "S": "krasyrum:therium_shard"
+  },
+  "pattern": [
+    " A ",
+    "LSL",
+    "ALA"
+  ],
+  "result": {
+    "id": "krasyrum:therium_conduit"
+  }
+}

@@ -43,7 +43,9 @@ public class ModModelProvider extends ModelProvider {
     private static final String[] A2_ITEMS = {
             "raw_tungsten", "crushed_tungsten", "purified_tungsten", "tungsten_shard",
             "caldera_armor_trim_smithing_template", "rift_armor_trim_smithing_template",
-            "acid_bucket"
+            "acid_bucket",
+            "blue_nanitarium_band", "red_nanitarium_sigil", "veranium_spark_charm",
+            "therium_conduit", "tungsten_ballast"
     };
 
     @Override
@@ -65,6 +67,11 @@ public class ModModelProvider extends ModelProvider {
             case "caldera_armor_trim_smithing_template" -> ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get();
             case "rift_armor_trim_smithing_template" -> ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get();
             case "acid_bucket" -> ModIngots.ACID_BUCKET.get();
+            case "blue_nanitarium_band" -> ModIngots.BLUE_NANITARIUM_BAND.get();
+            case "red_nanitarium_sigil" -> ModIngots.RED_NANITARIUM_SIGIL.get();
+            case "veranium_spark_charm" -> ModIngots.VERANIUM_SPARK_CHARM.get();
+            case "therium_conduit" -> ModIngots.THERIUM_CONDUIT.get();
+            case "tungsten_ballast" -> ModIngots.TUNGSTEN_BALLAST.get();
             default -> Krasyrum.ITEMMAP.get(id).get();
         });
         return Stream.concat(
@@ -166,6 +173,11 @@ public class ModModelProvider extends ModelProvider {
                 case "caldera_armor_trim_smithing_template" -> ModIngots.CALDERA_ARMOR_TRIM_SMITHING_TEMPLATE.get();
                 case "rift_armor_trim_smithing_template" -> ModIngots.RIFT_ARMOR_TRIM_SMITHING_TEMPLATE.get();
                 case "acid_bucket" -> ModIngots.ACID_BUCKET.get();
+                case "blue_nanitarium_band" -> ModIngots.BLUE_NANITARIUM_BAND.get();
+                case "red_nanitarium_sigil" -> ModIngots.RED_NANITARIUM_SIGIL.get();
+                case "veranium_spark_charm" -> ModIngots.VERANIUM_SPARK_CHARM.get();
+                case "therium_conduit" -> ModIngots.THERIUM_CONDUIT.get();
+                case "tungsten_ballast" -> ModIngots.TUNGSTEN_BALLAST.get();
                 default -> Krasyrum.ITEMMAP.get(id).get();
             };
             registerFlatItem(blockModels, item, itemTex(id));

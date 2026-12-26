@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_red_nanitarium_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "krasyrum:red_nanitarium_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "krasyrum:red_nanitarium_sigil"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_red_nanitarium_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "krasyrum:red_nanitarium_sigil"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": "minecraft:iron_chain",
+    "T": "krasyrum:tungsten_ingot",
+    "V": "krasyrum:volcanic_slate"
+  },
+  "pattern": [
+    " H ",
+    "TVT",
+    "TTT"
+  ],
+  "result": {
+    "id": "krasyrum:tungsten_ballast"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "S": "krasyrum:red_nanitarium_shard",
+    "T": "minecraft:string"
+  },
+  "pattern": [
+    "GTG",
+    "GSG",
+    " G "
+  ],
+  "result": {
+    "id": "krasyrum:red_nanitarium_sigil"
+  }
+}
